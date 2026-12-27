@@ -1,0 +1,53 @@
+# Muscle Memory — one service, SQLite persisted in ./data.
+#
+#   docker compose up --build        # http://localhost:8000
+#   docker compose logs -f app
+#   docker compose down
+#
+# The container is reachable from your phone on the LAN because gunicorn binds
+# 0.0.0.0 inside the container; see ports below.
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: muscle-memory:local
+    container_name: muscle-memory
+    restart: unless-stopped
+    ports:
+      # Host port is configurable so it never fights an existing service:
+      #   APP_PORT=8123 docker compose up -d
+      - "${APP_PORT:-8000}:8000"
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "8000"
+      DATABASE_URL: "sqlite:////srv/data/app.db"
+      # Required: signs the login session cookie. Generate one with:
+      #   uv run python -c "import secrets; print(secrets.token_hex(32))"
+      SECRET_KEY: "${SECRET_KEY:?set SECRET_KEY in .env or the shell}"
+      # Set to 1 when serving over HTTPS (TLS-terminating reverse proxy)
+      COOKIE_SECURE: "${COOKIE_SECURE:-0}"
+    volumes:
+      # exercises.json and the SQLite database live on the host, so logged
+      # sessions survive a rebuild of the image.
+      - ./data:/srv/data
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - |
+          import urllib.request, sys
+          try:
+              sys.exit(0 if urllib.request.urlopen("http://127.0.0.1:8000/healthz", timeout=4).status == 200 else 1)
+          except Exception:
+              sys.exit(1)
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    logging:
+      options:
+        max-size: "10m"
+        max-file: "3"
