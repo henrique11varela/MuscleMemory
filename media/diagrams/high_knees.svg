@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="492" height="220" viewBox="0 0 492 220" role="img" aria-label="High Knees">
+<title>High Knees</title>
+<desc>Run in place, driving one knee at a time to hip height with a quick, light rhythm.</desc>
+<defs><marker id="arrowhead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#c2410c"/></marker></defs>
+<rect width="492" height="220" fill="#ffffff"/>
+<g transform="translate(6,0)">
+<line x1="16.0" y1="196.0" x2="232.0" y2="196.0" stroke="#e4e7eb" stroke-width="2" stroke-linecap="round" opacity="1.0"/>
+<g class="limb far">
+<line x1="118.0" y1="62.0" x2="108.4" y2="87.5" stroke="#b8c2cc" stroke-width="5.5" stroke-linecap="round" opacity="1.0"/>
+<line x1="108.4" y1="87.5" x2="131.5" y2="94.0" stroke="#b8c2cc" stroke-width="5.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="118.0" y1="114.0" x2="154.7" y2="104.3" stroke="#b8c2cc" stroke-width="6.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="154.7" y1="104.3" x2="150.0" y2="140.0" stroke="#b8c2cc" stroke-width="5.5" stroke-linecap="round" opacity="1.0"/>
+<line x1="150.0" y1="140.0" x2="150.0" y2="152.0" stroke="#b8c2cc" stroke-width="4.5" stroke-linecap="round" opacity="1.0"/>
+</g>
+<polygon points="124.5,114.0 124.7,107.5 124.9,101.0 125.1,94.5 125.2,88.0 125.4,81.5 125.6,75.0 125.8,68.5 126.0,62.0 110.0,62.0 110.2,68.5 110.4,75.0 110.6,81.5 110.8,88.0 110.9,94.5 111.1,101.0 111.3,107.5 111.5,114.0" fill="#1f2933" stroke="#1f2933" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="118.0" y1="62.0" x2="118.0" y2="59.0" stroke="#1f2933" stroke-width="7" stroke-linecap="round" opacity="1.0"/>
+<circle cx="118.0" cy="48.5" r="8.5" fill="#ffffff" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="125.7" y1="48.5" x2="130.0" y2="48.5" stroke="#1f2933" stroke-width="2.2" stroke-linecap="round" opacity="1.0"/>
+<g class="limb near">
+<line x1="118.0" y1="114.0" x2="118.0" y2="152.0" stroke="#ffffff" stroke-width="10.2" stroke-linecap="round" opacity="1.0"/>
+<line x1="118.0" y1="114.0" x2="118.0" y2="152.0" stroke="#1f2933" stroke-width="7.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="118.0" y1="152.0" x2="118.0" y2="186.0" stroke="#ffffff" stroke-width="9.2" stroke-linecap="round" opacity="1.0"/>
+<line x1="118.0" y1="152.0" x2="118.0" y2="186.0" stroke="#1f2933" stroke-width="6.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="118.0" y1="186.0" x2="130.0" y2="189.0" stroke="#ffffff" stroke-width="8.2" stroke-linecap="round" opacity="1.0"/>
+<line x1="118.0" y1="186.0" x2="130.0" y2="189.0" stroke="#1f2933" stroke-width="5.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="118.0" y1="62.0" x2="112.9" y2="87.5" stroke="#ffffff" stroke-width="8.7" stroke-linecap="round" opacity="1.0"/>
+<line x1="118.0" y1="62.0" x2="112.9" y2="87.5" stroke="#1f2933" stroke-width="5.5" stroke-linecap="round" opacity="1.0"/>
+<line x1="112.9" y1="87.5" x2="136.0" y2="94.0" stroke="#ffffff" stroke-width="8.2" stroke-linecap="round" opacity="1.0"/>
+<line x1="112.9" y1="87.5" x2="136.0" y2="94.0" stroke="#1f2933" stroke-width="5.0" stroke-linecap="round" opacity="1.0"/>
+<circle cx="136.0" cy="94.0" r="2.6" fill="#1f2933"/>
+</g>
+<text x="120" y="212" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#9aa5b1" text-anchor="middle">start</text>
+</g>
+<g transform="translate(252,0)">
+<line x1="16.0" y1="196.0" x2="232.0" y2="196.0" stroke="#e4e7eb" stroke-width="2" stroke-linecap="round" opacity="1.0"/>
+<g class="limb far">
+<line x1="118.0" y1="62.0" x2="108.4" y2="87.5" stroke="#b8c2cc" stroke-width="5.5" stroke-linecap="round" opacity="1.0"/>
+<line x1="108.4" y1="87.5" x2="131.5" y2="94.0" stroke="#b8c2cc" stroke-width="5.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="118.0" y1="114.0" x2="118.0" y2="152.0" stroke="#b8c2cc" stroke-width="6.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="118.0" y1="152.0" x2="118.0" y2="186.0" stroke="#b8c2cc" stroke-width="5.5" stroke-linecap="round" opacity="1.0"/>
+<line x1="118.0" y1="186.0" x2="130.0" y2="189.0" stroke="#b8c2cc" stroke-width="4.5" stroke-linecap="round" opacity="1.0"/>
+</g>
+<polygon points="124.5,114.0 124.7,107.5 124.9,101.0 125.1,94.5 125.2,88.0 125.4,81.5 125.6,75.0 125.8,68.5 126.0,62.0 110.0,62.0 110.2,68.5 110.4,75.0 110.6,81.5 110.8,88.0 110.9,94.5 111.1,101.0 111.3,107.5 111.5,114.0" fill="#1f2933" stroke="#1f2933" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="118.0" y1="62.0" x2="118.0" y2="59.0" stroke="#1f2933" stroke-width="7" stroke-linecap="round" opacity="1.0"/>
+<circle cx="118.0" cy="48.5" r="8.5" fill="#ffffff" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="125.7" y1="48.5" x2="130.0" y2="48.5" stroke="#1f2933" stroke-width="2.2" stroke-linecap="round" opacity="1.0"/>
+<g class="limb near">
+<line x1="118.0" y1="114.0" x2="154.7" y2="104.3" stroke="#ffffff" stroke-width="10.2" stroke-linecap="round" opacity="1.0"/>
+<line x1="118.0" y1="114.0" x2="154.7" y2="104.3" stroke="#1f2933" stroke-width="7.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="154.7" y1="104.3" x2="150.0" y2="140.0" stroke="#ffffff" stroke-width="9.2" stroke-linecap="round" opacity="1.0"/>
+<line x1="154.7" y1="104.3" x2="150.0" y2="140.0" stroke="#1f2933" stroke-width="6.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="150.0" y1="140.0" x2="150.0" y2="152.0" stroke="#ffffff" stroke-width="8.2" stroke-linecap="round" opacity="1.0"/>
+<line x1="150.0" y1="140.0" x2="150.0" y2="152.0" stroke="#1f2933" stroke-width="5.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="118.0" y1="62.0" x2="112.9" y2="87.5" stroke="#ffffff" stroke-width="8.7" stroke-linecap="round" opacity="1.0"/>
+<line x1="118.0" y1="62.0" x2="112.9" y2="87.5" stroke="#1f2933" stroke-width="5.5" stroke-linecap="round" opacity="1.0"/>
+<line x1="112.9" y1="87.5" x2="136.0" y2="94.0" stroke="#ffffff" stroke-width="8.2" stroke-linecap="round" opacity="1.0"/>
+<line x1="112.9" y1="87.5" x2="136.0" y2="94.0" stroke="#1f2933" stroke-width="5.0" stroke-linecap="round" opacity="1.0"/>
+<circle cx="136.0" cy="94.0" r="2.6" fill="#1f2933"/>
+</g>
+<line x1="156.4" y1="128.3" x2="176.0" y2="103.0" stroke="#c2410c" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrowhead)" class="motion-arrow"/>
+<text x="120" y="212" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#9aa5b1" text-anchor="middle">end</text>
+</g>
+<text x="246" y="16" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1f2933" text-anchor="middle">High Knees</text>
+</svg>

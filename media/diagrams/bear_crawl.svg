@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="492" height="220" viewBox="0 0 492 220" role="img" aria-label="Bear Crawl">
+<title>Bear Crawl</title>
+<desc>Bear crawl: hands and feet on the floor with knees off the ground, moving opposite limbs together.</desc>
+<defs><marker id="arrowhead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#c2410c"/></marker></defs>
+<rect width="492" height="220" fill="#ffffff"/>
+<g transform="translate(6,0)">
+<line x1="16.0" y1="196.0" x2="232.0" y2="196.0" stroke="#e4e7eb" stroke-width="2" stroke-linecap="round" opacity="1.0"/>
+<g class="limb far">
+<line x1="84.0" y1="142.0" x2="88.5" y2="167.6" stroke="#b8c2cc" stroke-width="5.5" stroke-linecap="round" opacity="1.0"/>
+<line x1="88.5" y1="167.6" x2="92.0" y2="188.0" stroke="#b8c2cc" stroke-width="5.0" stroke-linecap="round" opacity="1.0"/>
+<circle cx="92.0" cy="188.0" r="2.4" fill="#b8c2cc"/>
+<line x1="136.0" y1="144.0" x2="144.1" y2="181.1" stroke="#b8c2cc" stroke-width="6.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="144.1" y1="181.1" x2="180.0" y2="184.0" stroke="#b8c2cc" stroke-width="5.5" stroke-linecap="round" opacity="1.0"/>
+<line x1="180.0" y1="184.0" x2="192.0" y2="188.0" stroke="#b8c2cc" stroke-width="4.5" stroke-linecap="round" opacity="1.0"/>
+</g>
+<polygon points="136.2,137.5 129.8,137.1 123.3,136.6 116.8,136.2 110.3,135.8 103.8,135.3 97.3,134.9 90.8,134.4 84.3,134.0 83.7,150.0 90.2,150.1 96.7,150.1 103.2,150.2 109.7,150.2 116.2,150.3 122.7,150.4 129.2,150.4 135.8,150.5" fill="#1f2933" stroke="#1f2933" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="84.0" y1="142.0" x2="81.0" y2="141.9" stroke="#1f2933" stroke-width="7" stroke-linecap="round" opacity="1.0"/>
+<circle cx="70.5" cy="141.5" r="8.5" fill="#ffffff" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="70.5" y1="149.1" x2="70.5" y2="153.5" stroke="#1f2933" stroke-width="2.2" stroke-linecap="round" opacity="1.0"/>
+<g class="limb near">
+<line x1="136.0" y1="144.0" x2="144.1" y2="181.1" stroke="#ffffff" stroke-width="10.2" stroke-linecap="round" opacity="1.0"/>
+<line x1="136.0" y1="144.0" x2="144.1" y2="181.1" stroke="#1f2933" stroke-width="7.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="144.1" y1="181.1" x2="180.0" y2="184.0" stroke="#ffffff" stroke-width="9.2" stroke-linecap="round" opacity="1.0"/>
+<line x1="144.1" y1="181.1" x2="180.0" y2="184.0" stroke="#1f2933" stroke-width="6.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="180.0" y1="184.0" x2="192.0" y2="188.0" stroke="#ffffff" stroke-width="8.2" stroke-linecap="round" opacity="1.0"/>
+<line x1="180.0" y1="184.0" x2="192.0" y2="188.0" stroke="#1f2933" stroke-width="5.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="84.0" y1="142.0" x2="84.0" y2="168.0" stroke="#ffffff" stroke-width="8.7" stroke-linecap="round" opacity="1.0"/>
+<line x1="84.0" y1="142.0" x2="84.0" y2="168.0" stroke="#1f2933" stroke-width="5.5" stroke-linecap="round" opacity="1.0"/>
+<line x1="84.0" y1="168.0" x2="84.0" y2="188.0" stroke="#ffffff" stroke-width="8.2" stroke-linecap="round" opacity="1.0"/>
+<line x1="84.0" y1="168.0" x2="84.0" y2="188.0" stroke="#1f2933" stroke-width="5.0" stroke-linecap="round" opacity="1.0"/>
+<circle cx="84.0" cy="188.0" r="2.6" fill="#1f2933"/>
+</g>
+<text x="120" y="212" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#9aa5b1" text-anchor="middle">start</text>
+</g>
+<g transform="translate(252,0)">
+<line x1="16.0" y1="196.0" x2="232.0" y2="196.0" stroke="#e4e7eb" stroke-width="2" stroke-linecap="round" opacity="1.0"/>
+<g class="limb far">
+<line x1="92.0" y1="144.0" x2="92.0" y2="170.0" stroke="#b8c2cc" stroke-width="5.5" stroke-linecap="round" opacity="1.0"/>
+<line x1="92.0" y1="170.0" x2="92.0" y2="190.0" stroke="#b8c2cc" stroke-width="5.0" stroke-linecap="round" opacity="1.0"/>
+<circle cx="92.0" cy="190.0" r="2.4" fill="#b8c2cc"/>
+<line x1="140.0" y1="148.0" x2="144.0" y2="185.8" stroke="#b8c2cc" stroke-width="6.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="144.0" y1="185.8" x2="180.0" y2="184.0" stroke="#b8c2cc" stroke-width="5.5" stroke-linecap="round" opacity="1.0"/>
+<line x1="180.0" y1="184.0" x2="192.0" y2="188.0" stroke="#b8c2cc" stroke-width="4.5" stroke-linecap="round" opacity="1.0"/>
+</g>
+<polygon points="140.5,141.5 134.6,140.8 128.6,140.1 122.6,139.5 116.6,138.8 110.6,138.1 104.6,137.4 98.6,136.7 92.7,136.0 91.3,152.0 97.4,152.3 103.4,152.6 109.4,152.9 115.4,153.2 121.4,153.5 127.4,153.9 133.4,154.2 139.5,154.5" fill="#1f2933" stroke="#1f2933" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="92.0" y1="144.0" x2="89.0" y2="143.8" stroke="#1f2933" stroke-width="7" stroke-linecap="round" opacity="1.0"/>
+<circle cx="78.5" cy="142.9" r="8.5" fill="#ffffff" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="78.5" y1="150.5" x2="78.5" y2="154.9" stroke="#1f2933" stroke-width="2.2" stroke-linecap="round" opacity="1.0"/>
+<g class="limb near">
+<line x1="140.0" y1="148.0" x2="173.1" y2="166.6" stroke="#ffffff" stroke-width="10.2" stroke-linecap="round" opacity="1.0"/>
+<line x1="140.0" y1="148.0" x2="173.1" y2="166.6" stroke="#1f2933" stroke-width="7.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="173.1" y1="166.6" x2="204.0" y2="184.0" stroke="#ffffff" stroke-width="9.2" stroke-linecap="round" opacity="1.0"/>
+<line x1="173.1" y1="166.6" x2="204.0" y2="184.0" stroke="#1f2933" stroke-width="6.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="204.0" y1="184.0" x2="214.0" y2="188.0" stroke="#ffffff" stroke-width="8.2" stroke-linecap="round" opacity="1.0"/>
+<line x1="204.0" y1="184.0" x2="214.0" y2="188.0" stroke="#1f2933" stroke-width="5.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="92.0" y1="144.0" x2="103.6" y2="167.3" stroke="#ffffff" stroke-width="8.7" stroke-linecap="round" opacity="1.0"/>
+<line x1="92.0" y1="144.0" x2="103.6" y2="167.3" stroke="#1f2933" stroke-width="5.5" stroke-linecap="round" opacity="1.0"/>
+<line x1="103.6" y1="167.3" x2="114.0" y2="188.0" stroke="#ffffff" stroke-width="8.2" stroke-linecap="round" opacity="1.0"/>
+<line x1="103.6" y1="167.3" x2="114.0" y2="188.0" stroke="#1f2933" stroke-width="5.0" stroke-linecap="round" opacity="1.0"/>
+<circle cx="114.0" cy="188.0" r="2.6" fill="#1f2933"/>
+</g>
+<line x1="164.2" y1="189.0" x2="192.8" y2="174.7" stroke="#c2410c" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrowhead)" class="motion-arrow"/>
+<text x="120" y="212" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#9aa5b1" text-anchor="middle">end</text>
+</g>
+<text x="246" y="16" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1f2933" text-anchor="middle">Bear Crawl</text>
+</svg>

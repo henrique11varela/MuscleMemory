@@ -1,0 +1,80 @@
+{
+  "$comment": "Canonical vocabularies for data/exercises.json. The validator rejects any value outside these lists. Documented for humans in .ai/project/exercise_catalogue.md.",
+  "version": 1,
+  "patterns": [
+    "horizontal_push",
+    "vertical_push",
+    "horizontal_pull",
+    "vertical_pull",
+    "squat",
+    "hinge",
+    "lunge",
+    "carry",
+    "core",
+    "mobility",
+    "conditioning",
+    "skill",
+    "accessory"
+  ],
+  "levels": [
+    "beginner",
+    "intermediate",
+    "advanced"
+  ],
+  "mechanics": [
+    "compound",
+    "isolation",
+    "static"
+  ],
+  "equipment": [
+    "pull_up_bar",
+    "rings",
+    "dip_bars",
+    "resistance_band",
+    "dumbbell",
+    "kettlebell",
+    "barbell",
+    "bench",
+    "chair",
+    "wall",
+    "ab_wheel",
+    "jump_rope",
+    "mat",
+    "step"
+  ],
+  "muscles": [
+    "chest",
+    "upper_back",
+    "lats",
+    "anterior_deltoid",
+    "lateral_deltoid",
+    "posterior_deltoid",
+    "biceps",
+    "triceps",
+    "forearms",
+    "rotator_cuff",
+    "serratus",
+    "traps",
+    "neck",
+    "core",
+    "obliques",
+    "lower_back",
+    "glute_max",
+    "glute_med",
+    "hip_flexors",
+    "quadriceps",
+    "hamstrings",
+    "adductors",
+    "abductors",
+    "calves",
+    "tibialis"
+  ],
+  "set_schemes": [
+    "hypertrophy",
+    "strength",
+    "endurance",
+    "skill",
+    "conditioning",
+    "mobility"
+  ]
+}

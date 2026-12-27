@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="492" height="220" viewBox="0 0 492 220" role="img" aria-label="Back Bridge">
+<title>Back Bridge</title>
+<desc>Lie on the back, plant the hands and feet and press the hips and chest up into an arch, then lower.</desc>
+<defs><marker id="arrowhead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#c2410c"/></marker></defs>
+<rect width="492" height="220" fill="#ffffff"/>
+<g transform="translate(6,0)">
+<line x1="16.0" y1="196.0" x2="232.0" y2="196.0" stroke="#e4e7eb" stroke-width="2" stroke-linecap="round" opacity="1.0"/>
+<g class="prop prop-mat">
+<rect x="30" y="193.0" width="180" height="6" rx="3" fill="#cbd2d9"/>
+</g>
+<g class="limb far">
+<line x1="86.0" y1="182.0" x2="64.4" y2="163.0" stroke="#b8c2cc" stroke-width="5.5" stroke-linecap="round" opacity="1.0"/>
+<line x1="64.4" y1="163.0" x2="52.0" y2="183.5" stroke="#b8c2cc" stroke-width="5.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="134.0" y1="184.0" x2="157.6" y2="149.7" stroke="#b8c2cc" stroke-width="6.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="157.6" y1="149.7" x2="170.0" y2="183.5" stroke="#b8c2cc" stroke-width="5.5" stroke-linecap="round" opacity="1.0"/>
+<line x1="170.0" y1="183.5" x2="182.0" y2="185.5" stroke="#b8c2cc" stroke-width="4.5" stroke-linecap="round" opacity="1.0"/>
+</g>
+<polygon points="134.3,177.5 128.3,177.1 122.3,176.6 116.3,176.2 110.3,175.8 104.3,175.3 98.3,174.9 92.3,174.4 86.3,174.0 85.7,190.0 91.7,190.1 97.7,190.1 103.7,190.2 109.7,190.2 115.7,190.3 121.7,190.4 127.7,190.4 133.7,190.5" fill="#1f2933" stroke="#1f2933" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="86.0" y1="182.0" x2="83.0" y2="181.9" stroke="#1f2933" stroke-width="7" stroke-linecap="round" opacity="1.0"/>
+<circle cx="72.5" cy="181.4" r="8.5" fill="#ffffff" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="72.5" y1="173.8" x2="72.5" y2="169.4" stroke="#1f2933" stroke-width="2.2" stroke-linecap="round" opacity="1.0"/>
+<g class="limb near">
+<line x1="134.0" y1="184.0" x2="157.6" y2="154.2" stroke="#ffffff" stroke-width="10.2" stroke-linecap="round" opacity="1.0"/>
+<line x1="134.0" y1="184.0" x2="157.6" y2="154.2" stroke="#1f2933" stroke-width="7.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="157.6" y1="154.2" x2="170.0" y2="188.0" stroke="#ffffff" stroke-width="9.2" stroke-linecap="round" opacity="1.0"/>
+<line x1="157.6" y1="154.2" x2="170.0" y2="188.0" stroke="#1f2933" stroke-width="6.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="170.0" y1="188.0" x2="182.0" y2="190.0" stroke="#ffffff" stroke-width="8.2" stroke-linecap="round" opacity="1.0"/>
+<line x1="170.0" y1="188.0" x2="182.0" y2="190.0" stroke="#1f2933" stroke-width="5.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="86.0" y1="182.0" x2="64.4" y2="167.5" stroke="#ffffff" stroke-width="8.7" stroke-linecap="round" opacity="1.0"/>
+<line x1="86.0" y1="182.0" x2="64.4" y2="167.5" stroke="#1f2933" stroke-width="5.5" stroke-linecap="round" opacity="1.0"/>
+<line x1="64.4" y1="167.5" x2="52.0" y2="188.0" stroke="#ffffff" stroke-width="8.2" stroke-linecap="round" opacity="1.0"/>
+<line x1="64.4" y1="167.5" x2="52.0" y2="188.0" stroke="#1f2933" stroke-width="5.0" stroke-linecap="round" opacity="1.0"/>
+<circle cx="52.0" cy="188.0" r="2.6" fill="#1f2933"/>
+</g>
+<text x="120" y="212" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#9aa5b1" text-anchor="middle">start</text>
+</g>
+<g transform="translate(252,0)">
+<line x1="16.0" y1="196.0" x2="232.0" y2="196.0" stroke="#e4e7eb" stroke-width="2" stroke-linecap="round" opacity="1.0"/>
+<g class="prop prop-mat">
+<rect x="30" y="193.0" width="180" height="6" rx="3" fill="#cbd2d9"/>
+</g>
+<g class="limb far">
+<line x1="90.0" y1="156.0" x2="71.1" y2="169.4" stroke="#b8c2cc" stroke-width="5.5" stroke-linecap="round" opacity="1.0"/>
+<line x1="71.1" y1="169.4" x2="54.0" y2="185.5" stroke="#b8c2cc" stroke-width="5.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="140.0" y1="130.0" x2="171.0" y2="147.5" stroke="#b8c2cc" stroke-width="6.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="171.0" y1="147.5" x2="172.0" y2="183.5" stroke="#b8c2cc" stroke-width="5.5" stroke-linecap="round" opacity="1.0"/>
+<line x1="172.0" y1="183.5" x2="184.0" y2="185.5" stroke="#b8c2cc" stroke-width="4.5" stroke-linecap="round" opacity="1.0"/>
+</g>
+<polygon points="142.1,123.8 133.6,121.6 125.3,121.0 117.0,122.2 109.2,125.1 101.8,129.6 95.0,135.7 88.8,143.2 83.0,152.1 97.0,159.9 101.5,152.2 106.2,146.0 111.0,141.3 115.8,137.9 120.8,135.8 126.0,134.7 131.7,134.8 137.9,136.2" fill="#1f2933" stroke="#1f2933" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="90.0" y1="156.0" x2="87.3" y2="157.4" stroke="#1f2933" stroke-width="7" stroke-linecap="round" opacity="1.0"/>
+<circle cx="78.0" cy="162.2" r="8.5" fill="#ffffff" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="78.0" y1="154.6" x2="78.0" y2="150.2" stroke="#1f2933" stroke-width="2.2" stroke-linecap="round" opacity="1.0"/>
+<g class="limb near">
+<line x1="140.0" y1="130.0" x2="171.0" y2="152.0" stroke="#ffffff" stroke-width="10.2" stroke-linecap="round" opacity="1.0"/>
+<line x1="140.0" y1="130.0" x2="171.0" y2="152.0" stroke="#1f2933" stroke-width="7.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="171.0" y1="152.0" x2="172.0" y2="188.0" stroke="#ffffff" stroke-width="9.2" stroke-linecap="round" opacity="1.0"/>
+<line x1="171.0" y1="152.0" x2="172.0" y2="188.0" stroke="#1f2933" stroke-width="6.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="172.0" y1="188.0" x2="184.0" y2="190.0" stroke="#ffffff" stroke-width="8.2" stroke-linecap="round" opacity="1.0"/>
+<line x1="172.0" y1="188.0" x2="184.0" y2="190.0" stroke="#1f2933" stroke-width="5.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="90.0" y1="156.0" x2="71.1" y2="173.9" stroke="#ffffff" stroke-width="8.7" stroke-linecap="round" opacity="1.0"/>
+<line x1="90.0" y1="156.0" x2="71.1" y2="173.9" stroke="#1f2933" stroke-width="5.5" stroke-linecap="round" opacity="1.0"/>
+<line x1="71.1" y1="173.9" x2="54.0" y2="190.0" stroke="#ffffff" stroke-width="8.2" stroke-linecap="round" opacity="1.0"/>
+<line x1="71.1" y1="173.9" x2="54.0" y2="190.0" stroke="#1f2933" stroke-width="5.0" stroke-linecap="round" opacity="1.0"/>
+<circle cx="54.0" cy="190.0" r="2.6" fill="#1f2933"/>
+</g>
+<line x1="153.9" y1="149.7" x2="157.4" y2="117.9" stroke="#c2410c" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrowhead)" class="motion-arrow"/>
+<text x="120" y="212" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#9aa5b1" text-anchor="middle">end</text>
+</g>
+<text x="246" y="16" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1f2933" text-anchor="middle">Back Bridge</text>
+</svg>

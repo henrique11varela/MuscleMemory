@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="492" height="220" viewBox="0 0 492 220" role="img" aria-label="Freestanding Handstand Hold">
+<title>Freestanding Handstand Hold</title>
+<desc>Balanced upside down on straight arms, body stacked over the hands, ribs down and legs together.</desc>
+<defs><marker id="arrowhead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#c2410c"/></marker></defs>
+<rect width="492" height="220" fill="#ffffff"/>
+<g transform="translate(6,0)">
+<line x1="16.0" y1="196.0" x2="232.0" y2="196.0" stroke="#e4e7eb" stroke-width="2" stroke-linecap="round" opacity="1.0"/>
+<g class="limb far">
+<line x1="118.0" y1="136.0" x2="118.0" y2="157.5" stroke="#b8c2cc" stroke-width="5.5" stroke-linecap="round" opacity="1.0"/>
+<line x1="118.0" y1="157.5" x2="118.0" y2="181.5" stroke="#b8c2cc" stroke-width="5.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="118.0" y1="84.0" x2="118.0" y2="41.5" stroke="#b8c2cc" stroke-width="6.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="118.0" y1="41.5" x2="118.0" y2="5.5" stroke="#b8c2cc" stroke-width="5.5" stroke-linecap="round" opacity="1.0"/>
+<line x1="118.0" y1="5.5" x2="110.0" y2="-0.5" stroke="#b8c2cc" stroke-width="4.5" stroke-linecap="round" opacity="1.0"/>
+</g>
+<polygon points="111.5,84.0 111.3,90.5 111.1,97.0 110.9,103.5 110.8,110.0 110.6,116.5 110.4,123.0 110.2,129.5 110.0,136.0 126.0,136.0 125.8,129.5 125.6,123.0 125.4,116.5 125.2,110.0 125.1,103.5 124.9,97.0 124.7,90.5 124.5,84.0" fill="#1f2933" stroke="#1f2933" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="118.0" y1="136.0" x2="118.0" y2="139.0" stroke="#1f2933" stroke-width="7" stroke-linecap="round" opacity="1.0"/>
+<circle cx="118.0" cy="149.5" r="8.5" fill="#ffffff" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="118.0" y1="157.2" x2="118.0" y2="161.5" stroke="#1f2933" stroke-width="2.2" stroke-linecap="round" opacity="1.0"/>
+<g class="limb near">
+<line x1="118.0" y1="84.0" x2="118.0" y2="46.0" stroke="#ffffff" stroke-width="10.2" stroke-linecap="round" opacity="1.0"/>
+<line x1="118.0" y1="84.0" x2="118.0" y2="46.0" stroke="#1f2933" stroke-width="7.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="118.0" y1="46.0" x2="118.0" y2="10.0" stroke="#ffffff" stroke-width="9.2" stroke-linecap="round" opacity="1.0"/>
+<line x1="118.0" y1="46.0" x2="118.0" y2="10.0" stroke="#1f2933" stroke-width="6.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="118.0" y1="10.0" x2="110.0" y2="4.0" stroke="#ffffff" stroke-width="8.2" stroke-linecap="round" opacity="1.0"/>
+<line x1="118.0" y1="10.0" x2="110.0" y2="4.0" stroke="#1f2933" stroke-width="5.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="118.0" y1="136.0" x2="118.0" y2="162.0" stroke="#ffffff" stroke-width="8.7" stroke-linecap="round" opacity="1.0"/>
+<line x1="118.0" y1="136.0" x2="118.0" y2="162.0" stroke="#1f2933" stroke-width="5.5" stroke-linecap="round" opacity="1.0"/>
+<line x1="118.0" y1="162.0" x2="118.0" y2="186.0" stroke="#ffffff" stroke-width="8.2" stroke-linecap="round" opacity="1.0"/>
+<line x1="118.0" y1="162.0" x2="118.0" y2="186.0" stroke="#1f2933" stroke-width="5.0" stroke-linecap="round" opacity="1.0"/>
+<circle cx="118.0" cy="186.0" r="2.6" fill="#1f2933"/>
+</g>
+<text x="120" y="212" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#9aa5b1" text-anchor="middle">start</text>
+</g>
+<g transform="translate(252,0)">
+<line x1="16.0" y1="196.0" x2="232.0" y2="196.0" stroke="#e4e7eb" stroke-width="2" stroke-linecap="round" opacity="1.0"/>
+<g class="limb far">
+<line x1="118.0" y1="137.0" x2="118.0" y2="158.5" stroke="#b8c2cc" stroke-width="5.5" stroke-linecap="round" opacity="1.0"/>
+<line x1="118.0" y1="158.5" x2="118.0" y2="181.5" stroke="#b8c2cc" stroke-width="5.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="118.0" y1="85.0" x2="118.0" y2="42.5" stroke="#b8c2cc" stroke-width="6.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="118.0" y1="42.5" x2="118.0" y2="6.5" stroke="#b8c2cc" stroke-width="5.5" stroke-linecap="round" opacity="1.0"/>
+<line x1="118.0" y1="6.5" x2="110.0" y2="0.5" stroke="#b8c2cc" stroke-width="4.5" stroke-linecap="round" opacity="1.0"/>
+</g>
+<polygon points="111.5,85.0 111.3,91.5 111.1,98.0 110.9,104.5 110.8,111.0 110.6,117.5 110.4,124.0 110.2,130.5 110.0,137.0 126.0,137.0 125.8,130.5 125.6,124.0 125.4,117.5 125.2,111.0 125.1,104.5 124.9,98.0 124.7,91.5 124.5,85.0" fill="#1f2933" stroke="#1f2933" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="118.0" y1="137.0" x2="118.0" y2="140.0" stroke="#1f2933" stroke-width="7" stroke-linecap="round" opacity="1.0"/>
+<circle cx="118.0" cy="150.5" r="8.5" fill="#ffffff" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="118.0" y1="158.2" x2="118.0" y2="162.5" stroke="#1f2933" stroke-width="2.2" stroke-linecap="round" opacity="1.0"/>
+<g class="limb near">
+<line x1="118.0" y1="85.0" x2="118.0" y2="47.0" stroke="#ffffff" stroke-width="10.2" stroke-linecap="round" opacity="1.0"/>
+<line x1="118.0" y1="85.0" x2="118.0" y2="47.0" stroke="#1f2933" stroke-width="7.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="118.0" y1="47.0" x2="118.0" y2="11.0" stroke="#ffffff" stroke-width="9.2" stroke-linecap="round" opacity="1.0"/>
+<line x1="118.0" y1="47.0" x2="118.0" y2="11.0" stroke="#1f2933" stroke-width="6.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="118.0" y1="11.0" x2="110.0" y2="5.0" stroke="#ffffff" stroke-width="8.2" stroke-linecap="round" opacity="1.0"/>
+<line x1="118.0" y1="11.0" x2="110.0" y2="5.0" stroke="#1f2933" stroke-width="5.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="118.0" y1="137.0" x2="118.0" y2="163.0" stroke="#ffffff" stroke-width="8.7" stroke-linecap="round" opacity="1.0"/>
+<line x1="118.0" y1="137.0" x2="118.0" y2="163.0" stroke="#1f2933" stroke-width="5.5" stroke-linecap="round" opacity="1.0"/>
+<line x1="118.0" y1="163.0" x2="118.0" y2="186.0" stroke="#ffffff" stroke-width="8.2" stroke-linecap="round" opacity="1.0"/>
+<line x1="118.0" y1="163.0" x2="118.0" y2="186.0" stroke="#1f2933" stroke-width="5.0" stroke-linecap="round" opacity="1.0"/>
+<circle cx="118.0" cy="186.0" r="2.6" fill="#1f2933"/>
+</g>
+<text x="120" y="212" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#9aa5b1" text-anchor="middle">end</text>
+</g>
+<text x="246" y="16" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1f2933" text-anchor="middle">Freestanding Handstand Hold</text>
+</svg>

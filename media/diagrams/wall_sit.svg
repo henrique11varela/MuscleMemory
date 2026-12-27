@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="492" height="220" viewBox="0 0 492 220" role="img" aria-label="Wall Sit">
+<title>Wall Sit</title>
+<desc>Back flat against the wall, thighs parallel to the floor and shins vertical; hold.</desc>
+<defs><marker id="arrowhead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#c2410c"/></marker></defs>
+<rect width="492" height="220" fill="#ffffff"/>
+<g transform="translate(6,0)">
+<line x1="16.0" y1="196.0" x2="232.0" y2="196.0" stroke="#e4e7eb" stroke-width="2" stroke-linecap="round" opacity="1.0"/>
+<g class="prop prop-wall">
+<line x1="62.0" y1="6.0" x2="62.0" y2="196.0" stroke="#52606d" stroke-width="5" stroke-linecap="round" opacity="1.0"/>
+<line x1="65.0" y1="30.0" x2="75.0" y2="39.0" stroke="#52606d" stroke-width="2" stroke-linecap="round" opacity="1.0"/>
+<line x1="65.0" y1="66.0" x2="75.0" y2="75.0" stroke="#52606d" stroke-width="2" stroke-linecap="round" opacity="1.0"/>
+<line x1="65.0" y1="102.0" x2="75.0" y2="111.0" stroke="#52606d" stroke-width="2" stroke-linecap="round" opacity="1.0"/>
+<line x1="65.0" y1="138.0" x2="75.0" y2="147.0" stroke="#52606d" stroke-width="2" stroke-linecap="round" opacity="1.0"/>
+<line x1="65.0" y1="174.0" x2="75.0" y2="183.0" stroke="#52606d" stroke-width="2" stroke-linecap="round" opacity="1.0"/>
+</g>
+<g class="limb far">
+<line x1="78.0" y1="102.0" x2="79.3" y2="127.4" stroke="#b8c2cc" stroke-width="5.5" stroke-linecap="round" opacity="1.0"/>
+<line x1="79.3" y1="127.4" x2="91.5" y2="148.0" stroke="#b8c2cc" stroke-width="5.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="80.0" y1="154.0" x2="113.4" y2="156.0" stroke="#b8c2cc" stroke-width="6.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="113.4" y1="156.0" x2="113.5" y2="192.0" stroke="#b8c2cc" stroke-width="5.5" stroke-linecap="round" opacity="1.0"/>
+<line x1="113.5" y1="192.0" x2="125.5" y2="195.0" stroke="#b8c2cc" stroke-width="4.5" stroke-linecap="round" opacity="1.0"/>
+</g>
+<polygon points="86.5,153.8 86.4,147.2 86.4,140.7 86.3,134.2 86.2,127.7 86.2,121.2 86.1,114.7 86.1,108.2 86.0,101.7 70.0,102.3 70.4,108.8 70.9,115.3 71.3,121.8 71.8,128.3 72.2,134.8 72.6,141.3 73.1,147.8 73.5,154.2" fill="#1f2933" stroke="#1f2933" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="78.0" y1="102.0" x2="77.9" y2="99.0" stroke="#1f2933" stroke-width="7" stroke-linecap="round" opacity="1.0"/>
+<circle cx="77.5" cy="88.5" r="8.5" fill="#ffffff" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="85.1" y1="88.5" x2="89.5" y2="88.5" stroke="#1f2933" stroke-width="2.2" stroke-linecap="round" opacity="1.0"/>
+<g class="limb near">
+<line x1="80.0" y1="154.0" x2="117.9" y2="156.0" stroke="#ffffff" stroke-width="10.2" stroke-linecap="round" opacity="1.0"/>
+<line x1="80.0" y1="154.0" x2="117.9" y2="156.0" stroke="#1f2933" stroke-width="7.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="117.9" y1="156.0" x2="118.0" y2="192.0" stroke="#ffffff" stroke-width="9.2" stroke-linecap="round" opacity="1.0"/>
+<line x1="117.9" y1="156.0" x2="118.0" y2="192.0" stroke="#1f2933" stroke-width="6.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="118.0" y1="192.0" x2="130.0" y2="195.0" stroke="#ffffff" stroke-width="8.2" stroke-linecap="round" opacity="1.0"/>
+<line x1="118.0" y1="192.0" x2="130.0" y2="195.0" stroke="#1f2933" stroke-width="5.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="78.0" y1="102.0" x2="83.8" y2="127.4" stroke="#ffffff" stroke-width="8.7" stroke-linecap="round" opacity="1.0"/>
+<line x1="78.0" y1="102.0" x2="83.8" y2="127.4" stroke="#1f2933" stroke-width="5.5" stroke-linecap="round" opacity="1.0"/>
+<line x1="83.8" y1="127.4" x2="96.0" y2="148.0" stroke="#ffffff" stroke-width="8.2" stroke-linecap="round" opacity="1.0"/>
+<line x1="83.8" y1="127.4" x2="96.0" y2="148.0" stroke="#1f2933" stroke-width="5.0" stroke-linecap="round" opacity="1.0"/>
+<circle cx="96.0" cy="148.0" r="2.6" fill="#1f2933"/>
+</g>
+<text x="120" y="212" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#9aa5b1" text-anchor="middle">start</text>
+</g>
+<g transform="translate(252,0)">
+<line x1="16.0" y1="196.0" x2="232.0" y2="196.0" stroke="#e4e7eb" stroke-width="2" stroke-linecap="round" opacity="1.0"/>
+<g class="prop prop-wall">
+<line x1="62.0" y1="6.0" x2="62.0" y2="196.0" stroke="#52606d" stroke-width="5" stroke-linecap="round" opacity="1.0"/>
+<line x1="65.0" y1="30.0" x2="75.0" y2="39.0" stroke="#52606d" stroke-width="2" stroke-linecap="round" opacity="1.0"/>
+<line x1="65.0" y1="66.0" x2="75.0" y2="75.0" stroke="#52606d" stroke-width="2" stroke-linecap="round" opacity="1.0"/>
+<line x1="65.0" y1="102.0" x2="75.0" y2="111.0" stroke="#52606d" stroke-width="2" stroke-linecap="round" opacity="1.0"/>
+<line x1="65.0" y1="138.0" x2="75.0" y2="147.0" stroke="#52606d" stroke-width="2" stroke-linecap="round" opacity="1.0"/>
+<line x1="65.0" y1="174.0" x2="75.0" y2="183.0" stroke="#52606d" stroke-width="2" stroke-linecap="round" opacity="1.0"/>
+</g>
+<g class="limb far">
+<line x1="78.0" y1="103.0" x2="79.3" y2="128.4" stroke="#b8c2cc" stroke-width="5.5" stroke-linecap="round" opacity="1.0"/>
+<line x1="79.3" y1="128.4" x2="91.5" y2="149.0" stroke="#b8c2cc" stroke-width="5.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="80.0" y1="155.0" x2="113.5" y2="156.0" stroke="#b8c2cc" stroke-width="6.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="113.5" y1="156.0" x2="113.5" y2="192.0" stroke="#b8c2cc" stroke-width="5.5" stroke-linecap="round" opacity="1.0"/>
+<line x1="113.5" y1="192.0" x2="125.5" y2="195.0" stroke="#b8c2cc" stroke-width="4.5" stroke-linecap="round" opacity="1.0"/>
+</g>
+<polygon points="86.5,154.8 86.4,148.2 86.4,141.7 86.3,135.2 86.2,128.7 86.2,122.2 86.1,115.7 86.1,109.2 86.0,102.7 70.0,103.3 70.4,109.8 70.9,116.3 71.3,122.8 71.8,129.3 72.2,135.8 72.6,142.3 73.1,148.8 73.5,155.2" fill="#1f2933" stroke="#1f2933" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="78.0" y1="103.0" x2="77.9" y2="100.0" stroke="#1f2933" stroke-width="7" stroke-linecap="round" opacity="1.0"/>
+<circle cx="77.5" cy="89.5" r="8.5" fill="#ffffff" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="85.1" y1="89.5" x2="89.5" y2="89.5" stroke="#1f2933" stroke-width="2.2" stroke-linecap="round" opacity="1.0"/>
+<g class="limb near">
+<line x1="80.0" y1="155.0" x2="118.0" y2="156.0" stroke="#ffffff" stroke-width="10.2" stroke-linecap="round" opacity="1.0"/>
+<line x1="80.0" y1="155.0" x2="118.0" y2="156.0" stroke="#1f2933" stroke-width="7.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="118.0" y1="156.0" x2="118.0" y2="192.0" stroke="#ffffff" stroke-width="9.2" stroke-linecap="round" opacity="1.0"/>
+<line x1="118.0" y1="156.0" x2="118.0" y2="192.0" stroke="#1f2933" stroke-width="6.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="118.0" y1="192.0" x2="130.0" y2="195.0" stroke="#ffffff" stroke-width="8.2" stroke-linecap="round" opacity="1.0"/>
+<line x1="118.0" y1="192.0" x2="130.0" y2="195.0" stroke="#1f2933" stroke-width="5.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="78.0" y1="103.0" x2="83.8" y2="128.4" stroke="#ffffff" stroke-width="8.7" stroke-linecap="round" opacity="1.0"/>
+<line x1="78.0" y1="103.0" x2="83.8" y2="128.4" stroke="#1f2933" stroke-width="5.5" stroke-linecap="round" opacity="1.0"/>
+<line x1="83.8" y1="128.4" x2="96.0" y2="149.0" stroke="#ffffff" stroke-width="8.2" stroke-linecap="round" opacity="1.0"/>
+<line x1="83.8" y1="128.4" x2="96.0" y2="149.0" stroke="#1f2933" stroke-width="5.0" stroke-linecap="round" opacity="1.0"/>
+<circle cx="96.0" cy="149.0" r="2.6" fill="#1f2933"/>
+</g>
+<text x="120" y="212" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#9aa5b1" text-anchor="middle">end</text>
+</g>
+<text x="246" y="16" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1f2933" text-anchor="middle">Wall Sit</text>
+</svg>

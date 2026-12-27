@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="492" height="220" viewBox="0 0 492 220" role="img" aria-label="Single-Arm Plank">
+<title>Single-Arm Plank</title>
+<desc>High plank on one hand with feet wide and hips square; hold without rotating.</desc>
+<defs><marker id="arrowhead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#c2410c"/></marker></defs>
+<rect width="492" height="220" fill="#ffffff"/>
+<g transform="translate(6,0)">
+<line x1="16.0" y1="196.0" x2="232.0" y2="196.0" stroke="#e4e7eb" stroke-width="2" stroke-linecap="round" opacity="1.0"/>
+<g class="prop prop-mat">
+<rect x="30" y="193.0" width="180" height="6" rx="3" fill="#cbd2d9"/>
+</g>
+<g class="limb far">
+<line x1="74.0" y1="142.0" x2="88.8" y2="163.3" stroke="#b8c2cc" stroke-width="5.5" stroke-linecap="round" opacity="1.0"/>
+<line x1="88.8" y1="163.3" x2="110.0" y2="152.0" stroke="#b8c2cc" stroke-width="5.0" stroke-linecap="round" opacity="1.0"/>
+<circle cx="110.0" cy="152.0" r="2.4" fill="#b8c2cc"/>
+<line x1="128.0" y1="148.0" x2="163.2" y2="157.8" stroke="#b8c2cc" stroke-width="6.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="163.2" y1="157.8" x2="192.0" y2="169.5" stroke="#b8c2cc" stroke-width="5.5" stroke-linecap="round" opacity="1.0"/>
+<line x1="192.0" y1="169.5" x2="200.0" y2="185.5" stroke="#b8c2cc" stroke-width="4.5" stroke-linecap="round" opacity="1.0"/>
+</g>
+<polygon points="128.7,141.5 122.0,140.6 115.3,139.7 108.5,138.7 101.8,137.8 95.1,136.9 88.3,135.9 81.6,135.0 74.9,134.0 73.1,150.0 79.9,150.5 86.7,151.1 93.4,151.6 100.2,152.2 107.0,152.8 113.7,153.3 120.5,153.9 127.3,154.5" fill="#1f2933" stroke="#1f2933" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="74.0" y1="142.0" x2="71.0" y2="141.7" stroke="#1f2933" stroke-width="7" stroke-linecap="round" opacity="1.0"/>
+<circle cx="60.6" cy="140.5" r="8.5" fill="#ffffff" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="60.6" y1="148.2" x2="60.6" y2="152.5" stroke="#1f2933" stroke-width="2.2" stroke-linecap="round" opacity="1.0"/>
+<g class="limb near">
+<line x1="128.0" y1="148.0" x2="163.2" y2="162.3" stroke="#ffffff" stroke-width="10.2" stroke-linecap="round" opacity="1.0"/>
+<line x1="128.0" y1="148.0" x2="163.2" y2="162.3" stroke="#1f2933" stroke-width="7.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="163.2" y1="162.3" x2="192.0" y2="174.0" stroke="#ffffff" stroke-width="9.2" stroke-linecap="round" opacity="1.0"/>
+<line x1="163.2" y1="162.3" x2="192.0" y2="174.0" stroke="#1f2933" stroke-width="6.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="192.0" y1="174.0" x2="200.0" y2="190.0" stroke="#ffffff" stroke-width="8.2" stroke-linecap="round" opacity="1.0"/>
+<line x1="192.0" y1="174.0" x2="200.0" y2="190.0" stroke="#1f2933" stroke-width="5.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="74.0" y1="142.0" x2="74.0" y2="168.0" stroke="#ffffff" stroke-width="8.7" stroke-linecap="round" opacity="1.0"/>
+<line x1="74.0" y1="142.0" x2="74.0" y2="168.0" stroke="#1f2933" stroke-width="5.5" stroke-linecap="round" opacity="1.0"/>
+<line x1="74.0" y1="168.0" x2="74.0" y2="190.0" stroke="#ffffff" stroke-width="8.2" stroke-linecap="round" opacity="1.0"/>
+<line x1="74.0" y1="168.0" x2="74.0" y2="190.0" stroke="#1f2933" stroke-width="5.0" stroke-linecap="round" opacity="1.0"/>
+<circle cx="74.0" cy="190.0" r="2.6" fill="#1f2933"/>
+</g>
+<text x="120" y="212" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#9aa5b1" text-anchor="middle">start</text>
+</g>
+<g transform="translate(252,0)">
+<line x1="16.0" y1="196.0" x2="232.0" y2="196.0" stroke="#e4e7eb" stroke-width="2" stroke-linecap="round" opacity="1.0"/>
+<g class="prop prop-mat">
+<rect x="30" y="193.0" width="180" height="6" rx="3" fill="#cbd2d9"/>
+</g>
+<g class="limb far">
+<line x1="74.0" y1="143.0" x2="89.2" y2="164.1" stroke="#b8c2cc" stroke-width="5.5" stroke-linecap="round" opacity="1.0"/>
+<line x1="89.2" y1="164.1" x2="110.0" y2="152.0" stroke="#b8c2cc" stroke-width="5.0" stroke-linecap="round" opacity="1.0"/>
+<circle cx="110.0" cy="152.0" r="2.4" fill="#b8c2cc"/>
+<line x1="128.0" y1="149.0" x2="163.4" y2="158.3" stroke="#b8c2cc" stroke-width="6.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="163.4" y1="158.3" x2="192.0" y2="169.5" stroke="#b8c2cc" stroke-width="5.5" stroke-linecap="round" opacity="1.0"/>
+<line x1="192.0" y1="169.5" x2="200.0" y2="185.5" stroke="#b8c2cc" stroke-width="4.5" stroke-linecap="round" opacity="1.0"/>
+</g>
+<polygon points="128.7,142.5 122.0,141.6 115.3,140.7 108.5,139.7 101.8,138.8 95.1,137.9 88.3,136.9 81.6,136.0 74.9,135.0 73.1,151.0 79.9,151.5 86.7,152.1 93.4,152.6 100.2,153.2 107.0,153.8 113.7,154.3 120.5,154.9 127.3,155.5" fill="#1f2933" stroke="#1f2933" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="74.0" y1="143.0" x2="71.0" y2="142.7" stroke="#1f2933" stroke-width="7" stroke-linecap="round" opacity="1.0"/>
+<circle cx="60.6" cy="141.5" r="8.5" fill="#ffffff" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="60.6" y1="149.2" x2="60.6" y2="153.5" stroke="#1f2933" stroke-width="2.2" stroke-linecap="round" opacity="1.0"/>
+<g class="limb near">
+<line x1="128.0" y1="149.0" x2="163.4" y2="162.8" stroke="#ffffff" stroke-width="10.2" stroke-linecap="round" opacity="1.0"/>
+<line x1="128.0" y1="149.0" x2="163.4" y2="162.8" stroke="#1f2933" stroke-width="7.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="163.4" y1="162.8" x2="192.0" y2="174.0" stroke="#ffffff" stroke-width="9.2" stroke-linecap="round" opacity="1.0"/>
+<line x1="163.4" y1="162.8" x2="192.0" y2="174.0" stroke="#1f2933" stroke-width="6.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="192.0" y1="174.0" x2="200.0" y2="190.0" stroke="#ffffff" stroke-width="8.2" stroke-linecap="round" opacity="1.0"/>
+<line x1="192.0" y1="174.0" x2="200.0" y2="190.0" stroke="#1f2933" stroke-width="5.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="74.0" y1="143.0" x2="74.0" y2="169.0" stroke="#ffffff" stroke-width="8.7" stroke-linecap="round" opacity="1.0"/>
+<line x1="74.0" y1="143.0" x2="74.0" y2="169.0" stroke="#1f2933" stroke-width="5.5" stroke-linecap="round" opacity="1.0"/>
+<line x1="74.0" y1="169.0" x2="74.0" y2="190.0" stroke="#ffffff" stroke-width="8.2" stroke-linecap="round" opacity="1.0"/>
+<line x1="74.0" y1="169.0" x2="74.0" y2="190.0" stroke="#1f2933" stroke-width="5.0" stroke-linecap="round" opacity="1.0"/>
+<circle cx="74.0" cy="190.0" r="2.6" fill="#1f2933"/>
+</g>
+<text x="120" y="212" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#9aa5b1" text-anchor="middle">end</text>
+</g>
+<text x="246" y="16" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1f2933" text-anchor="middle">Single-Arm Plank</text>
+</svg>

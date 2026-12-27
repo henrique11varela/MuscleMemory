@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="492" height="220" viewBox="0 0 492 220" role="img" aria-label="Suitcase Carry">
+<title>Suitcase Carry</title>
+<desc>Carry one heavy weight at the side while keeping the torso tall and resisting the side bend.</desc>
+<defs><marker id="arrowhead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#c2410c"/></marker></defs>
+<rect width="492" height="220" fill="#ffffff"/>
+<g transform="translate(6,0)">
+<line x1="16.0" y1="196.0" x2="232.0" y2="196.0" stroke="#e4e7eb" stroke-width="2" stroke-linecap="round" opacity="1.0"/>
+<g class="limb far">
+<line x1="114.0" y1="64.0" x2="122.0" y2="88.7" stroke="#b8c2cc" stroke-width="5.5" stroke-linecap="round" opacity="1.0"/>
+<line x1="122.0" y1="88.7" x2="142.0" y2="102.0" stroke="#b8c2cc" stroke-width="5.0" stroke-linecap="round" opacity="1.0"/>
+<circle cx="142.0" cy="102.0" r="2.4" fill="#b8c2cc"/>
+<line x1="120.0" y1="118.0" x2="109.3" y2="154.5" stroke="#b8c2cc" stroke-width="6.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="109.3" y1="154.5" x2="100.0" y2="186.0" stroke="#b8c2cc" stroke-width="5.5" stroke-linecap="round" opacity="1.0"/>
+<line x1="100.0" y1="186.0" x2="112.0" y2="189.0" stroke="#b8c2cc" stroke-width="4.5" stroke-linecap="round" opacity="1.0"/>
+</g>
+<polygon points="126.5,117.3 125.9,110.5 125.3,103.7 124.8,97.0 124.2,90.2 123.6,83.4 123.1,76.7 122.5,69.9 122.0,63.1 106.0,64.9 107.0,71.6 107.9,78.3 108.9,85.1 109.8,91.8 110.7,98.5 111.7,105.3 112.6,112.0 113.5,118.7" fill="#1f2933" stroke="#1f2933" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="114.0" y1="64.0" x2="113.7" y2="61.0" stroke="#1f2933" stroke-width="7" stroke-linecap="round" opacity="1.0"/>
+<circle cx="112.5" cy="50.6" r="8.5" fill="#ffffff" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="120.2" y1="50.6" x2="124.5" y2="50.6" stroke="#1f2933" stroke-width="2.2" stroke-linecap="round" opacity="1.0"/>
+<g class="limb near">
+<line x1="120.0" y1="118.0" x2="127.3" y2="155.3" stroke="#ffffff" stroke-width="10.2" stroke-linecap="round" opacity="1.0"/>
+<line x1="120.0" y1="118.0" x2="127.3" y2="155.3" stroke="#1f2933" stroke-width="7.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="127.3" y1="155.3" x2="134.0" y2="190.0" stroke="#ffffff" stroke-width="9.2" stroke-linecap="round" opacity="1.0"/>
+<line x1="127.3" y1="155.3" x2="134.0" y2="190.0" stroke="#1f2933" stroke-width="6.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="134.0" y1="190.0" x2="146.0" y2="193.0" stroke="#ffffff" stroke-width="8.2" stroke-linecap="round" opacity="1.0"/>
+<line x1="134.0" y1="190.0" x2="146.0" y2="193.0" stroke="#1f2933" stroke-width="5.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="114.0" y1="64.0" x2="116.2" y2="89.9" stroke="#ffffff" stroke-width="8.7" stroke-linecap="round" opacity="1.0"/>
+<line x1="114.0" y1="64.0" x2="116.2" y2="89.9" stroke="#1f2933" stroke-width="5.5" stroke-linecap="round" opacity="1.0"/>
+<line x1="116.2" y1="89.9" x2="118.0" y2="112.0" stroke="#ffffff" stroke-width="8.2" stroke-linecap="round" opacity="1.0"/>
+<line x1="116.2" y1="89.9" x2="118.0" y2="112.0" stroke="#1f2933" stroke-width="5.0" stroke-linecap="round" opacity="1.0"/>
+<circle cx="118.0" cy="112.0" r="2.6" fill="#1f2933"/>
+</g>
+<g class="prop prop-dumbbell">
+<line x1="126.0" y1="111.3" x2="110.0" y2="112.7" stroke="#c2410c" stroke-width="4" stroke-linecap="round" opacity="1.0"/>
+<circle cx="126.0" cy="111.3" r="3.2" fill="#c2410c"/>
+<circle cx="110.0" cy="112.7" r="3.2" fill="#c2410c"/>
+<line x1="146.4" y1="95.3" x2="137.6" y2="108.7" stroke="#c2410c" stroke-width="4" stroke-linecap="round" opacity="1.0"/>
+<circle cx="146.4" cy="95.3" r="3.2" fill="#c2410c"/>
+<circle cx="137.6" cy="108.7" r="3.2" fill="#c2410c"/>
+</g>
+<text x="120" y="212" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#9aa5b1" text-anchor="middle">start</text>
+</g>
+<g transform="translate(252,0)">
+<line x1="16.0" y1="196.0" x2="232.0" y2="196.0" stroke="#e4e7eb" stroke-width="2" stroke-linecap="round" opacity="1.0"/>
+<g class="limb far">
+<line x1="114.0" y1="64.0" x2="122.0" y2="88.7" stroke="#b8c2cc" stroke-width="5.5" stroke-linecap="round" opacity="1.0"/>
+<line x1="122.0" y1="88.7" x2="142.0" y2="102.0" stroke="#b8c2cc" stroke-width="5.0" stroke-linecap="round" opacity="1.0"/>
+<circle cx="142.0" cy="102.0" r="2.4" fill="#b8c2cc"/>
+<line x1="120.0" y1="118.0" x2="128.7" y2="155.0" stroke="#b8c2cc" stroke-width="6.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="128.7" y1="155.0" x2="136.0" y2="186.0" stroke="#b8c2cc" stroke-width="5.5" stroke-linecap="round" opacity="1.0"/>
+<line x1="136.0" y1="186.0" x2="148.0" y2="189.0" stroke="#b8c2cc" stroke-width="4.5" stroke-linecap="round" opacity="1.0"/>
+</g>
+<polygon points="126.5,117.3 125.9,110.5 125.3,103.7 124.8,97.0 124.2,90.2 123.6,83.4 123.1,76.7 122.5,69.9 122.0,63.1 106.0,64.9 107.0,71.6 107.9,78.3 108.9,85.1 109.8,91.8 110.7,98.5 111.7,105.3 112.6,112.0 113.5,118.7" fill="#1f2933" stroke="#1f2933" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="114.0" y1="64.0" x2="113.7" y2="61.0" stroke="#1f2933" stroke-width="7" stroke-linecap="round" opacity="1.0"/>
+<circle cx="112.5" cy="50.6" r="8.5" fill="#ffffff" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="120.2" y1="50.6" x2="124.5" y2="50.6" stroke="#1f2933" stroke-width="2.2" stroke-linecap="round" opacity="1.0"/>
+<g class="limb near">
+<line x1="120.0" y1="118.0" x2="111.8" y2="155.1" stroke="#ffffff" stroke-width="10.2" stroke-linecap="round" opacity="1.0"/>
+<line x1="120.0" y1="118.0" x2="111.8" y2="155.1" stroke="#1f2933" stroke-width="7.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="111.8" y1="155.1" x2="104.0" y2="190.0" stroke="#ffffff" stroke-width="9.2" stroke-linecap="round" opacity="1.0"/>
+<line x1="111.8" y1="155.1" x2="104.0" y2="190.0" stroke="#1f2933" stroke-width="6.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="104.0" y1="190.0" x2="116.0" y2="193.0" stroke="#ffffff" stroke-width="8.2" stroke-linecap="round" opacity="1.0"/>
+<line x1="104.0" y1="190.0" x2="116.0" y2="193.0" stroke="#1f2933" stroke-width="5.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="114.0" y1="64.0" x2="116.2" y2="89.9" stroke="#ffffff" stroke-width="8.7" stroke-linecap="round" opacity="1.0"/>
+<line x1="114.0" y1="64.0" x2="116.2" y2="89.9" stroke="#1f2933" stroke-width="5.5" stroke-linecap="round" opacity="1.0"/>
+<line x1="116.2" y1="89.9" x2="118.0" y2="112.0" stroke="#ffffff" stroke-width="8.2" stroke-linecap="round" opacity="1.0"/>
+<line x1="116.2" y1="89.9" x2="118.0" y2="112.0" stroke="#1f2933" stroke-width="5.0" stroke-linecap="round" opacity="1.0"/>
+<circle cx="118.0" cy="112.0" r="2.6" fill="#1f2933"/>
+</g>
+<g class="prop prop-dumbbell">
+<line x1="126.0" y1="111.3" x2="110.0" y2="112.7" stroke="#c2410c" stroke-width="4" stroke-linecap="round" opacity="1.0"/>
+<circle cx="126.0" cy="111.3" r="3.2" fill="#c2410c"/>
+<circle cx="110.0" cy="112.7" r="3.2" fill="#c2410c"/>
+<line x1="146.4" y1="95.3" x2="137.6" y2="108.7" stroke="#c2410c" stroke-width="4" stroke-linecap="round" opacity="1.0"/>
+<circle cx="146.4" cy="95.3" r="3.2" fill="#c2410c"/>
+<circle cx="137.6" cy="108.7" r="3.2" fill="#c2410c"/>
+</g>
+<line x1="122.0" y1="174.0" x2="90.0" y2="174.0" stroke="#c2410c" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrowhead)" class="motion-arrow"/>
+<text x="120" y="212" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#9aa5b1" text-anchor="middle">end</text>
+</g>
+<text x="246" y="16" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1f2933" text-anchor="middle">Suitcase Carry</text>
+</svg>

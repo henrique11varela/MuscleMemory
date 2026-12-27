@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="492" height="220" viewBox="0 0 492 220" role="img" aria-label="Bear Plank Hold">
+<title>Bear Plank Hold</title>
+<desc>High plank with the knees bent and hovering off the floor, hips level, core braced; hold.</desc>
+<defs><marker id="arrowhead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#c2410c"/></marker></defs>
+<rect width="492" height="220" fill="#ffffff"/>
+<g transform="translate(6,0)">
+<line x1="16.0" y1="196.0" x2="232.0" y2="196.0" stroke="#e4e7eb" stroke-width="2" stroke-linecap="round" opacity="1.0"/>
+<g class="prop prop-mat">
+<rect x="30" y="193.0" width="180" height="6" rx="3" fill="#cbd2d9"/>
+</g>
+<g class="limb far">
+<line x1="76.0" y1="140.0" x2="76.0" y2="161.5" stroke="#b8c2cc" stroke-width="5.5" stroke-linecap="round" opacity="1.0"/>
+<line x1="76.0" y1="161.5" x2="76.0" y2="185.5" stroke="#b8c2cc" stroke-width="5.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="130.0" y1="146.0" x2="152.3" y2="172.3" stroke="#b8c2cc" stroke-width="6.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="152.3" y1="172.3" x2="188.0" y2="167.5" stroke="#b8c2cc" stroke-width="5.5" stroke-linecap="round" opacity="1.0"/>
+<line x1="188.0" y1="167.5" x2="196.0" y2="185.5" stroke="#b8c2cc" stroke-width="4.5" stroke-linecap="round" opacity="1.0"/>
+</g>
+<polygon points="130.7,139.5 124.0,138.6 117.3,137.7 110.5,136.7 103.8,135.8 97.1,134.9 90.3,133.9 83.6,133.0 76.9,132.0 75.1,148.0 81.9,148.5 88.7,149.1 95.4,149.6 102.2,150.2 109.0,150.8 115.7,151.3 122.5,151.9 129.3,152.5" fill="#1f2933" stroke="#1f2933" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="76.0" y1="140.0" x2="73.0" y2="139.7" stroke="#1f2933" stroke-width="7" stroke-linecap="round" opacity="1.0"/>
+<circle cx="62.6" cy="138.5" r="8.5" fill="#ffffff" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="62.6" y1="146.2" x2="62.6" y2="150.5" stroke="#1f2933" stroke-width="2.2" stroke-linecap="round" opacity="1.0"/>
+<g class="limb near">
+<line x1="130.0" y1="146.0" x2="152.3" y2="176.8" stroke="#ffffff" stroke-width="10.2" stroke-linecap="round" opacity="1.0"/>
+<line x1="130.0" y1="146.0" x2="152.3" y2="176.8" stroke="#1f2933" stroke-width="7.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="152.3" y1="176.8" x2="188.0" y2="172.0" stroke="#ffffff" stroke-width="9.2" stroke-linecap="round" opacity="1.0"/>
+<line x1="152.3" y1="176.8" x2="188.0" y2="172.0" stroke="#1f2933" stroke-width="6.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="188.0" y1="172.0" x2="196.0" y2="190.0" stroke="#ffffff" stroke-width="8.2" stroke-linecap="round" opacity="1.0"/>
+<line x1="188.0" y1="172.0" x2="196.0" y2="190.0" stroke="#1f2933" stroke-width="5.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="76.0" y1="140.0" x2="76.0" y2="166.0" stroke="#ffffff" stroke-width="8.7" stroke-linecap="round" opacity="1.0"/>
+<line x1="76.0" y1="140.0" x2="76.0" y2="166.0" stroke="#1f2933" stroke-width="5.5" stroke-linecap="round" opacity="1.0"/>
+<line x1="76.0" y1="166.0" x2="76.0" y2="190.0" stroke="#ffffff" stroke-width="8.2" stroke-linecap="round" opacity="1.0"/>
+<line x1="76.0" y1="166.0" x2="76.0" y2="190.0" stroke="#1f2933" stroke-width="5.0" stroke-linecap="round" opacity="1.0"/>
+<circle cx="76.0" cy="190.0" r="2.6" fill="#1f2933"/>
+</g>
+<text x="120" y="212" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#9aa5b1" text-anchor="middle">start</text>
+</g>
+<g transform="translate(252,0)">
+<line x1="16.0" y1="196.0" x2="232.0" y2="196.0" stroke="#e4e7eb" stroke-width="2" stroke-linecap="round" opacity="1.0"/>
+<g class="prop prop-mat">
+<rect x="30" y="193.0" width="180" height="6" rx="3" fill="#cbd2d9"/>
+</g>
+<g class="limb far">
+<line x1="76.0" y1="141.0" x2="76.0" y2="162.5" stroke="#b8c2cc" stroke-width="5.5" stroke-linecap="round" opacity="1.0"/>
+<line x1="76.0" y1="162.5" x2="76.0" y2="185.5" stroke="#b8c2cc" stroke-width="5.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="130.0" y1="147.0" x2="152.4" y2="173.2" stroke="#b8c2cc" stroke-width="6.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="152.4" y1="173.2" x2="188.0" y2="167.5" stroke="#b8c2cc" stroke-width="5.5" stroke-linecap="round" opacity="1.0"/>
+<line x1="188.0" y1="167.5" x2="196.0" y2="185.5" stroke="#b8c2cc" stroke-width="4.5" stroke-linecap="round" opacity="1.0"/>
+</g>
+<polygon points="130.7,140.5 124.0,139.6 117.3,138.7 110.5,137.7 103.8,136.8 97.1,135.9 90.3,134.9 83.6,134.0 76.9,133.0 75.1,149.0 81.9,149.5 88.7,150.1 95.4,150.6 102.2,151.2 109.0,151.8 115.7,152.3 122.5,152.9 129.3,153.5" fill="#1f2933" stroke="#1f2933" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="76.0" y1="141.0" x2="73.0" y2="140.7" stroke="#1f2933" stroke-width="7" stroke-linecap="round" opacity="1.0"/>
+<circle cx="62.6" cy="139.5" r="8.5" fill="#ffffff" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="62.6" y1="147.2" x2="62.6" y2="151.5" stroke="#1f2933" stroke-width="2.2" stroke-linecap="round" opacity="1.0"/>
+<g class="limb near">
+<line x1="130.0" y1="147.0" x2="152.4" y2="177.7" stroke="#ffffff" stroke-width="10.2" stroke-linecap="round" opacity="1.0"/>
+<line x1="130.0" y1="147.0" x2="152.4" y2="177.7" stroke="#1f2933" stroke-width="7.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="152.4" y1="177.7" x2="188.0" y2="172.0" stroke="#ffffff" stroke-width="9.2" stroke-linecap="round" opacity="1.0"/>
+<line x1="152.4" y1="177.7" x2="188.0" y2="172.0" stroke="#1f2933" stroke-width="6.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="188.0" y1="172.0" x2="196.0" y2="190.0" stroke="#ffffff" stroke-width="8.2" stroke-linecap="round" opacity="1.0"/>
+<line x1="188.0" y1="172.0" x2="196.0" y2="190.0" stroke="#1f2933" stroke-width="5.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="76.0" y1="141.0" x2="76.0" y2="167.0" stroke="#ffffff" stroke-width="8.7" stroke-linecap="round" opacity="1.0"/>
+<line x1="76.0" y1="141.0" x2="76.0" y2="167.0" stroke="#1f2933" stroke-width="5.5" stroke-linecap="round" opacity="1.0"/>
+<line x1="76.0" y1="167.0" x2="76.0" y2="190.0" stroke="#ffffff" stroke-width="8.2" stroke-linecap="round" opacity="1.0"/>
+<line x1="76.0" y1="167.0" x2="76.0" y2="190.0" stroke="#1f2933" stroke-width="5.0" stroke-linecap="round" opacity="1.0"/>
+<circle cx="76.0" cy="190.0" r="2.6" fill="#1f2933"/>
+</g>
+<text x="120" y="212" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#9aa5b1" text-anchor="middle">end</text>
+</g>
+<text x="246" y="16" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1f2933" text-anchor="middle">Bear Plank Hold</text>
+</svg>

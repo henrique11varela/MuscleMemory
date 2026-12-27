@@ -1,0 +1,601 @@
+{
+  "$comment": "Machine-readable source registry. Human explanation, licence notes and robots.txt status live in .ai/references/sources.md. 'policy' values: allowed (facts may be cross-checked), link_only (cite the URL, never copy text), do_not_fetch (robots.txt or terms forbid automated access), personal_use (images may be fetched/copied locally for this private, unpublished personal-use app only; never redistribute).",
+  "version": 1,
+  "checked_at": "2026-12-16",
+  "sources": [
+    {
+      "id": "free_exercise_db",
+      "title": "free-exercise-db",
+      "resource": "https://github.com/yuhonas/free-exercise-db",
+      "license": "Unlicense (public domain)",
+      "policy": "allowed",
+      "kind": "dataset",
+      "notes": "887 exercises with equipment, level, force, mechanic and muscles. Vendored into data/exercises_base.json. Images in that repo are NOT public domain."
+    },
+    {
+      "id": "darebee",
+      "title": "Darebee",
+      "resource": "https://darebee.com/",
+      "license": "All rights reserved",
+      "policy": "do_not_fetch",
+      "kind": "website",
+      "notes": "robots.txt blocks AI crawlers by name (training, scraping and live fetching). Free programs readable by the user; link only."
+    },
+    {
+      "id": "nhs_exercise",
+      "title": "NHS Live Well - Exercise",
+      "resource": "https://www.nhs.uk/live-well/exercise/",
+      "license": "Crown copyright, Open Government Licence where stated",
+      "policy": "link_only",
+      "kind": "website",
+      "notes": "Public-health guidance for beginners; useful sanity check on dosage advice."
+    },
+    {
+      "id": "fitness_blender",
+      "title": "Fitness Blender",
+      "resource": "https://www.fitnessblender.com/",
+      "license": "All rights reserved",
+      "policy": "link_only",
+      "kind": "website",
+      "notes": "Follow-along full-body videos; useful for session structure, not for data."
+    },
+    {
+      "id": "ace_fitness",
+      "title": "ACE Exercise Library",
+      "resource": "https://www.acefitness.org/resources/everyone/exercise-library/",
+      "license": "All rights reserved",
+      "policy": "link_only",
+      "kind": "website",
+      "notes": "Technique standards from a certification body. Crawlable, but text must not be copied."
+    },
+    {
+      "id": "musclewiki",
+      "title": "MuscleWiki",
+      "resource": "https://musclewiki.com/",
+      "license": "All rights reserved",
+      "policy": "do_not_fetch",
+      "kind": "website",
+      "notes": "Returns 403 to scripted clients; /api/ disallowed in robots.txt. Anatomy-per-muscle browsing, useful for images later (needs a licence ask)."
+    },
+    {
+      "id": "yoga_with_adriene",
+      "title": "Yoga with Adriene",
+      "resource": "https://www.youtube.com/@yogawithadriene",
+      "license": "All rights reserved",
+      "policy": "link_only",
+      "kind": "video",
+      "notes": "Long-form mobility and yoga sessions."
+    },
+    {
+      "id": "hybrid_calisthenics",
+      "title": "Hybrid Calisthenics",
+      "resource": "https://www.hybridcalisthenics.com/",
+      "license": "All rights reserved",
+      "policy": "do_not_fetch",
+      "kind": "website",
+      "notes": "Beginner progression philosophy (minimum effective dose). robots.txt blocks AI crawlers. Link only."
+    },
+    {
+      "id": "caliverse",
+      "title": "Caliverse",
+      "resource": "https://caliverse.app/",
+      "license": "All rights reserved",
+      "policy": "link_only",
+      "kind": "app",
+      "notes": "Structured calisthenics plans and workouts."
+    },
+    {
+      "id": "thenx",
+      "title": "Thenx",
+      "resource": "https://thenx.com/",
+      "license": "All rights reserved",
+      "policy": "link_only",
+      "kind": "website",
+      "notes": "Freestyle and high-intensity calisthenics programming."
+    },
+    {
+      "id": "calisthenics_movement_yt",
+      "title": "Calisthenics Movement (YouTube)",
+      "resource": "https://www.youtube.com/@calimove",
+      "license": "All rights reserved",
+      "policy": "link_only",
+      "kind": "video",
+      "notes": "Technique breakdowns of bodyweight movements."
+    },
+    {
+      "id": "calisthenics_movement",
+      "title": "Calisthenics Movement",
+      "resource": "https://www.calimove.com/",
+      "license": "All rights reserved",
+      "policy": "link_only",
+      "kind": "program",
+      "notes": "Paid structured skill programs."
+    },
+    {
+      "id": "fitnessfaqs",
+      "title": "FitnessFAQs (YouTube)",
+      "resource": "https://www.youtube.com/@FitnessFAQs",
+      "license": "All rights reserved",
+      "policy": "link_only",
+      "kind": "video",
+      "notes": "Detailed strength progressions for muscle-up, handstand, planche."
+    },
+    {
+      "id": "strengthlog",
+      "title": "StrengthLog",
+      "resource": "https://www.strengthlog.com/",
+      "license": "All rights reserved",
+      "policy": "link_only",
+      "kind": "website",
+      "notes": "Exercise guides and training theory with sensible volume recommendations."
+    },
+    {
+      "id": "gmb_fitness",
+      "title": "GMB Fitness",
+      "resource": "https://gmb.io/",
+      "license": "All rights reserved",
+      "policy": "link_only",
+      "kind": "website",
+      "notes": "Movement quality, joint prep and skills. robots.txt allows crawling; content still copyrighted."
+    },
+    {
+      "id": "bodyweightfitness_sub",
+      "title": "r/bodyweightfitness",
+      "resource": "https://www.reddit.com/r/bodyweightfitness/",
+      "license": "Reddit Public Content Policy",
+      "policy": "do_not_fetch",
+      "kind": "community",
+      "notes": "robots.txt Disallow: /. Recommended Routine and Primer are useful reading for the plan generator's structure."
+    },
+    {
+      "id": "calisthenics_sub",
+      "title": "r/Calisthenics",
+      "resource": "https://www.reddit.com/r/Calisthenics/",
+      "license": "Reddit Public Content Policy",
+      "policy": "do_not_fetch",
+      "kind": "community",
+      "notes": "Community discussion; no automated access."
+    },
+    {
+      "id": "overcoming_gravity",
+      "title": "Overcoming Gravity (Steven Low)",
+      "resource": "https://stevenlow.org/overcoming-gravity/",
+      "license": "All rights reserved",
+      "policy": "link_only",
+      "kind": "book",
+      "notes": "Reference for progression ladders and programming principles."
+    },
+    {
+      "id": "convict_conditioning",
+      "title": "Convict Conditioning (Paul Wade)",
+      "resource": "https://www.goodreads.com/book/show/7307403-convict-conditioning",
+      "license": "All rights reserved",
+      "policy": "link_only",
+      "kind": "book",
+      "notes": "Ten-step ladders per movement family; popularised step-based progression."
+    },
+    {
+      "id": "wger",
+      "title": "wger",
+      "resource": "https://wger.de/",
+      "license": "CC-BY-SA",
+      "policy": "do_not_fetch",
+      "kind": "dataset",
+      "notes": "Open exercise database, but robots.txt disallows /api/v2. Would need an explicit agreement."
+    },
+    {
+      "id": "original",
+      "title": "Authored for this project",
+      "resource": null,
+      "license": "Own work",
+      "policy": "allowed",
+      "kind": "authored",
+      "notes": "Coaching cues, mistakes, sets and progression ladders written for this repository."
+    },
+    {
+      "id": "wikimedia_commons",
+      "title": "Wikimedia Commons",
+      "resource": "https://commons.wikimedia.org/",
+      "license": "CC BY-SA / CC BY / public domain per file",
+      "policy": "allowed",
+      "kind": "media",
+      "notes": "Free-licensed exercise photos and diagrams. Each file records its own licence and author; attribution is required for CC BY and CC BY-SA."
+    },
+    {
+      "id": "skimble_com",
+      "title": "skimble.com",
+      "resource": "https://skimble.com",
+      "license": "All rights reserved (personal local use only)",
+      "policy": "personal_use",
+      "kind": "media",
+      "notes": "Photo source for this private, unpublished app; URL and page recorded in data/media_map.json. Not for redistribution."
+    },
+    {
+      "id": "liftmanual_com",
+      "title": "liftmanual.com",
+      "resource": "https://liftmanual.com",
+      "license": "All rights reserved (personal local use only)",
+      "policy": "personal_use",
+      "kind": "media",
+      "notes": "Photo source for this private, unpublished app; URL and page recorded in data/media_map.json. Not for redistribution."
+    },
+    {
+      "id": "calisthenicsworld_org",
+      "title": "calisthenicsworld.org",
+      "resource": "https://calisthenicsworld.org",
+      "license": "All rights reserved (personal local use only)",
+      "policy": "personal_use",
+      "kind": "media",
+      "notes": "Photo source for this private, unpublished app; URL and page recorded in data/media_map.json. Not for redistribution."
+    },
+    {
+      "id": "calisteniapp_com",
+      "title": "calisteniapp.com",
+      "resource": "https://calisteniapp.com",
+      "license": "All rights reserved (personal local use only)",
+      "policy": "personal_use",
+      "kind": "media",
+      "notes": "Photo source for this private, unpublished app; URL and page recorded in data/media_map.json. Not for redistribution."
+    },
+    {
+      "id": "youtube_com",
+      "title": "youtube.com",
+      "resource": "https://youtube.com",
+      "license": "All rights reserved (personal local use only)",
+      "policy": "personal_use",
+      "kind": "media",
+      "notes": "Photo source for this private, unpublished app; URL and page recorded in data/media_map.json. Not for redistribution."
+    },
+    {
+      "id": "criticalbody_com",
+      "title": "criticalbody.com",
+      "resource": "https://criticalbody.com",
+      "license": "All rights reserved (personal local use only)",
+      "policy": "personal_use",
+      "kind": "media",
+      "notes": "Photo source for this private, unpublished app; URL and page recorded in data/media_map.json. Not for redistribution."
+    },
+    {
+      "id": "freetrainers_com",
+      "title": "freetrainers.com",
+      "resource": "https://freetrainers.com",
+      "license": "All rights reserved (personal local use only)",
+      "policy": "personal_use",
+      "kind": "media",
+      "notes": "Photo source for this private, unpublished app; URL and page recorded in data/media_map.json. Not for redistribution."
+    },
+    {
+      "id": "opstudiohk_com",
+      "title": "opstudiohk.com",
+      "resource": "https://opstudiohk.com",
+      "license": "All rights reserved (personal local use only)",
+      "policy": "personal_use",
+      "kind": "media",
+      "notes": "Photo source for this private, unpublished app; URL and page recorded in data/media_map.json. Not for redistribution."
+    },
+    {
+      "id": "fitnessvolt_com",
+      "title": "fitnessvolt.com",
+      "resource": "https://fitnessvolt.com",
+      "license": "All rights reserved (personal local use only)",
+      "policy": "personal_use",
+      "kind": "media",
+      "notes": "Photo source for this private, unpublished app; URL and page recorded in data/media_map.json. Not for redistribution."
+    },
+    {
+      "id": "medium_com",
+      "title": "medium.com",
+      "resource": "https://medium.com",
+      "license": "All rights reserved (personal local use only)",
+      "policy": "personal_use",
+      "kind": "media",
+      "notes": "Photo source for this private, unpublished app; URL and page recorded in data/media_map.json. Not for redistribution."
+    },
+    {
+      "id": "coachweb_com",
+      "title": "coachweb.com",
+      "resource": "https://coachweb.com",
+      "license": "All rights reserved (personal local use only)",
+      "policy": "personal_use",
+      "kind": "media",
+      "notes": "Photo source for this private, unpublished app; URL and page recorded in data/media_map.json. Not for redistribution."
+    },
+    {
+      "id": "motra_com",
+      "title": "motra.com",
+      "resource": "https://motra.com",
+      "license": "All rights reserved (personal local use only)",
+      "policy": "personal_use",
+      "kind": "media",
+      "notes": "Photo source for this private, unpublished app; URL and page recorded in data/media_map.json. Not for redistribution."
+    },
+    {
+      "id": "fitsimplify_com",
+      "title": "fitsimplify.com",
+      "resource": "https://fitsimplify.com",
+      "license": "All rights reserved (personal local use only)",
+      "policy": "personal_use",
+      "kind": "media",
+      "notes": "Photo source for this private, unpublished app; URL and page recorded in data/media_map.json. Not for redistribution."
+    },
+    {
+      "id": "pinterest_com",
+      "title": "pinterest.com",
+      "resource": "https://pinterest.com",
+      "license": "All rights reserved (personal local use only)",
+      "policy": "personal_use",
+      "kind": "media",
+      "notes": "Photo source for this private, unpublished app; URL and page recorded in data/media_map.json. Not for redistribution."
+    },
+    {
+      "id": "samarpanphysioclinic_com",
+      "title": "samarpanphysioclinic.com",
+      "resource": "https://samarpanphysioclinic.com",
+      "license": "All rights reserved (personal local use only)",
+      "policy": "personal_use",
+      "kind": "media",
+      "notes": "Photo source for this private, unpublished app; URL and page recorded in data/media_map.json. Not for redistribution."
+    },
+    {
+      "id": "muscleandstrength_com",
+      "title": "muscleandstrength.com",
+      "resource": "https://muscleandstrength.com",
+      "license": "All rights reserved (personal local use only)",
+      "policy": "personal_use",
+      "kind": "media",
+      "notes": "Photo source for this private, unpublished app; URL and page recorded in data/media_map.json. Not for redistribution."
+    },
+    {
+      "id": "backintelligence_com",
+      "title": "backintelligence.com",
+      "resource": "https://backintelligence.com",
+      "license": "All rights reserved (personal local use only)",
+      "policy": "personal_use",
+      "kind": "media",
+      "notes": "Photo source for this private, unpublished app; URL and page recorded in data/media_map.json. Not for redistribution."
+    },
+    {
+      "id": "setforset_com",
+      "title": "setforset.com",
+      "resource": "https://setforset.com",
+      "license": "All rights reserved (personal local use only)",
+      "policy": "personal_use",
+      "kind": "media",
+      "notes": "Photo source for this private, unpublished app; URL and page recorded in data/media_map.json. Not for redistribution."
+    },
+    {
+      "id": "gmb_io",
+      "title": "gmb.io",
+      "resource": "https://gmb.io",
+      "license": "All rights reserved (personal local use only)",
+      "policy": "personal_use",
+      "kind": "media",
+      "notes": "Photo source for this private, unpublished app; URL and page recorded in data/media_map.json. Not for redistribution."
+    },
+    {
+      "id": "muscleandfitness_com",
+      "title": "muscleandfitness.com",
+      "resource": "https://muscleandfitness.com",
+      "license": "All rights reserved (personal local use only)",
+      "policy": "personal_use",
+      "kind": "media",
+      "notes": "Photo source for this private, unpublished app; URL and page recorded in data/media_map.json. Not for redistribution."
+    },
+    {
+      "id": "self_com",
+      "title": "self.com",
+      "resource": "https://self.com",
+      "license": "All rights reserved (personal local use only)",
+      "policy": "personal_use",
+      "kind": "media",
+      "notes": "Photo source for this private, unpublished app; URL and page recorded in data/media_map.json. Not for redistribution."
+    },
+    {
+      "id": "totalworkout_fitness",
+      "title": "totalworkout.fitness",
+      "resource": "https://totalworkout.fitness",
+      "license": "All rights reserved (personal local use only)",
+      "policy": "personal_use",
+      "kind": "media",
+      "notes": "Photo source for this private, unpublished app; URL and page recorded in data/media_map.json. Not for redistribution."
+    },
+    {
+      "id": "jefit_com",
+      "title": "cdn.jefit.com",
+      "resource": "https://cdn.jefit.com",
+      "license": "All rights reserved (personal local use only)",
+      "policy": "personal_use",
+      "kind": "media",
+      "notes": "Photo source for this private, unpublished app; URL and page recorded in data/media_map.json. Not for redistribution."
+    },
+    {
+      "id": "conorharris_com",
+      "title": "conorharris.com",
+      "resource": "https://conorharris.com",
+      "license": "All rights reserved (personal local use only)",
+      "policy": "personal_use",
+      "kind": "media",
+      "notes": "Photo source for this private, unpublished app; URL and page recorded in data/media_map.json. Not for redistribution."
+    },
+    {
+      "id": "trainheroic_com",
+      "title": "trainheroic.com",
+      "resource": "https://trainheroic.com",
+      "license": "All rights reserved (personal local use only)",
+      "policy": "personal_use",
+      "kind": "media",
+      "notes": "Photo source for this private, unpublished app; URL and page recorded in data/media_map.json. Not for redistribution."
+    },
+    {
+      "id": "hingehealth_com",
+      "title": "hingehealth.com",
+      "resource": "https://hingehealth.com",
+      "license": "All rights reserved (personal local use only)",
+      "policy": "personal_use",
+      "kind": "media",
+      "notes": "Photo source for this private, unpublished app; URL and page recorded in data/media_map.json. Not for redistribution."
+    },
+    {
+      "id": "pikabu_ru",
+      "title": "pikabu.ru",
+      "resource": "https://pikabu.ru",
+      "license": "All rights reserved (personal local use only)",
+      "policy": "personal_use",
+      "kind": "media",
+      "notes": "Photo source for this private, unpublished app; URL and page recorded in data/media_map.json. Not for redistribution."
+    },
+    {
+      "id": "popsugar_com",
+      "title": "popsugar.com",
+      "resource": "https://popsugar.com",
+      "license": "All rights reserved (personal local use only)",
+      "policy": "personal_use",
+      "kind": "media",
+      "notes": "Photo source for this private, unpublished app; URL and page recorded in data/media_map.json. Not for redistribution."
+    },
+    {
+      "id": "julielohre_com",
+      "title": "julielohre.com",
+      "resource": "https://julielohre.com",
+      "license": "All rights reserved (personal local use only)",
+      "policy": "personal_use",
+      "kind": "media",
+      "notes": "Photo source for this private, unpublished app; URL and page recorded in data/media_map.json. Not for redistribution."
+    },
+    {
+      "id": "fitbod_me",
+      "title": "fitbod.me",
+      "resource": "https://fitbod.me",
+      "license": "All rights reserved (personal local use only)",
+      "policy": "personal_use",
+      "kind": "media",
+      "notes": "Photo source for this private, unpublished app; URL and page recorded in data/media_map.json. Not for redistribution."
+    },
+    {
+      "id": "marathonhandbook_com",
+      "title": "marathonhandbook.com",
+      "resource": "https://marathonhandbook.com",
+      "license": "All rights reserved (personal local use only)",
+      "policy": "personal_use",
+      "kind": "media",
+      "notes": "Photo source for this private, unpublished app; URL and page recorded in data/media_map.json. Not for redistribution."
+    },
+    {
+      "id": "soletreadmills_com",
+      "title": "soletreadmills.com",
+      "resource": "https://soletreadmills.com",
+      "license": "All rights reserved (personal local use only)",
+      "policy": "personal_use",
+      "kind": "media",
+      "notes": "Photo source for this private, unpublished app; URL and page recorded in data/media_map.json. Not for redistribution."
+    },
+    {
+      "id": "rollerderbyathletics_com",
+      "title": "rollerderbyathletics.com",
+      "resource": "https://rollerderbyathletics.com",
+      "license": "All rights reserved (personal local use only)",
+      "policy": "personal_use",
+      "kind": "media",
+      "notes": "Photo source for this private, unpublished app; URL and page recorded in data/media_map.json. Not for redistribution."
+    },
+    {
+      "id": "gymbox_de",
+      "title": "gymbox.de",
+      "resource": "https://gymbox.de",
+      "license": "All rights reserved (personal local use only)",
+      "policy": "personal_use",
+      "kind": "media",
+      "notes": "Photo source for this private, unpublished app; URL and page recorded in data/media_map.json. Not for redistribution."
+    },
+    {
+      "id": "virtuagym_com",
+      "title": "exercises.virtuagym.com",
+      "resource": "https://exercises.virtuagym.com",
+      "license": "All rights reserved (personal local use only)",
+      "policy": "personal_use",
+      "kind": "media",
+      "notes": "Photo source for this private, unpublished app; URL and page recorded in data/media_map.json. Not for redistribution."
+    },
+    {
+      "id": "ericflag_com",
+      "title": "ericflag.com",
+      "resource": "https://ericflag.com",
+      "license": "All rights reserved (personal local use only)",
+      "policy": "personal_use",
+      "kind": "media",
+      "notes": "Photo source for this private, unpublished app; URL and page recorded in data/media_map.json. Not for redistribution."
+    },
+    {
+      "id": "calistree_app",
+      "title": "calistree.app",
+      "resource": "https://calistree.app",
+      "license": "All rights reserved (personal local use only)",
+      "policy": "personal_use",
+      "kind": "media",
+      "notes": "Photo source for this private, unpublished app; URL and page recorded in data/media_map.json. Not for redistribution."
+    },
+    {
+      "id": "gymless_org",
+      "title": "gymless.org",
+      "resource": "https://gymless.org",
+      "license": "All rights reserved (personal local use only)",
+      "policy": "personal_use",
+      "kind": "media",
+      "notes": "Photo source for this private, unpublished app; URL and page recorded in data/media_map.json. Not for redistribution."
+    },
+    {
+      "id": "yogajournal_com",
+      "title": "yogajournal.com",
+      "resource": "https://yogajournal.com",
+      "license": "All rights reserved (personal local use only)",
+      "policy": "personal_use",
+      "kind": "media",
+      "notes": "Photo source for this private, unpublished app; URL and page recorded in data/media_map.json. Not for redistribution."
+    },
+    {
+      "id": "bodybuilding_wizard_com",
+      "title": "bodybuilding-wizard.com",
+      "resource": "https://bodybuilding-wizard.com",
+      "license": "All rights reserved (personal local use only)",
+      "policy": "personal_use",
+      "kind": "media",
+      "notes": "Photo source for this private, unpublished app; URL and page recorded in data/media_map.json. Not for redistribution."
+    },
+    {
+      "id": "google_storage",
+      "title": "storage.googleapis.com",
+      "resource": "https://storage.googleapis.com",
+      "license": "All rights reserved (personal local use only)",
+      "policy": "personal_use",
+      "kind": "media",
+      "notes": "Photo source for this private, unpublished app; URL and page recorded in data/media_map.json. Not for redistribution."
+    },
+    {
+      "id": "acropt_com",
+      "title": "acropt.com",
+      "resource": "https://acropt.com",
+      "license": "All rights reserved (personal local use only)",
+      "policy": "personal_use",
+      "kind": "media",
+      "notes": "Photo source for this private, unpublished app; URL and page recorded in data/media_map.json. Not for redistribution."
+    },
+    {
+      "id": "tomsguide_com",
+      "title": "tomsguide.com",
+      "resource": "https://tomsguide.com",
+      "license": "All rights reserved (personal local use only)",
+      "policy": "personal_use",
+      "kind": "media",
+      "notes": "Photo source for this private, unpublished app; URL and page recorded in data/media_map.json. Not for redistribution."
+    },
+    {
+      "id": "wellfitinsider_com",
+      "title": "wellfitinsider.com",
+      "resource": "https://wellfitinsider.com",
+      "license": "All rights reserved (personal local use only)",
+      "policy": "personal_use",
+      "kind": "media",
+      "notes": "Photo source for this private, unpublished app; URL and page recorded in data/media_map.json. Not for redistribution."
+    }
+  ]
+}

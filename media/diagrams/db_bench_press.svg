@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="492" height="220" viewBox="0 0 492 220" role="img" aria-label="Dumbbell Bench Press">
+<title>Dumbbell Bench Press</title>
+<desc>Lying on a bench with feet planted, lower the weights to chest level and press them straight up.</desc>
+<defs><marker id="arrowhead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#c2410c"/></marker></defs>
+<rect width="492" height="220" fill="#ffffff"/>
+<g transform="translate(6,0)">
+<line x1="16.0" y1="196.0" x2="232.0" y2="196.0" stroke="#e4e7eb" stroke-width="2" stroke-linecap="round" opacity="1.0"/>
+<g class="prop prop-bench">
+<line x1="56.0" y1="152.0" x2="156.0" y2="152.0" stroke="#52606d" stroke-width="7" stroke-linecap="round" opacity="1.0"/>
+<line x1="66.0" y1="152.0" x2="66.0" y2="196.0" stroke="#52606d" stroke-width="3" stroke-linecap="round" opacity="1.0"/>
+<line x1="146.0" y1="152.0" x2="146.0" y2="196.0" stroke="#52606d" stroke-width="3" stroke-linecap="round" opacity="1.0"/>
+</g>
+<g class="limb far">
+<line x1="84.0" y1="146.0" x2="84.0" y2="115.5" stroke="#b8c2cc" stroke-width="5.5" stroke-linecap="round" opacity="1.0"/>
+<line x1="84.0" y1="115.5" x2="84.0" y2="91.5" stroke="#b8c2cc" stroke-width="5.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="136.0" y1="150.0" x2="174.0" y2="145.6" stroke="#b8c2cc" stroke-width="6.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="174.0" y1="145.6" x2="176.0" y2="181.5" stroke="#b8c2cc" stroke-width="5.5" stroke-linecap="round" opacity="1.0"/>
+<line x1="176.0" y1="181.5" x2="188.0" y2="185.5" stroke="#b8c2cc" stroke-width="4.5" stroke-linecap="round" opacity="1.0"/>
+</g>
+<polygon points="136.5,143.5 130.0,142.8 123.5,142.1 117.0,141.5 110.6,140.8 104.1,140.1 97.6,139.4 91.1,138.7 84.6,138.0 83.4,154.0 89.9,154.3 96.4,154.6 102.9,154.9 109.4,155.2 116.0,155.5 122.5,155.9 129.0,156.2 135.5,156.5" fill="#1f2933" stroke="#1f2933" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="84.0" y1="146.0" x2="81.0" y2="145.8" stroke="#1f2933" stroke-width="7" stroke-linecap="round" opacity="1.0"/>
+<circle cx="70.5" cy="145.0" r="8.5" fill="#ffffff" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="70.5" y1="137.3" x2="70.5" y2="133.0" stroke="#1f2933" stroke-width="2.2" stroke-linecap="round" opacity="1.0"/>
+<g class="limb near">
+<line x1="136.0" y1="150.0" x2="174.0" y2="150.1" stroke="#ffffff" stroke-width="10.2" stroke-linecap="round" opacity="1.0"/>
+<line x1="136.0" y1="150.0" x2="174.0" y2="150.1" stroke="#1f2933" stroke-width="7.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="174.0" y1="150.1" x2="176.0" y2="186.0" stroke="#ffffff" stroke-width="9.2" stroke-linecap="round" opacity="1.0"/>
+<line x1="174.0" y1="150.1" x2="176.0" y2="186.0" stroke="#1f2933" stroke-width="6.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="176.0" y1="186.0" x2="188.0" y2="190.0" stroke="#ffffff" stroke-width="8.2" stroke-linecap="round" opacity="1.0"/>
+<line x1="176.0" y1="186.0" x2="188.0" y2="190.0" stroke="#1f2933" stroke-width="5.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="84.0" y1="146.0" x2="84.0" y2="120.0" stroke="#ffffff" stroke-width="8.7" stroke-linecap="round" opacity="1.0"/>
+<line x1="84.0" y1="146.0" x2="84.0" y2="120.0" stroke="#1f2933" stroke-width="5.5" stroke-linecap="round" opacity="1.0"/>
+<line x1="84.0" y1="120.0" x2="84.0" y2="96.0" stroke="#ffffff" stroke-width="8.2" stroke-linecap="round" opacity="1.0"/>
+<line x1="84.0" y1="120.0" x2="84.0" y2="96.0" stroke="#1f2933" stroke-width="5.0" stroke-linecap="round" opacity="1.0"/>
+<circle cx="84.0" cy="96.0" r="2.6" fill="#1f2933"/>
+</g>
+<g class="prop prop-dumbbell">
+<line x1="76.0" y1="96.0" x2="92.0" y2="96.0" stroke="#c2410c" stroke-width="4" stroke-linecap="round" opacity="1.0"/>
+<circle cx="76.0" cy="96.0" r="3.2" fill="#c2410c"/>
+<circle cx="92.0" cy="96.0" r="3.2" fill="#c2410c"/>
+</g>
+<text x="120" y="212" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#9aa5b1" text-anchor="middle">start</text>
+</g>
+<g transform="translate(252,0)">
+<line x1="16.0" y1="196.0" x2="232.0" y2="196.0" stroke="#e4e7eb" stroke-width="2" stroke-linecap="round" opacity="1.0"/>
+<g class="prop prop-bench">
+<line x1="56.0" y1="152.0" x2="156.0" y2="152.0" stroke="#52606d" stroke-width="7" stroke-linecap="round" opacity="1.0"/>
+<line x1="66.0" y1="152.0" x2="66.0" y2="196.0" stroke="#52606d" stroke-width="3" stroke-linecap="round" opacity="1.0"/>
+<line x1="146.0" y1="152.0" x2="146.0" y2="196.0" stroke="#52606d" stroke-width="3" stroke-linecap="round" opacity="1.0"/>
+</g>
+<g class="limb far">
+<line x1="84.0" y1="146.0" x2="109.7" y2="145.4" stroke="#b8c2cc" stroke-width="5.5" stroke-linecap="round" opacity="1.0"/>
+<line x1="109.7" y1="145.4" x2="108.0" y2="121.5" stroke="#b8c2cc" stroke-width="5.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="136.0" y1="150.0" x2="174.0" y2="145.6" stroke="#b8c2cc" stroke-width="6.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="174.0" y1="145.6" x2="176.0" y2="181.5" stroke="#b8c2cc" stroke-width="5.5" stroke-linecap="round" opacity="1.0"/>
+<line x1="176.0" y1="181.5" x2="188.0" y2="185.5" stroke="#b8c2cc" stroke-width="4.5" stroke-linecap="round" opacity="1.0"/>
+</g>
+<polygon points="136.5,143.5 130.0,142.8 123.5,142.1 117.0,141.5 110.6,140.8 104.1,140.1 97.6,139.4 91.1,138.7 84.6,138.0 83.4,154.0 89.9,154.3 96.4,154.6 102.9,154.9 109.4,155.2 116.0,155.5 122.5,155.9 129.0,156.2 135.5,156.5" fill="#1f2933" stroke="#1f2933" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="84.0" y1="146.0" x2="81.0" y2="145.8" stroke="#1f2933" stroke-width="7" stroke-linecap="round" opacity="1.0"/>
+<circle cx="70.5" cy="145.0" r="8.5" fill="#ffffff" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="70.5" y1="137.3" x2="70.5" y2="133.0" stroke="#1f2933" stroke-width="2.2" stroke-linecap="round" opacity="1.0"/>
+<g class="limb near">
+<line x1="136.0" y1="150.0" x2="174.0" y2="150.1" stroke="#ffffff" stroke-width="10.2" stroke-linecap="round" opacity="1.0"/>
+<line x1="136.0" y1="150.0" x2="174.0" y2="150.1" stroke="#1f2933" stroke-width="7.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="174.0" y1="150.1" x2="176.0" y2="186.0" stroke="#ffffff" stroke-width="9.2" stroke-linecap="round" opacity="1.0"/>
+<line x1="174.0" y1="150.1" x2="176.0" y2="186.0" stroke="#1f2933" stroke-width="6.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="176.0" y1="186.0" x2="188.0" y2="190.0" stroke="#ffffff" stroke-width="8.2" stroke-linecap="round" opacity="1.0"/>
+<line x1="176.0" y1="186.0" x2="188.0" y2="190.0" stroke="#1f2933" stroke-width="5.0" stroke-linecap="round" opacity="1.0"/>
+<line x1="84.0" y1="146.0" x2="109.7" y2="149.9" stroke="#ffffff" stroke-width="8.7" stroke-linecap="round" opacity="1.0"/>
+<line x1="84.0" y1="146.0" x2="109.7" y2="149.9" stroke="#1f2933" stroke-width="5.5" stroke-linecap="round" opacity="1.0"/>
+<line x1="109.7" y1="149.9" x2="108.0" y2="126.0" stroke="#ffffff" stroke-width="8.2" stroke-linecap="round" opacity="1.0"/>
+<line x1="109.7" y1="149.9" x2="108.0" y2="126.0" stroke="#1f2933" stroke-width="5.0" stroke-linecap="round" opacity="1.0"/>
+<circle cx="108.0" cy="126.0" r="2.6" fill="#1f2933"/>
+</g>
+<g class="prop prop-dumbbell">
+<line x1="100.0" y1="126.6" x2="116.0" y2="125.4" stroke="#c2410c" stroke-width="4" stroke-linecap="round" opacity="1.0"/>
+<circle cx="100.0" cy="126.6" r="3.2" fill="#c2410c"/>
+<circle cx="116.0" cy="125.4" r="3.2" fill="#c2410c"/>
+</g>
+<line x1="85.8" y1="146.7" x2="106.7" y2="171.0" stroke="#c2410c" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrowhead)" class="motion-arrow"/>
+<text x="120" y="212" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#9aa5b1" text-anchor="middle">end</text>
+</g>
+<text x="246" y="16" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1f2933" text-anchor="middle">Dumbbell Bench Press</text>
+</svg>

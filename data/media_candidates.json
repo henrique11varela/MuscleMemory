@@ -1,0 +1,1686 @@
+{
+ "band_front_raise": {
+  "name": "Band Front Raise",
+  "candidates": [
+   {
+    "name": "Front Raise And Pullover",
+    "score": 0.6,
+    "images": [
+     "Front_Raise_And_Pullover/0.jpg",
+     "Front_Raise_And_Pullover/1.jpg"
+    ]
+   }
+  ]
+ },
+ "band_glute_kickback": {
+  "name": "Band Glute Kickback",
+  "candidates": [
+   {
+    "name": "Glute Kickback",
+    "score": 0.6,
+    "images": [
+     "Glute_Kickback/0.jpg",
+     "Glute_Kickback/1.jpg"
+    ]
+   }
+  ]
+ },
+ "band_hip_abduction": {
+  "name": "Band Hip Abduction",
+  "candidates": [
+   {
+    "name": "Band Hip Adductions",
+    "score": 0.6,
+    "images": [
+     "Band_Hip_Adductions/0.jpg",
+     "Band_Hip_Adductions/1.jpg"
+    ]
+   }
+  ]
+ },
+ "band_lateral_raise": {
+  "name": "Band Lateral Raise",
+  "candidates": [
+   {
+    "name": "Lateral Raise - With Bands",
+    "score": 0.8,
+    "images": [
+     "Lateral_Raise_-_With_Bands/0.jpg",
+     "Lateral_Raise_-_With_Bands/1.jpg"
+    ]
+   },
+   {
+    "name": "Side Lateral Raise",
+    "score": 0.6,
+    "images": [
+     "Side_Lateral_Raise/0.jpg",
+     "Side_Lateral_Raise/1.jpg"
+    ]
+   }
+  ]
+ },
+ "band_triceps_extension": {
+  "name": "Band Triceps Extension",
+  "candidates": [
+   {
+    "name": "Machine Triceps Extension",
+    "score": 0.6,
+    "images": [
+     "Machine_Triceps_Extension/0.jpg",
+     "Machine_Triceps_Extension/1.jpg"
+    ]
+   }
+  ]
+ },
+ "calf_raise": {
+  "name": "Calf Raise",
+  "candidates": [
+   {
+    "name": "Calf Raise On A Dumbbell",
+    "score": 0.6,
+    "images": [
+     "Calf_Raise_On_A_Dumbbell/0.jpg",
+     "Calf_Raise_On_A_Dumbbell/1.jpg"
+    ]
+   },
+   {
+    "name": "Seated Calf Raise",
+    "score": 0.6,
+    "images": [
+     "Seated_Calf_Raise/0.jpg",
+     "Seated_Calf_Raise/1.jpg"
+    ]
+   }
+  ]
+ },
+ "deficit_calf_raise": {
+  "name": "Deficit Calf Raise",
+  "candidates": [
+   {
+    "name": "Calf Raise On A Dumbbell",
+    "score": 0.6,
+    "images": [
+     "Calf_Raise_On_A_Dumbbell/0.jpg",
+     "Calf_Raise_On_A_Dumbbell/1.jpg"
+    ]
+   },
+   {
+    "name": "Seated Calf Raise",
+    "score": 0.6,
+    "images": [
+     "Seated_Calf_Raise/0.jpg",
+     "Seated_Calf_Raise/1.jpg"
+    ]
+   }
+  ]
+ },
+ "db_biceps_curl": {
+  "name": "Dumbbell Biceps Curl",
+  "candidates": [
+   {
+    "name": "Dumbbell Bicep Curl",
+    "score": 0.6,
+    "images": [
+     "Dumbbell_Bicep_Curl/0.jpg",
+     "Dumbbell_Bicep_Curl/1.jpg"
+    ]
+   }
+  ]
+ },
+ "db_calf_raise": {
+  "name": "Dumbbell Calf Raise",
+  "candidates": [
+   {
+    "name": "Calf Raise On A Dumbbell",
+    "score": 0.8,
+    "images": [
+     "Calf_Raise_On_A_Dumbbell/0.jpg",
+     "Calf_Raise_On_A_Dumbbell/1.jpg"
+    ]
+   },
+   {
+    "name": "Standing Dumbbell Calf Raise",
+    "score": 0.71,
+    "images": [
+     "Standing_Dumbbell_Calf_Raise/0.jpg",
+     "Standing_Dumbbell_Calf_Raise/1.jpg"
+    ]
+   },
+   {
+    "name": "Seated Calf Raise",
+    "score": 0.6,
+    "images": [
+     "Seated_Calf_Raise/0.jpg",
+     "Seated_Calf_Raise/1.jpg"
+    ]
+   }
+  ]
+ },
+ "db_front_raise": {
+  "name": "Dumbbell Front Raise",
+  "candidates": [
+   {
+    "name": "Front Dumbbell Raise",
+    "score": 0.6,
+    "images": [
+     "Front_Dumbbell_Raise/0.jpg",
+     "Front_Dumbbell_Raise/1.jpg"
+    ]
+   },
+   {
+    "name": "Front Raise And Pullover",
+    "score": 0.6,
+    "images": [
+     "Front_Raise_And_Pullover/0.jpg",
+     "Front_Raise_And_Pullover/1.jpg"
+    ]
+   },
+   {
+    "name": "Front Two-Dumbbell Raise",
+    "score": 0.6,
+    "images": [
+     "Front_Two-Dumbbell_Raise/0.jpg",
+     "Front_Two-Dumbbell_Raise/1.jpg"
+    ]
+   }
+  ]
+ },
+ "db_hammer_curl": {
+  "name": "Dumbbell Hammer Curl",
+  "candidates": [
+   {
+    "name": "Alternate Hammer Curl",
+    "score": 0.6,
+    "images": [
+     "Alternate_Hammer_Curl/0.jpg",
+     "Alternate_Hammer_Curl/1.jpg"
+    ]
+   },
+   {
+    "name": "Cross Body Hammer Curl",
+    "score": 0.6,
+    "images": [
+     "Cross_Body_Hammer_Curl/0.jpg",
+     "Cross_Body_Hammer_Curl/1.jpg"
+    ]
+   }
+  ]
+ },
+ "db_lateral_raise": {
+  "name": "Dumbbell Lateral Raise",
+  "candidates": [
+   {
+    "name": "Lateral Raise - With Bands",
+    "score": 0.6,
+    "images": [
+     "Lateral_Raise_-_With_Bands/0.jpg",
+     "Lateral_Raise_-_With_Bands/1.jpg"
+    ]
+   },
+   {
+    "name": "Side Lateral Raise",
+    "score": 0.6,
+    "images": [
+     "Side_Lateral_Raise/0.jpg",
+     "Side_Lateral_Raise/1.jpg"
+    ]
+   }
+  ]
+ },
+ "db_triceps_extension": {
+  "name": "Dumbbell Overhead Triceps Extension",
+  "candidates": [
+   {
+    "name": "Sled Overhead Triceps Extension",
+    "score": 0.71,
+    "images": [
+     "Sled_Overhead_Triceps_Extension/0.jpg",
+     "Sled_Overhead_Triceps_Extension/1.jpg"
+    ]
+   }
+  ]
+ },
+ "db_shrug": {
+  "name": "Dumbbell Shrug",
+  "candidates": [
+   {
+    "name": "Dumbbell Shrug",
+    "score": 1.0,
+    "images": [
+     "Dumbbell_Shrug/0.jpg",
+     "Dumbbell_Shrug/1.jpg"
+    ]
+   }
+  ]
+ },
+ "inchworm": {
+  "name": "Inchworm",
+  "candidates": [
+   {
+    "name": "Inchworm",
+    "score": 1.0,
+    "images": [
+     "Inchworm/0.jpg",
+     "Inchworm/1.jpg"
+    ]
+   }
+  ]
+ },
+ "star_jump": {
+  "name": "Star Jump",
+  "candidates": [
+   {
+    "name": "Star Jump",
+    "score": 1.0,
+    "images": [
+     "Star_Jump/0.jpg",
+     "Star_Jump/1.jpg"
+    ]
+   }
+  ]
+ },
+ "tuck_jump": {
+  "name": "Tuck Jump",
+  "candidates": [
+   {
+    "name": "Knee Tuck Jump",
+    "score": 0.6,
+    "images": [
+     "Knee_Tuck_Jump/0.jpg",
+     "Knee_Tuck_Jump/1.jpg"
+    ]
+   }
+  ]
+ },
+ "band_pallof_press": {
+  "name": "Band Pallof Press",
+  "candidates": [
+   {
+    "name": "Pallof Press",
+    "score": 0.6,
+    "images": [
+     "Pallof_Press/0.jpg",
+     "Pallof_Press/1.jpg"
+    ]
+   },
+   {
+    "name": "Pallof Press With Rotation",
+    "score": 0.6,
+    "images": [
+     "Pallof_Press_With_Rotation/0.jpg",
+     "Pallof_Press_With_Rotation/1.jpg"
+    ]
+   }
+  ]
+ },
+ "dead_bug": {
+  "name": "Dead Bug",
+  "candidates": [
+   {
+    "name": "Dead Bug",
+    "score": 1.0,
+    "images": [
+     "Dead_Bug/0.jpg",
+     "Dead_Bug/1.jpg"
+    ]
+   }
+  ]
+ },
+ "hanging_leg_raise": {
+  "name": "Hanging Leg Raise",
+  "candidates": [
+   {
+    "name": "Hanging Leg Raise",
+    "score": 1.0,
+    "images": [
+     "Hanging_Leg_Raise/0.jpg",
+     "Hanging_Leg_Raise/1.jpg"
+    ]
+   }
+  ]
+ },
+ "leg_raise": {
+  "name": "Lying Leg Raise",
+  "candidates": [
+   {
+    "name": "Hanging Leg Raise",
+    "score": 0.6,
+    "images": [
+     "Hanging_Leg_Raise/0.jpg",
+     "Hanging_Leg_Raise/1.jpg"
+    ]
+   },
+   {
+    "name": "Lying Bent Leg Groin",
+    "score": 0.6,
+    "images": [
+     "Lying_Bent_Leg_Groin/0.jpg",
+     "Lying_Bent_Leg_Groin/1.jpg"
+    ]
+   },
+   {
+    "name": "Lying Leg Curls",
+    "score": 0.6,
+    "images": [
+     "Lying_Leg_Curls/0.jpg",
+     "Lying_Leg_Curls/1.jpg"
+    ]
+   }
+  ]
+ },
+ "mountain_climber": {
+  "name": "Mountain Climber",
+  "candidates": [
+   {
+    "name": "Mountain Climbers",
+    "score": 0.67,
+    "images": [
+     "Mountain_Climbers/0.jpg",
+     "Mountain_Climbers/1.jpg"
+    ]
+   }
+  ]
+ },
+ "plank": {
+  "name": "Plank",
+  "candidates": [
+   {
+    "name": "Plank",
+    "score": 1.0,
+    "images": [
+     "Plank/0.jpg",
+     "Plank/1.jpg"
+    ]
+   }
+  ]
+ },
+ "reverse_crunch": {
+  "name": "Reverse Crunch",
+  "candidates": [
+   {
+    "name": "Reverse Crunch",
+    "score": 1.0,
+    "images": [
+     "Reverse_Crunch/0.jpg",
+     "Reverse_Crunch/1.jpg"
+    ]
+   },
+   {
+    "name": "Cable Reverse Crunch",
+    "score": 0.6,
+    "images": [
+     "Cable_Reverse_Crunch/0.jpg",
+     "Cable_Reverse_Crunch/1.jpg"
+    ]
+   },
+   {
+    "name": "Decline Reverse Crunch",
+    "score": 0.6,
+    "images": [
+     "Decline_Reverse_Crunch/0.jpg",
+     "Decline_Reverse_Crunch/1.jpg"
+    ]
+   }
+  ]
+ },
+ "russian_twist": {
+  "name": "Russian Twist",
+  "candidates": [
+   {
+    "name": "Russian Twist",
+    "score": 1.0,
+    "images": [
+     "Russian_Twist/0.jpg",
+     "Russian_Twist/1.jpg"
+    ]
+   }
+  ]
+ },
+ "band_good_morning": {
+  "name": "Band Good Morning",
+  "candidates": [
+   {
+    "name": "Band Good Morning",
+    "score": 1.0,
+    "images": [
+     "Band_Good_Morning/0.jpg",
+     "Band_Good_Morning/1.jpg"
+    ]
+   },
+   {
+    "name": "Good Morning",
+    "score": 0.6,
+    "images": [
+     "Good_Morning/0.jpg",
+     "Good_Morning/1.jpg"
+    ]
+   }
+  ]
+ },
+ "good_morning": {
+  "name": "Bodyweight Good Morning",
+  "candidates": [
+   {
+    "name": "Band Good Morning",
+    "score": 0.6,
+    "images": [
+     "Band_Good_Morning/0.jpg",
+     "Band_Good_Morning/1.jpg"
+    ]
+   },
+   {
+    "name": "Good Morning",
+    "score": 0.6,
+    "images": [
+     "Good_Morning/0.jpg",
+     "Good_Morning/1.jpg"
+    ]
+   }
+  ]
+ },
+ "db_hip_thrust": {
+  "name": "Dumbbell Hip Thrust",
+  "candidates": [
+   {
+    "name": "Barbell Hip Thrust",
+    "score": 0.6,
+    "images": [
+     "Barbell_Hip_Thrust/0.jpg",
+     "Barbell_Hip_Thrust/1.jpg"
+    ]
+   }
+  ]
+ },
+ "db_rdl": {
+  "name": "Dumbbell Romanian Deadlift",
+  "candidates": [
+   {
+    "name": "Romanian Deadlift",
+    "score": 0.6,
+    "images": [
+     "Romanian_Deadlift/0.jpg",
+     "Romanian_Deadlift/1.jpg"
+    ]
+   },
+   {
+    "name": "Romanian Deadlift from Deficit",
+    "score": 0.6,
+    "images": [
+     "Romanian_Deadlift_from_Deficit/0.jpg",
+     "Romanian_Deadlift_from_Deficit/1.jpg"
+    ]
+   }
+  ]
+ },
+ "glute_bridge": {
+  "name": "Glute Bridge",
+  "candidates": [
+   {
+    "name": "Barbell Glute Bridge",
+    "score": 0.6,
+    "images": [
+     "Barbell_Glute_Bridge/0.jpg",
+     "Barbell_Glute_Bridge/1.jpg"
+    ]
+   }
+  ]
+ },
+ "glute_bridge_march": {
+  "name": "Glute Bridge March",
+  "candidates": [
+   {
+    "name": "Barbell Glute Bridge",
+    "score": 0.6,
+    "images": [
+     "Barbell_Glute_Bridge/0.jpg",
+     "Barbell_Glute_Bridge/1.jpg"
+    ]
+   }
+  ]
+ },
+ "hip_thrust": {
+  "name": "Hip Thrust",
+  "candidates": [
+   {
+    "name": "Barbell Hip Thrust",
+    "score": 0.6,
+    "images": [
+     "Barbell_Hip_Thrust/0.jpg",
+     "Barbell_Hip_Thrust/1.jpg"
+    ]
+   }
+  ]
+ },
+ "kb_clean": {
+  "name": "Kettlebell Clean",
+  "candidates": [
+   {
+    "name": "Two-Arm Kettlebell Clean",
+    "score": 0.6,
+    "images": [
+     "Two-Arm_Kettlebell_Clean/0.jpg",
+     "Two-Arm_Kettlebell_Clean/1.jpg"
+    ]
+   }
+  ]
+ },
+ "reverse_hyper": {
+  "name": "Reverse Hyperextension",
+  "candidates": [
+   {
+    "name": "Reverse Hyperextension",
+    "score": 1.0,
+    "images": [
+     "Reverse_Hyperextension/0.jpg",
+     "Reverse_Hyperextension/1.jpg"
+    ]
+   }
+  ]
+ },
+ "single_leg_glute_bridge": {
+  "name": "Single-Leg Glute Bridge",
+  "candidates": [
+   {
+    "name": "Single Leg Glute Bridge",
+    "score": 1.0,
+    "images": [
+     "Single_Leg_Glute_Bridge/0.jpg",
+     "Single_Leg_Glute_Bridge/1.jpg"
+    ]
+   }
+  ]
+ },
+ "superman": {
+  "name": "Superman Hold",
+  "candidates": [
+   {
+    "name": "Superman",
+    "score": 1.0,
+    "images": [
+     "Superman/0.jpg",
+     "Superman/1.jpg"
+    ]
+   }
+  ]
+ },
+ "band_face_pull": {
+  "name": "Band Face Pull",
+  "candidates": [
+   {
+    "name": "Face Pull",
+    "score": 0.6,
+    "images": [
+     "Face_Pull/0.jpg",
+     "Face_Pull/1.jpg"
+    ]
+   }
+  ]
+ },
+ "band_pull_apart": {
+  "name": "Band Pull-Apart",
+  "candidates": [
+   {
+    "name": "Band Pull Apart",
+    "score": 1.0,
+    "images": [
+     "Band_Pull_Apart/0.jpg",
+     "Band_Pull_Apart/1.jpg"
+    ]
+   }
+  ]
+ },
+ "db_row": {
+  "name": "Dumbbell Row",
+  "candidates": [
+   {
+    "name": "Bent Over Two-Dumbbell Row",
+    "score": 1.0,
+    "images": [
+     "Bent_Over_Two-Dumbbell_Row/0.jpg",
+     "Bent_Over_Two-Dumbbell_Row/1.jpg"
+    ]
+   }
+  ]
+ },
+ "db_renegade_row": {
+  "name": "Renegade Row",
+  "candidates": [
+   {
+    "name": "Alternating Renegade Row",
+    "score": 0.6,
+    "images": [
+     "Alternating_Renegade_Row/0.jpg",
+     "Alternating_Renegade_Row/1.jpg"
+    ]
+   }
+  ]
+ },
+ "archer_push_up": {
+  "name": "Archer Push-Up",
+  "candidates": [
+   {
+    "name": "Clock Push-Up",
+    "score": 0.6,
+    "images": [
+     "Clock_Push-Up/0.jpg",
+     "Clock_Push-Up/1.jpg"
+    ]
+   },
+   {
+    "name": "Decline Push-Up",
+    "score": 0.6,
+    "images": [
+     "Decline_Push-Up/0.jpg",
+     "Decline_Push-Up/1.jpg"
+    ]
+   },
+   {
+    "name": "Incline Push-Up",
+    "score": 0.6,
+    "images": [
+     "Incline_Push-Up/0.jpg",
+     "Incline_Push-Up/1.jpg"
+    ]
+   }
+  ]
+ },
+ "band_press": {
+  "name": "Band Chest Press",
+  "candidates": [
+   {
+    "name": "Cable Chest Press",
+    "score": 0.6,
+    "images": [
+     "Cable_Chest_Press/0.jpg",
+     "Cable_Chest_Press/1.jpg"
+    ]
+   },
+   {
+    "name": "Leverage Chest Press",
+    "score": 0.6,
+    "images": [
+     "Leverage_Chest_Press/0.jpg",
+     "Leverage_Chest_Press/1.jpg"
+    ]
+   }
+  ]
+ },
+ "clap_push_up": {
+  "name": "Clap Push-Up",
+  "candidates": [
+   {
+    "name": "Clock Push-Up",
+    "score": 0.6,
+    "images": [
+     "Clock_Push-Up/0.jpg",
+     "Clock_Push-Up/1.jpg"
+    ]
+   },
+   {
+    "name": "Decline Push-Up",
+    "score": 0.6,
+    "images": [
+     "Decline_Push-Up/0.jpg",
+     "Decline_Push-Up/1.jpg"
+    ]
+   },
+   {
+    "name": "Incline Push-Up",
+    "score": 0.6,
+    "images": [
+     "Incline_Push-Up/0.jpg",
+     "Incline_Push-Up/1.jpg"
+    ]
+   }
+  ]
+ },
+ "decline_push_up": {
+  "name": "Decline Push-Up",
+  "candidates": [
+   {
+    "name": "Decline Push-Up",
+    "score": 1.0,
+    "images": [
+     "Decline_Push-Up/0.jpg",
+     "Decline_Push-Up/1.jpg"
+    ]
+   },
+   {
+    "name": "Clock Push-Up",
+    "score": 0.6,
+    "images": [
+     "Clock_Push-Up/0.jpg",
+     "Clock_Push-Up/1.jpg"
+    ]
+   },
+   {
+    "name": "Incline Push-Up",
+    "score": 0.6,
+    "images": [
+     "Incline_Push-Up/0.jpg",
+     "Incline_Push-Up/1.jpg"
+    ]
+   }
+  ]
+ },
+ "diamond_push_up": {
+  "name": "Diamond Push-Up",
+  "candidates": [
+   {
+    "name": "Clock Push-Up",
+    "score": 0.6,
+    "images": [
+     "Clock_Push-Up/0.jpg",
+     "Clock_Push-Up/1.jpg"
+    ]
+   },
+   {
+    "name": "Decline Push-Up",
+    "score": 0.6,
+    "images": [
+     "Decline_Push-Up/0.jpg",
+     "Decline_Push-Up/1.jpg"
+    ]
+   },
+   {
+    "name": "Incline Push-Up",
+    "score": 0.6,
+    "images": [
+     "Incline_Push-Up/0.jpg",
+     "Incline_Push-Up/1.jpg"
+    ]
+   }
+  ]
+ },
+ "db_bench_press": {
+  "name": "Dumbbell Bench Press",
+  "candidates": [
+   {
+    "name": "Dumbbell Bench Press",
+    "score": 1.0,
+    "images": [
+     "Dumbbell_Bench_Press/0.jpg",
+     "Dumbbell_Bench_Press/1.jpg"
+    ]
+   },
+   {
+    "name": "Decline Dumbbell Bench Press",
+    "score": 0.71,
+    "images": [
+     "Decline_Dumbbell_Bench_Press/0.jpg",
+     "Decline_Dumbbell_Bench_Press/1.jpg"
+    ]
+   },
+   {
+    "name": "Bench Press - Powerlifting",
+    "score": 0.6,
+    "images": [
+     "Bench_Press_-_Powerlifting/0.jpg",
+     "Bench_Press_-_Powerlifting/1.jpg"
+    ]
+   }
+  ]
+ },
+ "db_chest_fly": {
+  "name": "Dumbbell Floor Fly",
+  "candidates": [
+   {
+    "name": "Dumbbell Floor Press",
+    "score": 0.6,
+    "images": [
+     "Dumbbell_Floor_Press/0.jpg",
+     "Dumbbell_Floor_Press/1.jpg"
+    ]
+   }
+  ]
+ },
+ "db_floor_press": {
+  "name": "Dumbbell Floor Press",
+  "candidates": [
+   {
+    "name": "Dumbbell Floor Press",
+    "score": 1.0,
+    "images": [
+     "Dumbbell_Floor_Press/0.jpg",
+     "Dumbbell_Floor_Press/1.jpg"
+    ]
+   },
+   {
+    "name": "Alternating Floor Press",
+    "score": 0.6,
+    "images": [
+     "Alternating_Floor_Press/0.jpg",
+     "Alternating_Floor_Press/1.jpg"
+    ]
+   },
+   {
+    "name": "Floor Press",
+    "score": 0.6,
+    "images": [
+     "Floor_Press/0.jpg",
+     "Floor_Press/1.jpg"
+    ]
+   }
+  ]
+ },
+ "explosive_push_up": {
+  "name": "Explosive Push-Up",
+  "candidates": [
+   {
+    "name": "Clock Push-Up",
+    "score": 0.6,
+    "images": [
+     "Clock_Push-Up/0.jpg",
+     "Clock_Push-Up/1.jpg"
+    ]
+   },
+   {
+    "name": "Decline Push-Up",
+    "score": 0.6,
+    "images": [
+     "Decline_Push-Up/0.jpg",
+     "Decline_Push-Up/1.jpg"
+    ]
+   },
+   {
+    "name": "Incline Push-Up",
+    "score": 0.6,
+    "images": [
+     "Incline_Push-Up/0.jpg",
+     "Incline_Push-Up/1.jpg"
+    ]
+   }
+  ]
+ },
+ "hindu_push_up": {
+  "name": "Hindu Push-Up",
+  "candidates": [
+   {
+    "name": "Clock Push-Up",
+    "score": 0.6,
+    "images": [
+     "Clock_Push-Up/0.jpg",
+     "Clock_Push-Up/1.jpg"
+    ]
+   },
+   {
+    "name": "Decline Push-Up",
+    "score": 0.6,
+    "images": [
+     "Decline_Push-Up/0.jpg",
+     "Decline_Push-Up/1.jpg"
+    ]
+   },
+   {
+    "name": "Incline Push-Up",
+    "score": 0.6,
+    "images": [
+     "Incline_Push-Up/0.jpg",
+     "Incline_Push-Up/1.jpg"
+    ]
+   }
+  ]
+ },
+ "incline_push_up": {
+  "name": "Incline Push-Up",
+  "candidates": [
+   {
+    "name": "Incline Push-Up",
+    "score": 1.0,
+    "images": [
+     "Incline_Push-Up/0.jpg",
+     "Incline_Push-Up/1.jpg"
+    ]
+   },
+   {
+    "name": "Incline Push-Up Medium",
+    "score": 0.71,
+    "images": [
+     "Incline_Push-Up_Medium/0.jpg",
+     "Incline_Push-Up_Medium/1.jpg"
+    ]
+   },
+   {
+    "name": "Incline Push-Up Wide",
+    "score": 0.71,
+    "images": [
+     "Incline_Push-Up_Wide/0.jpg",
+     "Incline_Push-Up_Wide/1.jpg"
+    ]
+   }
+  ]
+ },
+ "knee_push_up": {
+  "name": "Knee Push-Up",
+  "candidates": [
+   {
+    "name": "Clock Push-Up",
+    "score": 0.6,
+    "images": [
+     "Clock_Push-Up/0.jpg",
+     "Clock_Push-Up/1.jpg"
+    ]
+   },
+   {
+    "name": "Decline Push-Up",
+    "score": 0.6,
+    "images": [
+     "Decline_Push-Up/0.jpg",
+     "Decline_Push-Up/1.jpg"
+    ]
+   },
+   {
+    "name": "Incline Push-Up",
+    "score": 0.6,
+    "images": [
+     "Incline_Push-Up/0.jpg",
+     "Incline_Push-Up/1.jpg"
+    ]
+   }
+  ]
+ },
+ "one_arm_push_up": {
+  "name": "One-Arm Push-Up",
+  "candidates": [
+   {
+    "name": "Single-Arm Push-Up",
+    "score": 0.71,
+    "images": [
+     "Single-Arm_Push-Up/0.jpg",
+     "Single-Arm_Push-Up/1.jpg"
+    ]
+   }
+  ]
+ },
+ "push_up": {
+  "name": "Push-Up",
+  "candidates": [
+   {
+    "name": "Clock Push-Up",
+    "score": 0.6,
+    "images": [
+     "Clock_Push-Up/0.jpg",
+     "Clock_Push-Up/1.jpg"
+    ]
+   },
+   {
+    "name": "Decline Push-Up",
+    "score": 0.6,
+    "images": [
+     "Decline_Push-Up/0.jpg",
+     "Decline_Push-Up/1.jpg"
+    ]
+   },
+   {
+    "name": "Incline Push-Up",
+    "score": 0.6,
+    "images": [
+     "Incline_Push-Up/0.jpg",
+     "Incline_Push-Up/1.jpg"
+    ]
+   }
+  ]
+ },
+ "ring_push_up": {
+  "name": "Ring Push-Up",
+  "candidates": [
+   {
+    "name": "Clock Push-Up",
+    "score": 0.6,
+    "images": [
+     "Clock_Push-Up/0.jpg",
+     "Clock_Push-Up/1.jpg"
+    ]
+   },
+   {
+    "name": "Decline Push-Up",
+    "score": 0.6,
+    "images": [
+     "Decline_Push-Up/0.jpg",
+     "Decline_Push-Up/1.jpg"
+    ]
+   },
+   {
+    "name": "Incline Push-Up",
+    "score": 0.6,
+    "images": [
+     "Incline_Push-Up/0.jpg",
+     "Incline_Push-Up/1.jpg"
+    ]
+   }
+  ]
+ },
+ "spiderman_push_up": {
+  "name": "Spiderman Push-Up",
+  "candidates": [
+   {
+    "name": "Clock Push-Up",
+    "score": 0.6,
+    "images": [
+     "Clock_Push-Up/0.jpg",
+     "Clock_Push-Up/1.jpg"
+    ]
+   },
+   {
+    "name": "Decline Push-Up",
+    "score": 0.6,
+    "images": [
+     "Decline_Push-Up/0.jpg",
+     "Decline_Push-Up/1.jpg"
+    ]
+   },
+   {
+    "name": "Incline Push-Up",
+    "score": 0.6,
+    "images": [
+     "Incline_Push-Up/0.jpg",
+     "Incline_Push-Up/1.jpg"
+    ]
+   }
+  ]
+ },
+ "typewriter_push_up": {
+  "name": "Typewriter Push-Up",
+  "candidates": [
+   {
+    "name": "Clock Push-Up",
+    "score": 0.6,
+    "images": [
+     "Clock_Push-Up/0.jpg",
+     "Clock_Push-Up/1.jpg"
+    ]
+   },
+   {
+    "name": "Decline Push-Up",
+    "score": 0.6,
+    "images": [
+     "Decline_Push-Up/0.jpg",
+     "Decline_Push-Up/1.jpg"
+    ]
+   },
+   {
+    "name": "Incline Push-Up",
+    "score": 0.6,
+    "images": [
+     "Incline_Push-Up/0.jpg",
+     "Incline_Push-Up/1.jpg"
+    ]
+   }
+  ]
+ },
+ "wall_push_up": {
+  "name": "Wall Push-Up",
+  "candidates": [
+   {
+    "name": "Clock Push-Up",
+    "score": 0.6,
+    "images": [
+     "Clock_Push-Up/0.jpg",
+     "Clock_Push-Up/1.jpg"
+    ]
+   },
+   {
+    "name": "Decline Push-Up",
+    "score": 0.6,
+    "images": [
+     "Decline_Push-Up/0.jpg",
+     "Decline_Push-Up/1.jpg"
+    ]
+   },
+   {
+    "name": "Incline Push-Up",
+    "score": 0.6,
+    "images": [
+     "Incline_Push-Up/0.jpg",
+     "Incline_Push-Up/1.jpg"
+    ]
+   }
+  ]
+ },
+ "wide_push_up": {
+  "name": "Wide Push-Up",
+  "candidates": [
+   {
+    "name": "Push-Up Wide",
+    "score": 0.8,
+    "images": [
+     "Push-Up_Wide/0.jpg",
+     "Push-Up_Wide/1.jpg"
+    ]
+   },
+   {
+    "name": "Clock Push-Up",
+    "score": 0.6,
+    "images": [
+     "Clock_Push-Up/0.jpg",
+     "Clock_Push-Up/1.jpg"
+    ]
+   },
+   {
+    "name": "Decline Push-Up",
+    "score": 0.6,
+    "images": [
+     "Decline_Push-Up/0.jpg",
+     "Decline_Push-Up/1.jpg"
+    ]
+   }
+  ]
+ },
+ "bulgarian_split_squat": {
+  "name": "Bulgarian Split Squat",
+  "candidates": [
+   {
+    "name": "Split Squat with Dumbbells",
+    "score": 0.6,
+    "images": [
+     "Split_Squat_with_Dumbbells/0.jpg",
+     "Split_Squat_with_Dumbbells/1.jpg"
+    ]
+   },
+   {
+    "name": "Suspended Split Squat",
+    "score": 0.6,
+    "images": [
+     "Suspended_Split_Squat/0.jpg",
+     "Suspended_Split_Squat/1.jpg"
+    ]
+   }
+  ]
+ },
+ "db_reverse_lunge": {
+  "name": "Dumbbell Reverse Lunge",
+  "candidates": [
+   {
+    "name": "Crossover Reverse Lunge",
+    "score": 0.6,
+    "images": [
+     "Crossover_Reverse_Lunge/0.jpg",
+     "Crossover_Reverse_Lunge/1.jpg"
+    ]
+   }
+  ]
+ },
+ "db_step_up": {
+  "name": "Dumbbell Step-Up",
+  "candidates": [
+   {
+    "name": "Dumbbell Step Ups",
+    "score": 0.6,
+    "images": [
+     "Dumbbell_Step_Ups/0.jpg",
+     "Dumbbell_Step_Ups/1.jpg"
+    ]
+   }
+  ]
+ },
+ "reverse_lunge": {
+  "name": "Reverse Lunge",
+  "candidates": [
+   {
+    "name": "Crossover Reverse Lunge",
+    "score": 0.6,
+    "images": [
+     "Crossover_Reverse_Lunge/0.jpg",
+     "Crossover_Reverse_Lunge/1.jpg"
+    ]
+   }
+  ]
+ },
+ "split_squat": {
+  "name": "Split Squat",
+  "candidates": [
+   {
+    "name": "Split Squats",
+    "score": 0.67,
+    "images": [
+     "Split_Squats/0.jpg",
+     "Split_Squats/1.jpg"
+    ]
+   },
+   {
+    "name": "Split Squat with Dumbbells",
+    "score": 0.6,
+    "images": [
+     "Split_Squat_with_Dumbbells/0.jpg",
+     "Split_Squat_with_Dumbbells/1.jpg"
+    ]
+   },
+   {
+    "name": "Suspended Split Squat",
+    "score": 0.6,
+    "images": [
+     "Suspended_Split_Squat/0.jpg",
+     "Suspended_Split_Squat/1.jpg"
+    ]
+   }
+  ]
+ },
+ "walking_lunge": {
+  "name": "Walking Lunge",
+  "candidates": [
+   {
+    "name": "Barbell Walking Lunge",
+    "score": 0.6,
+    "images": [
+     "Barbell_Walking_Lunge/0.jpg",
+     "Barbell_Walking_Lunge/1.jpg"
+    ]
+   },
+   {
+    "name": "Bodyweight Walking Lunge",
+    "score": 0.6,
+    "images": [
+     "Bodyweight_Walking_Lunge/0.jpg",
+     "Bodyweight_Walking_Lunge/1.jpg"
+    ]
+   }
+  ]
+ },
+ "calf_stretch": {
+  "name": "Calf Stretch",
+  "candidates": [
+   {
+    "name": "Seated Calf Stretch",
+    "score": 0.6,
+    "images": [
+     "Seated_Calf_Stretch/0.jpg",
+     "Seated_Calf_Stretch/1.jpg"
+    ]
+   }
+  ]
+ },
+ "hamstring_stretch": {
+  "name": "Standing Hamstring Stretch",
+  "candidates": [
+   {
+    "name": "Hamstring Stretch",
+    "score": 0.6,
+    "images": [
+     "Hamstring_Stretch/0.jpg",
+     "Hamstring_Stretch/1.jpg"
+    ]
+   }
+  ]
+ },
+ "world_greatest_stretch": {
+  "name": "World's Greatest Stretch",
+  "candidates": [
+   {
+    "name": "World's Greatest Stretch",
+    "score": 1.0,
+    "images": [
+     "Worlds_Greatest_Stretch/0.jpg",
+     "Worlds_Greatest_Stretch/1.jpg"
+    ]
+   }
+  ]
+ },
+ "support_hold_parallel_bars": {
+  "name": "Parallel Bar Support Hold",
+  "candidates": [
+   {
+    "name": "Parallel Bar Dip",
+    "score": 0.6,
+    "images": [
+     "Parallel_Bar_Dip/0.jpg",
+     "Parallel_Bar_Dip/1.jpg"
+    ]
+   }
+  ]
+ },
+ "assisted_pistol_squat": {
+  "name": "Assisted Pistol Squat",
+  "candidates": [
+   {
+    "name": "Kettlebell Pistol Squat",
+    "score": 0.6,
+    "images": [
+     "Kettlebell_Pistol_Squat/0.jpg",
+     "Kettlebell_Pistol_Squat/1.jpg"
+    ]
+   }
+  ]
+ },
+ "band_squat": {
+  "name": "Band Squat",
+  "candidates": [
+   {
+    "name": "Squat with Bands",
+    "score": 0.67,
+    "images": [
+     "Squat_with_Bands/0.jpg",
+     "Squat_with_Bands/1.jpg"
+    ]
+   },
+   {
+    "name": "Squats - With Bands",
+    "score": 0.67,
+    "images": [
+     "Squats_-_With_Bands/0.jpg",
+     "Squats_-_With_Bands/1.jpg"
+    ]
+   }
+  ]
+ },
+ "bodyweight_squat": {
+  "name": "Bodyweight Squat",
+  "candidates": [
+   {
+    "name": "Bodyweight Squat",
+    "score": 1.0,
+    "images": [
+     "Bodyweight_Squat/0.jpg",
+     "Bodyweight_Squat/1.jpg"
+    ]
+   }
+  ]
+ },
+ "chair_squat": {
+  "name": "Box Squat",
+  "candidates": [
+   {
+    "name": "Box Squat",
+    "score": 1.0,
+    "images": [
+     "Box_Squat/0.jpg",
+     "Box_Squat/1.jpg"
+    ]
+   },
+   {
+    "name": "Box Squat with Bands",
+    "score": 0.6,
+    "images": [
+     "Box_Squat_with_Bands/0.jpg",
+     "Box_Squat_with_Bands/1.jpg"
+    ]
+   },
+   {
+    "name": "Box Squat with Chains",
+    "score": 0.6,
+    "images": [
+     "Box_Squat_with_Chains/0.jpg",
+     "Box_Squat_with_Chains/1.jpg"
+    ]
+   }
+  ]
+ },
+ "db_goblet_squat": {
+  "name": "Dumbbell Goblet Squat",
+  "candidates": [
+   {
+    "name": "Goblet Squat",
+    "score": 0.6,
+    "images": [
+     "Goblet_Squat/0.jpg",
+     "Goblet_Squat/1.jpg"
+    ]
+   }
+  ]
+ },
+ "kb_goblet_squat": {
+  "name": "Kettlebell Goblet Squat",
+  "candidates": [
+   {
+    "name": "Goblet Squat",
+    "score": 0.6,
+    "images": [
+     "Goblet_Squat/0.jpg",
+     "Goblet_Squat/1.jpg"
+    ]
+   }
+  ]
+ },
+ "pistol_squat": {
+  "name": "Pistol Squat",
+  "candidates": [
+   {
+    "name": "Kettlebell Pistol Squat",
+    "score": 0.6,
+    "images": [
+     "Kettlebell_Pistol_Squat/0.jpg",
+     "Kettlebell_Pistol_Squat/1.jpg"
+    ]
+   }
+  ]
+ },
+ "archer_pull_up": {
+  "name": "Archer Pull-Up",
+  "candidates": [
+   {
+    "name": "Scapular Pull-Up",
+    "score": 0.6,
+    "images": [
+     "Scapular_Pull-Up/0.jpg",
+     "Scapular_Pull-Up/1.jpg"
+    ]
+   }
+  ]
+ },
+ "band_assisted_pull_up": {
+  "name": "Band-Assisted Pull-Up",
+  "candidates": [
+   {
+    "name": "Band Assisted Pull-Up",
+    "score": 1.0,
+    "images": [
+     "Band_Assisted_Pull-Up/0.jpg",
+     "Band_Assisted_Pull-Up/1.jpg"
+    ]
+   }
+  ]
+ },
+ "chin_up": {
+  "name": "Chin-Up",
+  "candidates": [
+   {
+    "name": "Chin-Up",
+    "score": 1.0,
+    "images": [
+     "Chin-Up/0.jpg",
+     "Chin-Up/1.jpg"
+    ]
+   }
+  ]
+ },
+ "explosive_pull_up": {
+  "name": "Explosive Pull-Up",
+  "candidates": [
+   {
+    "name": "Scapular Pull-Up",
+    "score": 0.6,
+    "images": [
+     "Scapular_Pull-Up/0.jpg",
+     "Scapular_Pull-Up/1.jpg"
+    ]
+   }
+  ]
+ },
+ "muscle_up": {
+  "name": "Muscle-Up",
+  "candidates": [
+   {
+    "name": "Muscle Up",
+    "score": 1.0,
+    "images": [
+     "Muscle_Up/0.jpg",
+     "Muscle_Up/1.jpg"
+    ]
+   },
+   {
+    "name": "Kipping Muscle Up",
+    "score": 0.6,
+    "images": [
+     "Kipping_Muscle_Up/0.jpg",
+     "Kipping_Muscle_Up/1.jpg"
+    ]
+   }
+  ]
+ },
+ "negative_pull_up": {
+  "name": "Negative Pull-Up",
+  "candidates": [
+   {
+    "name": "Scapular Pull-Up",
+    "score": 0.6,
+    "images": [
+     "Scapular_Pull-Up/0.jpg",
+     "Scapular_Pull-Up/1.jpg"
+    ]
+   }
+  ]
+ },
+ "pull_up": {
+  "name": "Pull-Up",
+  "candidates": [
+   {
+    "name": "Scapular Pull-Up",
+    "score": 0.6,
+    "images": [
+     "Scapular_Pull-Up/0.jpg",
+     "Scapular_Pull-Up/1.jpg"
+    ]
+   }
+  ]
+ },
+ "scapular_pull_up": {
+  "name": "Scapular Pull-Up",
+  "candidates": [
+   {
+    "name": "Scapular Pull-Up",
+    "score": 1.0,
+    "images": [
+     "Scapular_Pull-Up/0.jpg",
+     "Scapular_Pull-Up/1.jpg"
+    ]
+   }
+  ]
+ },
+ "typewriter_pull_up": {
+  "name": "Typewriter Pull-Up",
+  "candidates": [
+   {
+    "name": "Scapular Pull-Up",
+    "score": 0.6,
+    "images": [
+     "Scapular_Pull-Up/0.jpg",
+     "Scapular_Pull-Up/1.jpg"
+    ]
+   }
+  ]
+ },
+ "wide_pull_up": {
+  "name": "Wide-Grip Pull-Up",
+  "candidates": [
+   {
+    "name": "Wide-Grip Rear Pull-Up",
+    "score": 0.67,
+    "images": [
+     "Wide-Grip_Rear_Pull-Up/0.jpg",
+     "Wide-Grip_Rear_Pull-Up/1.jpg"
+    ]
+   }
+  ]
+ },
+ "bench_dip": {
+  "name": "Bench Dip",
+  "candidates": [
+   {
+    "name": "Bench Dips",
+    "score": 0.67,
+    "images": [
+     "Bench_Dips/0.jpg",
+     "Bench_Dips/1.jpg"
+    ]
+   },
+   {
+    "name": "Weighted Bench Dip",
+    "score": 0.6,
+    "images": [
+     "Weighted_Bench_Dip/0.jpg",
+     "Weighted_Bench_Dip/1.jpg"
+    ]
+   }
+  ]
+ },
+ "db_push_press": {
+  "name": "Dumbbell Push Press",
+  "candidates": [
+   {
+    "name": "Push Press",
+    "score": 0.6,
+    "images": [
+     "Push_Press/0.jpg",
+     "Push_Press/1.jpg"
+    ]
+   }
+  ]
+ },
+ "kb_press": {
+  "name": "Kettlebell Press",
+  "candidates": [
+   {
+    "name": "Alternating Kettlebell Press",
+    "score": 0.6,
+    "images": [
+     "Alternating_Kettlebell_Press/0.jpg",
+     "Alternating_Kettlebell_Press/1.jpg"
+    ]
+   }
+  ]
+ },
+ "parallel_bar_dip": {
+  "name": "Parallel Bar Dip",
+  "candidates": [
+   {
+    "name": "Parallel Bar Dip",
+    "score": 1.0,
+    "images": [
+     "Parallel_Bar_Dip/0.jpg",
+     "Parallel_Bar_Dip/1.jpg"
+    ]
+   }
+  ]
+ },
+ "pike_push_up": {
+  "name": "Pike Push-Up",
+  "candidates": [
+   {
+    "name": "Clock Push-Up",
+    "score": 0.6,
+    "images": [
+     "Clock_Push-Up/0.jpg",
+     "Clock_Push-Up/1.jpg"
+    ]
+   },
+   {
+    "name": "Decline Push-Up",
+    "score": 0.6,
+    "images": [
+     "Decline_Push-Up/0.jpg",
+     "Decline_Push-Up/1.jpg"
+    ]
+   },
+   {
+    "name": "Incline Push-Up",
+    "score": 0.6,
+    "images": [
+     "Incline_Push-Up/0.jpg",
+     "Incline_Push-Up/1.jpg"
+    ]
+   }
+  ]
+ },
+ "ring_dip": {
+  "name": "Ring Dip",
+  "candidates": [
+   {
+    "name": "Ring Dips",
+    "score": 0.67,
+    "images": [
+     "Ring_Dips/0.jpg",
+     "Ring_Dips/1.jpg"
+    ]
+   }
+  ]
+ }
+}
