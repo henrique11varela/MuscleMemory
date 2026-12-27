@@ -1,0 +1,95 @@
+# ---------------------------------------------------------------------------
+# Python / uv
+# ---------------------------------------------------------------------------
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# uv.lock and .python-version are committed on purpose: they pin the toolchain.
+
+# ---------------------------------------------------------------------------
+# Test and linter caches
+# ---------------------------------------------------------------------------
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.direnv/
+.hypothesis/
+
+# ---------------------------------------------------------------------------
+# Environment and secrets
+# ---------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+.flaskenv
+.flaskenv.*
+
+# ---------------------------------------------------------------------------
+# Local runtime data
+# data/*.json and media/* are tracked; only the SQLite database is local.
+# ---------------------------------------------------------------------------
+data/app.db
+data/app.db-*
+data/*.db
+data/*.db-*
+data/*.sqlite
+data/*.sqlite-*
+data/*.sqlite3
+instance/
+
+# SQLite sidecar files anywhere (wal/shm/journal from local experiments)
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+
+# ---------------------------------------------------------------------------
+# Download cache used by .ai/tools/fetch_photos.py
+# ---------------------------------------------------------------------------
+media/photos/_cache/
+
+# ---------------------------------------------------------------------------
+# Editor and OS noise
+# ---------------------------------------------------------------------------
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
+*.orig
+*.rej
+
+# ---------------------------------------------------------------------------
+# Logs
+# ---------------------------------------------------------------------------
+*.log
+logs/
+
+# ---------------------------------------------------------------------------
+# Scratch space for temporary reference files shared with an AI agent:
+# everything is ignored, only the folder marker is tracked.
+# ---------------------------------------------------------------------------
+tmp/*
+!tmp/.gitkeep
+
+# ---------------------------------------------------------------------------
+# Implementation plans written before work starts (local working notes):
+# everything is ignored, only the folder marker is tracked.
+# ---------------------------------------------------------------------------
+.plan/*
+!.plan/.gitkeep
