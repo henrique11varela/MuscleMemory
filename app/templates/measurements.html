@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}Measurements{% endblock %}
+
+{% block content %}
+<p class="breadcrumb"><a href="/progress">{{ icon("chevron", 15) }} Progress</a></p>
+<div class="page-head">
+  <div>
+    <p class="eyebrow">{{ icon("ruler", 15) }} Body data</p>
+    <h1>Measurements</h1>
+  </div>
+  <a class="button ghost" href="/settings">{{ icon("settings", 16) }} Settings</a>
+</div>
+
+<section class="panel">
+  <div class="section-head">
+    <h2>{{ icon("chart", 18) }} {{ metric_label }} ({{ metric_unit }})</h2>
+    <form class="inline-form chart-controls" method="get" action="/measurements">
+      <select name="metric" aria-label="Measurement chart metric">
+        {% for name, label in metrics %}
+        <option value="{{ name }}" {% if metric == name %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+      <button class="button ghost tiny" type="submit">Show</button>
+    </form>
+  </div>
+  {% if series %}
+  <div class="chart" data-chart='{{ {"points": series|map(attribute="date")|list, "values": series|map(attribute="value")|list, "series": series|list, "units": metric_unit}|tojson }}'></div>
+  {% else %}
+  <p class="empty small">No data for this metric yet.</p>
+  {% endif %}
+</section>
+
+<section class="panel">
+  <h2>{{ icon("plus", 18) }} Log measurements</h2>
+  <form class="measure-form" method="post" action="/measurements">
+    {{ csrf_input() }}
+    <label class="field-label">Date
+      <input type="date" name="date" value="{{ today_iso }}" required>
+    </label>
+    <label class="field-label">Weight (kg)
+      <input type="number" step="0.1" min="0" name="weight" placeholder="e.g. 75">
+    </label>
+    <label class="field-label">Body fat %
+      <input type="number" step="0.1" min="0" max="100" name="body_fat_pct">
+    </label>
+    {% for label, field in [("Neck", "neck"), ("Shoulders", "shoulders"), ("Chest", "chest"), ("Waist", "waist"), ("Hips", "hips"), ("Biceps L", "biceps_l"), ("Biceps R", "biceps_r"), ("Forearms L", "forearms_l"), ("Forearms R", "forearms_r"), ("Thighs L", "thighs_l"), ("Thighs R", "thighs_r"), ("Calves L", "calves_l"), ("Calves R", "calves_r")] %}
+    <label class="field-label">{{ label }} (cm)
+      <input type="number" step="0.1" min="0" name="{{ field }}">
+    </label>
+    {% endfor %}
+    <label class="field-label">Note
+      <input type="text" name="note" maxlength="200">
+    </label>
+    <div><button class="button" type="submit">Save measurement</button></div>
+  </form>
+</section>
+
+<section class="panel">
+  <h2>{{ icon("list", 18) }} History</h2>
+  {% if rows %}
+  <div class="table-wrap">
+    <table class="sets compact measurements-table">
+      <thead>
+        <tr><th>Date</th><th>Weight</th><th>BF%</th><th>Waist</th><th>Chest</th><th>Note</th><th></th></tr>
+      </thead>
+      <tbody>
+        {% for row in rows %}
+        <tr>
+          <td>{{ row.date }}</td>
+          <td>{% if row.weight_kg is not none %}{{ row.weight_kg|display_weight(settings.units) }} kg{% else %}—{% endif %}</td>
+          <td>{{ row.body_fat_pct if row.body_fat_pct is not none else '—' }}</td>
+          <td>{{ row.waist if row.waist is not none else '—' }}</td>
+          <td>{{ row.chest if row.chest is not none else '—' }}</td>
+          <td>{{ row.note or '—' }}</td>
+          <td>
+            <form method="post" action="/measurements/{{ row.id }}/delete" data-confirm-title="Delete measurement" data-confirm="Delete this measurement entry?">
+              {{ csrf_input() }}
+              <button class="button ghost tiny danger" type="submit" aria-label="Delete measurement">×</button>
+            </form>
+          </td>
+        </tr>
+        <tr class="measure-detail-row">
+          <td colspan="7">
+            <details class="mini-details">
+              <summary>{{ icon("edit", 13) }} Edit &amp; all fields</summary>
+              <form class="measure-form" method="post" action="/measurements/{{ row.id }}">
+                {{ csrf_input() }}
+                <label class="field-label">Date
+                  <input type="date" name="date" value="{{ row.date }}" required>
+                </label>
+                <label class="field-label">Weight (kg)
+                  <input type="number" step="0.1" min="0" name="weight" value="{{ row.weight_kg if row.weight_kg is not none else '' }}">
+                </label>
+                <label class="field-label">Body fat %
+                  <input type="number" step="0.1" min="0" max="100" name="body_fat_pct" value="{{ row.body_fat_pct if row.body_fat_pct is not none else '' }}">
+                </label>
+                {% for label, field in [("Neck", "neck"), ("Shoulders", "shoulders"), ("Chest", "chest"), ("Waist", "waist"), ("Hips", "hips"), ("Biceps L", "biceps_l"), ("Biceps R", "biceps_r"), ("Forearms L", "forearms_l"), ("Forearms R", "forearms_r"), ("Thighs L", "thighs_l"), ("Thighs R", "thighs_r"), ("Calves L", "calves_l"), ("Calves R", "calves_r")] %}
+                <label class="field-label">{{ label }} (cm)
+                  <input type="number" step="0.1" min="0" name="{{ field }}" value="{{ row[field] if row[field] is not none else '' }}">
+                </label>
+                {% endfor %}
+                <label class="field-label">Note
+                  <input type="text" name="note" maxlength="200" value="{{ row.note }}">
+                </label>
+                <div><button class="button tiny" type="submit">Save changes</button></div>
+              </form>
+            </details>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="empty">No measurements yet. Log your weight and body measurements above.</p>
+  {% endif %}
+</section>
+{% endblock %}
+{% block scripts %}<script src="/static/js/charts.js" defer></script>{% endblock %}

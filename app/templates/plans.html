@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}Plans{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <p class="eyebrow">{{ icon("clipboard", 15) }} Routines</p>
+    <h1>Plans</h1>
+  </div>
+  <a class="button ghost" href="/workouts">{{ icon("history", 16) }} History</a>
+</div>
+<p class="lede">Build a routine from the exercise catalogue, then start a workout and log your sets.</p>
+
+{% if active_workout %}
+<div class="banner">
+  <div>
+    <p class="eyebrow">Workout in progress</p>
+    <strong>{{ active_workout.name }}</strong>
+  </div>
+  <a class="button" href="/workouts/{{ active_workout.id }}">{{ icon("play", 16) }} Resume workout</a>
+</div>
+{% endif %}
+
+<form class="inline-form panel create-plan" method="post" action="/plans">
+  {{ csrf_input() }}
+  <label class="search-field">
+    <span>{{ icon("plus", 17) }}</span>
+    <input type="text" name="name" maxlength="80" placeholder="New plan name, e.g. Push A" aria-label="Plan name" required>
+  </label>
+  <button class="button" type="submit">Create plan</button>
+</form>
+
+{% if starter_plans %}
+<section class="starter-plans" aria-labelledby="starter-plans-title">
+  <div class="section-head">
+    <h2 id="starter-plans-title">Starter plans</h2>
+    <span class="muted small">Ready-made routines you can add in one click</span>
+  </div>
+  <ul class="starter-list">
+    {% for template in starter_plans %}
+    <li class="plan-card starter-card">
+      <div class="plan-card-main">
+        <span class="plan-icon">{{ icon("clipboard", 20) }}</span>
+        <div>
+          <strong class="plan-title">{{ template.name }}</strong>
+          <p class="muted small">{{ template.notes }}</p>
+          <p class="muted small">{{ template.exercises|join(' · ') }}</p>
+        </div>
+      </div>
+      <form method="post" action="/plans/templates/{{ template.slug }}">
+        {{ csrf_input() }}
+        <button class="button{{ ' secondary' if template.name in existing_names else '' }}" type="submit">
+          {{ icon("check", 15) if template.name in existing_names else icon("plus", 15) }}
+          {{ 'Add another' if template.name in existing_names else 'Add plan' }}
+        </button>
+      </form>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+{% if plans %}
+<ul class="plan-list">
+  {% for plan in plans %}
+  <li class="plan-card">
+    <div class="plan-card-main">
+      <span class="plan-icon">{{ icon("clipboard", 20) }}</span>
+      <div>
+        <a class="plan-title" href="/plans/{{ plan.id }}">{{ plan.name }}</a>
+        <p class="muted small">{{ plan.exercises|length }} exercise{{ '' if plan.exercises|length == 1 else 's' }}{% if plan.notes %} · {{ plan.notes }}{% endif %}</p>
+      </div>
+    </div>
+    <div class="row">
+      <form method="post" action="/plans/{{ plan.id }}/start">
+        {{ csrf_input() }}
+        <button class="button" type="submit">{{ icon("play", 15) }} Start workout</button>
+      </form>
+      <a class="button ghost" href="/plans/{{ plan.id }}">Edit</a>
+    </div>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<div class="empty-state panel">
+  {{ icon("clipboard", 34) }}
+  <h2>No plans yet</h2>
+  <p class="empty">No plans yet. Create one above or add a starter plan to get started.</p>
+</div>
+{% endif %}
+{% endblock %}

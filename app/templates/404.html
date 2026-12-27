@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}Not found{% endblock %}
+{% block content %}
+<div class="empty-state panel">
+  {{ icon("search", 38) }}
+  <h1>Exercise not found</h1>
+  {% if exercise_id %}
+  <p class="muted">There is no exercise with the id <code>{{ exercise_id }}</code>.</p>
+  {% else %}
+  <p class="muted">That page does not exist.</p>
+  {% endif %}
+  <p><a class="button" href="/exercises">{{ icon("book", 16) }} Browse the catalogue</a></p>
+</div>
+{% endblock %}

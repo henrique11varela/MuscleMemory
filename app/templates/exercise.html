@@ -1,0 +1,256 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}{{ exercise.name }}{% endblock %}
+
+{% block content %}
+<p class="breadcrumb"><a href="/exercises">{{ icon("chevron", 15) }} All exercises</a></p>
+
+<header class="page-head exercise-header">
+  <div>
+    <h1>{{ exercise.name }}</h1>
+    <div class="chips">
+      <span class="badge accent">{{ exercise.pattern.replace('_', ' ') }}</span>
+      <span class="badge">{{ exercise.level }}</span>
+      <span class="badge">{{ exercise.mechanics }}</span>
+      {% if exercise.tracking %}<span class="badge">{{ exercise.tracking.replace('_', ' ') }}</span>{% endif %}
+      {% if exercise.custom %}<span class="badge accent">Custom</span>{% endif %}
+      {% if exercise.unilateral %}<span class="badge">one side at a time</span>{% endif %}
+      {% if not exercise.equipment %}<span class="badge">bodyweight</span>{% endif %}
+    </div>
+  </div>
+  <div class="row actions">
+    <form method="post" action="/exercises/{{ exercise.id }}/favorite">
+      {{ csrf_input() }}
+      <input type="hidden" name="next" value="/exercises/{{ exercise.id }}">
+      <button class="button ghost tiny" type="submit">
+        {{ icon("star" if is_favorite else "star", 15) }} {{ "Favorited" if is_favorite else "Favorite" }}
+      </button>
+    </form>
+    {% if custom_row %}
+    <a class="button ghost tiny" href="/exercises/{{ custom_row.id }}/edit">{{ icon("edit", 14) }} Edit custom</a>
+    <form method="post" action="/exercises/{{ custom_row.id }}/archive">
+      {{ csrf_input() }}
+      <button class="button ghost tiny danger" type="submit">Archive</button>
+    </form>
+    {% endif %}
+  </div>
+</header>
+{% if plans %}
+<div class="add-plan-menu">
+  <span class="muted small">Add to plan:</span>
+  <div class="row">
+    {% for plan in plans %}
+    <form method="post" action="/plans/{{ plan.id }}/exercises">
+      {{ csrf_input() }}
+      <input type="hidden" name="exercise_id" value="{{ exercise.id }}">
+      <input type="hidden" name="next" value="/exercises/{{ exercise.id }}">
+      <button class="button mini ghost" type="submit">{{ icon("plus", 13) }} {{ plan.name }}</button>
+    </form>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+
+<div class="media">
+  {% for item in exercise.media %}
+    {% if item.url.endswith('.svg') %}
+    <figure class="media-card diagram"><img src="/{{ item.url }}" alt="{{ exercise.name }} diagram (start and end)"><figcaption>diagram</figcaption></figure>
+    {% elif item.url.endswith('.gif') %}
+    <figure class="media-card animation"><img src="/{{ item.url }}" alt="{{ exercise.name }} animation" loading="lazy"><figcaption>animation</figcaption></figure>
+    {% elif item.frame == 'end' %}
+    <figure class="media-card"><img src="/{{ item.url }}" alt="{{ exercise.name }} end position" loading="lazy"><figcaption>end{% if item.note %} — {{ item.note }}{% endif %}</figcaption></figure>
+    {% else %}
+    <figure class="media-card"><img src="/{{ item.url }}" alt="{{ exercise.name }} start position" loading="lazy"><figcaption>{{ item.frame or 'photo' }}{% if item.note %} — {{ item.note }}{% endif %}</figcaption></figure>
+    {% endif %}
+  {% endfor %}
+</div>
+
+<div class="detail-grid">
+  <section class="panel">
+    <h2>{{ icon("list", 18) }} How to do it</h2>
+    <ol class="cues">
+      {% for cue in exercise.cues %}<li>{{ cue }}</li>{% endfor %}
+    </ol>
+  </section>
+
+  <section class="panel">
+    <h2>{{ icon("close", 17) }} Common mistakes</h2>
+    <ul class="mistakes">
+      {% for mistake in exercise.commonMistakes %}<li>{{ mistake }}</li>{% endfor %}
+    </ul>
+    {% if exercise.safety %}
+    <h3>Safety</h3>
+    <ul class="small">
+      {% for note in exercise.safety %}<li>{{ note }}</li>{% endfor %}
+    </ul>
+    {% endif %}
+  </section>
+</div>
+
+{% if exercise.sets %}
+<section class="panel">
+  <h2>{{ icon("check", 18) }} Sets and reps</h2>
+  <table class="sets">
+    <tbody>
+      {% for goal, prescription in exercise.sets.items() %}
+      <tr><th>{{ goal }}</th><td>{{ prescription }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endif %}
+
+{% if related.regressions or related.progressions %}
+<section class="panel">
+  <h2>Regressions and progressions</h2>
+  <div class="ladders">
+    <div>
+      <h3>Easier</h3>
+      <ul>
+        {% for item in related.regressions %}
+        <li><a href="/exercises/{{ item.id }}">{{ item.name }}</a></li>
+        {% else %}
+        <li class="muted">This is an entry point.</li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div>
+      <h3>Harder</h3>
+      <ul>
+        {% for item in related.progressions %}
+        <li><a href="/exercises/{{ item.id }}">{{ item.name }}</a></li>
+        {% else %}
+        <li class="muted">Top of this ladder.</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="panel">
+  <h2>{{ icon("history", 18) }} Your history</h2>
+  {% if history.sessions %}
+  <h3>Personal records</h3>
+  <ul class="stats pr-stats">
+    <li>
+      <span class="stat-icon">{{ icon("logo", 16) }}</span>
+      <strong>{% if history.prs.heaviest_weight is not none %}{{ history.prs.heaviest_weight|display_weight(settings.units) }} {{ settings.units }}{% else %}—{% endif %}</strong>
+      <span>heaviest weight</span>
+    </li>
+    <li>
+      <span class="stat-icon">{{ icon("check", 16) }}</span>
+      <strong>{% if history.prs.best_reps is not none %}{{ history.prs.best_reps }}{% else %}—{% endif %}</strong>
+      <span>best reps</span>
+    </li>
+    <li>
+      <span class="stat-icon">{{ icon("play", 16) }}</span>
+      <strong>{% if history.prs.best_1rm is not none %}{{ history.prs.best_1rm|display_weight(settings.units) }} {{ settings.units }}{% else %}—{% endif %}</strong>
+      <span>estimated 1RM</span>
+    </li>
+    <li>
+      <span class="stat-icon">{{ icon("flame", 16) }}</span>
+      <strong>{% if history.prs.best_set_volume is not none %}{{ history.prs.best_set_volume|display_volume(settings.units) }} {{ settings.units }}{% else %}—{% endif %}</strong>
+      <span>best set volume</span>
+    </li>
+    {% if history.prs.best_duration_seconds %}
+    <li>
+      <span class="stat-icon">{{ icon("clock", 16) }}</span>
+      <strong>{{ history.prs.best_duration_seconds }}s</strong><span>longest hold</span>
+    </li>
+    {% endif %}
+    {% if history.prs.best_distance_m %}
+    <li>
+      <span class="stat-icon">{{ icon("ruler", 16) }}</span>
+      <strong>{{ history.prs.best_distance_m }}m</strong><span>longest distance</span>
+    </li>
+    {% endif %}
+  </ul>
+  <div class="panel chart-panel">
+    <div class="section-head">
+      <h3>{{ icon("chart", 16) }} Progress chart</h3>
+      <form class="inline-form chart-controls" method="get" action="/exercises/{{ exercise.id }}">
+        <select name="metric" aria-label="Chart metric">
+          {% for option in chart_metrics %}
+          <option value="{{ option }}" {% if chart_metric == option %}selected{% endif %}>{{ option.replace('_', ' ') }}</option>
+          {% endfor %}
+        </select>
+        <select name="range" aria-label="Chart range">
+          {% for option in chart_ranges %}
+          <option value="{{ option }}" {% if chart_range == option %}selected{% endif %}>{{ option }}</option>
+          {% endfor %}
+        </select>
+        <button class="button ghost tiny" type="submit">Show</button>
+      </form>
+    </div>
+    {% if chart.points %}
+    <div class="chart" data-chart='{{ chart|tojson }}'></div>
+    {% else %}
+    <p class="empty small">No completed sets for this chart yet.</p>
+    {% endif %}
+  </div>
+  <h3>Recent sessions</h3>
+  <ul class="history-list">
+    {% for entry in history.sessions %}
+    <li>
+      <a class="history-link" href="/workouts/{{ entry.workout_id }}">{{ entry.workout_name }}</a>
+      <span class="muted small">{{ entry.started_at[:10] }} ·
+        {% for s in entry.sets %}{% if not loop.first %} · {% endif %}{% if s.weight is not none %}{{ s.weight|display_weight(settings.units) }} {{ settings.units }}{% else %}bodyweight{% endif %} × {{ s.reps if s.reps is not none else (s.duration_seconds ~ 's' if s.duration_seconds else s.distance_m ~ 'm') }}{% endfor %}
+      </span>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <div class="empty-state inline">
+    {{ icon("history", 24) }}
+    <p class="empty">No finished workouts yet. Log one to see your history and PRs here.</p>
+  </div>
+  {% endif %}
+</section>
+
+<section class="panel">
+  <h2>Add to plan</h2>
+  {% if plans %}
+  <div class="row">
+    {% for plan in plans %}
+    <form method="post" action="/plans/{{ plan.id }}/exercises">
+      {{ csrf_input() }}
+      <input type="hidden" name="exercise_id" value="{{ exercise.id }}">
+      <input type="hidden" name="next" value="/exercises/{{ exercise.id }}">
+      <button class="button ghost" type="submit">{{ icon("plus", 15) }} Add to {{ plan.name }}</button>
+    </form>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="muted small">Create a <a class="link" href="/plans">plan</a> first to add exercises to it.</p>
+  {% endif %}
+</section>
+
+{% if used_in_plans %}
+<section class="panel">
+  <h2>{{ icon("clipboard", 18) }} Used in plans</h2>
+  <ul class="plan-list">
+    {% for plan in used_in_plans %}
+    <li class="plan-card">
+      <div class="plan-card-main">
+        <span class="plan-icon">{{ icon("clipboard", 16) }}</span>
+        <div><a class="plan-title" href="/plans/{{ plan.id }}">{{ plan.name }}</a></div>
+      </div>
+      <a class="button ghost tiny" href="/plans/{{ plan.id }}">Open</a>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+<section class="panel meta">
+  <h2>Data</h2>
+  <dl class="meta-grid">
+    <div><dt>Muscles</dt><dd>{{ (exercise.primaryMuscles + exercise.secondaryMuscles) | join(', ') | replace('_', ' ') }}</dd></div>
+    <div><dt>Equipment</dt><dd>{% if exercise.equipment %}{{ exercise.equipment | join(', ') | replace('_', ' ') }}{% else %}none{% endif %}</dd></div>
+    <div><dt>Sources</dt><dd>{{ exercise.sources | join(', ') | replace('_', ' ') }}</dd></div>
+  </dl>
+</section>
+{% endblock %}
+
+{% block scripts %}<script src="/static/js/charts.js" defer></script>{% endblock %}

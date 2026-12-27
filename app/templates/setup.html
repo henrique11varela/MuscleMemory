@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}First-run setup{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <p class="eyebrow">{{ icon("logo", 15) }} First-run setup</p>
+    <h1>{% if legacy %}Set the login for your existing data{% else %}Create the first account{% endif %}</h1>
+    <p class="lede">
+      {% if legacy %}
+      Existing training data was found and is kept. Choose the username and password
+      that will own it; this account is the family admin and can add other members later.
+      {% else %}
+      This account owns the app and is the family admin; you can add other family members
+      from the Accounts page after logging in.
+      {% endif %}
+    </p>
+  </div>
+</div>
+{% if error %}<p class="banner error-banner">{{ error }}</p>{% endif %}
+
+<form class="panel stack auth-panel" method="post" action="/setup">
+  {{ csrf_input() }}
+  <label class="field-label">Username
+    <input type="text" name="username" value="{{ username or '' }}" autocomplete="username" autocapitalize="none" autocorrect="off" required>
+  </label>
+  <label class="field-label">Password (at least 8 characters)
+    <input type="password" name="password" autocomplete="new-password" required>
+  </label>
+  <label class="field-label">Confirm password
+    <input type="password" name="password_confirm" autocomplete="new-password" required>
+  </label>
+  <button class="button" type="submit">{{ icon("check", 16) }} Create account</button>
+</form>
+{% endblock %}

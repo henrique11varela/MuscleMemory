@@ -1,0 +1,275 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% from "_exercise_preview.html" import picker_preview with context %}
+{% block title %}{{ plan.name }}{% endblock %}
+
+{% block content %}
+<p class="breadcrumb"><a href="/plans">{{ icon("chevron", 15) }} All plans</a></p>
+
+{% if active_workout %}
+<div class="banner">
+  <div>
+    <p class="eyebrow">Workout in progress</p>
+    <strong>{{ active_workout.name }}</strong>
+  </div>
+  <a class="button" href="/workouts/{{ active_workout.id }}">{{ icon("play", 16) }} Resume workout</a>
+</div>
+{% endif %}
+
+<header class="page-head">
+  <div>
+    <p class="eyebrow">{{ icon("clipboard", 15) }} Plan</p>
+    <h1>{{ plan.name }}</h1>
+    <p class="muted small">{{ plan.exercises|length }} exercise{{ '' if plan.exercises|length == 1 else 's' }}</p>
+  </div>
+</header>
+
+<div class="row actions">
+  <form method="post" action="/plans/{{ plan.id }}/start">
+    {{ csrf_input() }}
+    <button class="button" type="submit">{{ icon("play", 16) }} Start workout</button>
+  </form>
+  <form method="post" action="/plans/{{ plan.id }}/duplicate">
+    {{ csrf_input() }}
+    <button class="button secondary" type="submit">Duplicate plan</button>
+  </form>
+  <form method="post" action="/plans/{{ plan.id }}/delete" class="delete-form" data-confirm-title="Delete plan" data-confirm="Delete this plan? Workouts you already logged are kept.">
+    {{ csrf_input() }}
+    <button class="button ghost danger" type="submit">{{ icon("trash", 15) }} Delete plan</button>
+  </form>
+</div>
+
+<details class="panel details-panel">
+  <summary>{{ icon("list", 16) }} Plan details</summary>
+  <form class="stack" method="post" action="/plans/{{ plan.id }}">
+    {{ csrf_input() }}
+    <label class="field-label">Plan name
+      <input type="text" name="name" value="{{ plan.name }}" maxlength="80" required>
+    </label>
+    <label class="field-label">Notes
+      <textarea name="notes" rows="2" placeholder="Optional notes for this plan">{{ plan.notes }}</textarea>
+    </label>
+    <div><button class="button" type="submit">Save details</button></div>
+  </form>
+</details>
+
+<div class="section-head">
+  <h2>{{ icon("list", 18) }} Exercises</h2>
+</div>
+
+{% if plan.exercises %}
+<div class="plan-exercises">
+  {% for ex in plan.exercises %}
+  {% set unit = 'seconds' if ex.tracking == 'duration' else ('metres' if ex.tracking == 'distance' else 'reps') %}
+  <article class="panel plan-exercise" data-plan-exercise="{{ ex.id }}">
+    <header class="exercise-head">
+      {% if ex.media %}
+      <img class="thumb" src="/{{ ex.media }}" alt="{{ ex.name }}" loading="lazy">
+      {% endif %}
+      <div class="exercise-title">
+        <h3>
+          {% if ex.superset_label %}<span class="badge accent superset-badge">{{ ex.superset_label }}</span>{% endif %}
+          <a href="/exercises/{{ ex.exercise_id }}">{{ ex.name }}</a>
+        </h3>
+        <p class="muted small">
+          {% if ex.sets %}
+          {{ ex.sets|length }} × {{ ex.sets[0].reps_min }}-{{ ex.sets[0].reps_max }}
+          {% if ex.tracking == 'duration' %}seconds{% elif ex.tracking == 'distance' %}metres{% else %}reps{% endif %}
+          {% else %}no sets yet{% endif %}
+          · rest {{ ex.rest_seconds }}s · {{ ex.tracking.replace('_', ' ') }}
+        </p>
+      </div>
+      <div class="row small-actions group-actions">
+        <form method="post" action="/plan-exercises/{{ ex.id }}/superset">
+          {{ csrf_input() }}
+          <button class="button ghost tiny" type="submit">{{ icon("copy", 13) }} Superset</button>
+        </form>
+        {% if ex.superset_group %}
+        <form method="post" action="/plan-exercises/{{ ex.id }}/superset">
+          {{ csrf_input() }}
+          <input type="hidden" name="action" value="leave">
+          <button class="button ghost tiny" type="submit">Leave group</button>
+        </form>
+        <form method="post" action="/plan-exercises/{{ ex.id }}/move-group?direction=-1">
+          {{ csrf_input() }}
+          <input type="hidden" name="direction" value="-1">
+          <button class="button ghost tiny icon-btn" type="submit" title="Move group up" aria-label="Move {{ ex.name }} group up">Group ↑</button>
+        </form>
+        <form method="post" action="/plan-exercises/{{ ex.id }}/move-group?direction=1">
+          {{ csrf_input() }}
+          <input type="hidden" name="direction" value="1">
+          <button class="button ghost tiny icon-btn" type="submit" title="Move group down" aria-label="Move {{ ex.name }} group down">Group ↓</button>
+        </form>
+        {% else %}
+        <form method="post" action="/plan-exercises/{{ ex.id }}/move?direction=-1">
+          {{ csrf_input() }}
+          <input type="hidden" name="direction" value="-1">
+          <button class="button ghost tiny icon-btn" type="submit" title="Move up" aria-label="Move {{ ex.name }} up">↑</button>
+        </form>
+        <form method="post" action="/plan-exercises/{{ ex.id }}/move?direction=1">
+          {{ csrf_input() }}
+          <input type="hidden" name="direction" value="1">
+          <button class="button ghost tiny icon-btn" type="submit" title="Move down" aria-label="Move {{ ex.name }} down">↓</button>
+        </form>
+        {% endif %}
+        <form method="post" action="/plan-exercises/{{ ex.id }}/duplicate">
+          {{ csrf_input() }}
+          <button class="button ghost tiny" type="submit">{{ icon("copy", 13) }} Duplicate exercise</button>
+        </form>
+        <form method="post" action="/plan-exercises/{{ ex.id }}/delete" data-confirm-title="Remove exercise" data-confirm="Remove this exercise and its target sets from the plan?">
+          {{ csrf_input() }}
+          <button class="button ghost tiny danger" type="submit">{{ icon("trash", 13) }} Remove</button>
+        </form>
+      </div>
+    </header>
+
+    <details class="mini-details">
+      <summary>{{ icon("edit", 13) }} Notes &amp; rest ({{ ex.rest_seconds }}s)</summary>
+      <form class="inline-form small-form" method="post" action="/plan-exercises/{{ ex.id }}">
+        {{ csrf_input() }}
+        <label class="mini-field">rest (s)
+          <input type="number" name="rest_seconds" min="0" max="3600" value="{{ ex.rest_seconds }}">
+        </label>
+        <label class="field-label">Notes
+          <textarea name="notes" rows="1">{{ ex.notes }}</textarea>
+        </label>
+        <button class="button ghost tiny" type="submit">Save</button>
+      </form>
+    </details>
+
+    <div class="set-editor" data-tracking="{{ ex.tracking }}">
+      {% for s in ex.sets %}
+      <div class="set-row plan-set-row{% if s.set_type != 'normal' %} type-{{ s.set_type }}{% endif %}" data-plan-set-id="{{ s.id }}">
+        <form id="plan-set-{{ s.id }}" class="set-form" method="post" action="/plan-sets/{{ s.id }}">
+          {{ csrf_input() }}
+          <span class="set-number">{{ loop.index }}</span>
+          {% if s.set_type != 'normal' %}<span class="badge set-type-badge">{{ s.set_type }}</span>{% endif %}
+          <label class="mini-field weight-field"><span class="field-tag">min {{ unit }}</span>
+            <input type="number" name="reps_min" value="{{ s.reps_min }}" min="1" aria-label="Minimum {{ unit }}">
+          </label>
+          <span class="muted field-dash">–</span>
+          <label class="mini-field reps-field"><span class="field-tag">max {{ unit }}</span>
+            <input type="number" name="reps_max" value="{{ s.reps_max }}" min="1" aria-label="Maximum {{ unit }}">
+          </label>
+          {% if ex.tracking != 'duration' %}
+          <label class="mini-field rpe-field"><span class="field-tag">kg</span>
+            <input type="number" step="0.5" min="0" name="weight" value="{{ s.weight|display_weight(settings.units) }}" placeholder="bodyweight" aria-label="Target weight">
+          </label>
+          {% endif %}
+          <label class="mini-field rpe-field"><span class="field-tag">RPE</span>
+            <input type="number" step="0.5" min="1" max="10" name="rpe" value="{{ s.rpe if s.rpe is not none else '' }}" placeholder="—" aria-label="Target RPE">
+          </label>
+          <label class="check"><input type="checkbox" name="per_side" value="1" {% if s.per_side %}checked{% endif %}> per side</label>
+          <div class="set-tools">
+            <label class="mini-field type-field"><span class="field-tag">type</span>
+              <select name="set_type" form="plan-set-{{ s.id }}" aria-label="Set type">
+                {% for st in SET_TYPES %}
+                <option value="{{ st }}" {% if s.set_type == st %}selected{% endif %}>{{ st }}</option>
+                {% endfor %}
+              </select>
+            </label>
+            <button class="button ghost tiny icon-btn" type="submit" form="plan-set-{{ s.id }}" formaction="/plan-sets/{{ s.id }}/duplicate" formnovalidate title="Duplicate set" aria-label="Duplicate set">{{ icon("copy", 13) }}</button>
+            <button class="button ghost tiny icon-btn" type="submit" form="plan-set-{{ s.id }}" formaction="/plan-sets/{{ s.id }}/move?direction=-1" formnovalidate title="Move set up" aria-label="Move set up">↑</button>
+            <button class="button ghost tiny icon-btn" type="submit" form="plan-set-{{ s.id }}" formaction="/plan-sets/{{ s.id }}/move?direction=1" formnovalidate title="Move set down" aria-label="Move set down">↓</button>
+            <button class="button ghost tiny danger icon-btn" type="submit" form="plan-set-{{ s.id }}" formaction="/plan-sets/{{ s.id }}/delete" formnovalidate title="Delete set" aria-label="Delete set" data-confirm-title="Delete set" data-confirm="Delete this target set from the plan?">×</button>
+          </div>
+          <button class="button tiny" type="submit" form="plan-set-{{ s.id }}">Save</button>
+        </form>
+        {% if plan.exercises|length > 1 %}
+        <details class="copy-box">
+          <summary>Copy set</summary>
+          <form class="inline-form" method="post" action="/plan-sets/{{ s.id }}/copy">
+            {{ csrf_input() }}
+            <select name="target_exercise_id" aria-label="Copy set to exercise">
+              {% for target in plan.exercises %}{% if target.id != ex.id %}
+              <option value="{{ target.id }}">{{ target.name }}</option>
+              {% endif %}{% endfor %}
+            </select>
+            <button class="button ghost tiny" type="submit">Copy</button>
+          </form>
+        </details>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+
+    <form class="inline-form small-form add-set-form" method="post" action="/plan-exercises/{{ ex.id }}/sets">
+      {{ csrf_input() }}
+      <span class="muted small">New set:</span>
+      <label class="mini-field">min {{ unit }}
+        <input type="number" name="reps_min" value="{{ 30 if ex.tracking == 'duration' else (20 if ex.tracking == 'distance' else 8) }}" min="1" aria-label="New set min {{ unit }}">
+      </label>
+      <span class="muted">–</span>
+      <label class="mini-field">max {{ unit }}
+        <input type="number" name="reps_max" value="{{ 60 if ex.tracking == 'duration' else (40 if ex.tracking == 'distance' else 12) }}" min="1" aria-label="New set max {{ unit }}">
+      </label>
+      {% if ex.tracking != 'duration' %}
+      <label class="mini-field">kg
+        <input type="number" step="0.5" min="0" name="weight" placeholder="" aria-label="New set weight">
+      </label>
+      {% endif %}
+      <label class="mini-field">RPE
+        <input type="number" step="0.5" min="1" max="10" name="rpe" placeholder="—" aria-label="New set RPE">
+      </label>
+      <label class="mini-field">type
+        <select name="set_type" aria-label="New set type">
+          {% for st in SET_TYPES %}
+          <option value="{{ st }}">{{ st }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" name="per_side" value="1"> per side</label>
+      <button class="button ghost tiny" type="submit">{{ icon("plus", 13) }} Add set</button>
+    </form>
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty-state panel">
+  {{ icon("list", 32) }}
+  <p class="empty">No exercises in this plan yet. Search the catalogue below to add one.</p>
+</div>
+{% endif %}
+
+<section class="panel add-exercise-panel">
+  <h2>{{ icon("plus-circle", 18) }} Add an exercise</h2>
+  <form class="inline-form search-form" method="get" action="/plans/{{ plan.id }}">
+    <label class="search-field">
+      <span>{{ icon("search", 17) }}</span>
+      <input type="search" name="q" value="{{ q }}" placeholder="Search the catalogue, e.g. push-up or band row" aria-label="Search exercises to add">
+    </label>
+    <button class="button" type="submit">Search</button>
+  </form>
+  {% if favorite_entries %}
+  <h3>Favorites</h3>
+  <div class="picker-list">
+    {% for item in favorite_entries %}
+    {{ picker_preview(item, "/plans/%d/exercises" % plan.id) }}
+    {% endfor %}
+  </div>
+  {% endif %}
+  {% if recent_entries %}
+  <h3>Recent</h3>
+  <div class="picker-list">
+    {% for item in recent_entries %}
+    {{ picker_preview(item, "/plans/%d/exercises" % plan.id) }}
+    {% endfor %}
+  </div>
+  {% endif %}
+  {% if q %}
+  <h3>Results</h3>
+    {% if search_results %}
+    <div class="picker-list">
+      {% for item in search_results %}
+      {{ picker_preview(item, "/plans/%d/exercises" % plan.id) }}
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state inline">
+      {{ icon("search", 24) }}
+      <p class="empty">No exercises match “{{ q }}”.</p>
+    </div>
+    {% endif %}
+  {% endif %}
+</section>
+{% endblock %}

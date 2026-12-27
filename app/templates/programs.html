@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}Programs{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <p class="eyebrow">{{ icon("calendar", 15) }} Multi-week plans</p>
+    <h1>Programs</h1>
+  </div>
+  <a class="button ghost" href="/programs/generate">{{ icon("play", 16) }} Generate program</a>
+</div>
+
+{% if today_schedule %}
+<div class="banner">
+  <div>
+    <p class="eyebrow">Today’s schedule</p>
+    <strong>{% for item in today_schedule %}{{ item.title }} · {{ item.plan_name or item.program_name }}{% if item.skipped %} (skipped){% endif %}{% if not loop.last %} ; {% endif %}{% endfor %}</strong>
+  </div>
+  {% if today_schedule[0].plan_id and not today_schedule[0].completed and not today_schedule[0].skipped %}
+  <form method="post" action="/plans/{{ today_schedule[0].plan_id }}/start">
+    {{ csrf_input() }}
+    {% if today_schedule[0].day_id %}<input type="hidden" name="program_day_id" value="{{ today_schedule[0].day_id }}">{% endif %}
+    <button class="button" type="submit">{{ icon("play", 16) }} Start today’s workout</button>
+  </form>
+  {% endif %}
+</div>
+{% endif %}
+
+<form class="inline-form panel create-plan" method="post" action="/programs">
+  {{ csrf_input() }}
+  <label class="search-field">
+    <span>{{ icon("plus", 17) }}</span>
+    <input type="text" name="name" maxlength="80" placeholder="New program name, e.g. Strength Block" aria-label="Program name" required>
+  </label>
+  <label class="mini-field">weeks
+    <input type="number" name="weeks" value="4" min="1" max="52">
+  </label>
+  <label class="mini-field">days/week
+    <input type="number" name="days_per_week" value="3" min="1" max="7">
+  </label>
+  <label class="mini-field">goal
+    <select name="goal">
+      <option value="hypertrophy">hypertrophy</option>
+      <option value="strength">strength</option>
+      <option value="endurance">endurance</option>
+      <option value="skill">skill</option>
+    </select>
+  </label>
+  <button class="button" type="submit">Create program</button>
+</form>
+
+{% if programs %}
+<ul class="plan-list">
+  {% for program in programs %}
+  <li class="plan-card">
+    <div class="plan-card-main">
+      <span class="plan-icon">{{ icon("calendar", 20) }}</span>
+      <div>
+        <a class="plan-title" href="/programs/{{ program.id }}">{{ program.name }}</a>
+        <p class="muted small">{{ program.weeks }} weeks · {{ program.days_per_week }} days/week · {{ program.goal.replace('_', ' ') }}{% if program.start_date %} · starts {{ program.start_date }}{% endif %} · {{ program.progress.completed }}/{{ program.progress.total }} done</p>
+      </div>
+    </div>
+    <a class="button ghost" href="/programs/{{ program.id }}">Open</a>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<div class="empty-state panel">
+  {{ icon("calendar", 34) }}
+  <h2>No programs yet</h2>
+  <p class="empty">Create a multi-week program above or generate one from the catalogue.</p>
+  <a class="button" href="/programs/generate">{{ icon("play", 15) }} Generate program</a>
+</div>
+{% endif %}
+{% endblock %}

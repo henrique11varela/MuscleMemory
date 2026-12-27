@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}Offline{% endblock %}
+{% block content %}
+<div class="empty-state panel">
+  {{ icon("clock", 38) }}
+  <h1>You are offline</h1>
+  <p class="lede">This page and the exercises you already visited are cached. New searches and workout logging need a connection.</p>
+  <p><a class="button" href="/exercises">{{ icon("book", 16) }} Try the catalogue</a></p>
+</div>
+{% endblock %}

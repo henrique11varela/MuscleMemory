@@ -1,0 +1,112 @@
+{% from "_icons.html" import icon %}
+<!doctype html>
+<html lang="en"{% if settings.theme in ('light', 'dark') %} data-theme="{{ settings.theme }}"{% endif %}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{% block title %}Muscle Memory{% endblock %}</title>
+  <meta name="theme-color" content="#0f0f0f">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <meta name="description" content="Personal training app: browse exercises, build plans and log workouts.">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/static/icons/icon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/static/icons/icon-192.png">
+  <script>try{var t=localStorage.getItem("muscle-memory-theme");if(t){document.documentElement.setAttribute("data-theme",t);}}catch(e){}</script>
+  <link rel="stylesheet" href="/static/css/app.css">
+  <script src="/static/js/app.js" defer></script>
+  {% block head_extra %}{% endblock %}
+</head>
+<body{% if request.args.get("logged_out") == "1" %} data-clear-caches="1"{% endif %}>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/">{{ icon("logo", 22) }}<span>Muscle Memory</span></a>
+      {% if current_user %}
+      <nav class="nav" aria-label="Main navigation">
+        <a class="{{ 'active' if request.endpoint == 'pages.home' else '' }}" href="/">Home</a>
+        <a class="{{ 'active' if request.endpoint in ('pages.exercises', 'pages.exercise_detail', 'features.new_custom_exercise', 'features.edit_custom_exercise') else '' }}" href="/exercises">Exercises</a>
+        <a class="{{ 'active' if request.endpoint in ('plans.plans_index', 'plans.plan_detail') else '' }}" href="/plans">Plans</a>
+        <a class="{{ 'active' if request.endpoint in ('plans.workouts_index', 'plans.workout_detail') else '' }}" href="/workouts">History</a>
+        <a class="{{ 'active' if request.endpoint in ('features.progress_page', 'features.measurements_page') else '' }}" href="/progress">Progress</a>
+        {% if current_user.is_admin %}
+        <a class="{{ 'active' if request.endpoint in ('auth.users_index',) else '' }}" href="/users">Accounts</a>
+        {% endif %}
+      </nav>
+      {% endif %}
+      <div class="top-actions">
+        {% if current_user %}
+        <span class="who" title="Logged in">{{ current_user.username }}</span>
+        <a class="icon-btn" href="/programs" aria-label="Programs" title="Programs">{{ icon("calendar", 18) }}</a>
+        <a class="icon-btn" href="/settings" aria-label="Settings" title="Settings">{{ icon("settings", 18) }}</a>
+        {% endif %}
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme" title="Switch light/dark theme">
+          <span class="theme-icon theme-icon-light">{{ icon("sun", 18) }}</span>
+          <span class="theme-icon theme-icon-dark">{{ icon("moon", 18) }}</span>
+        </button>
+        {% if current_user %}
+        <form class="logout-form" method="post" action="/logout">
+          {{ csrf_input() }}
+          <button class="button ghost small" type="submit">Log out</button>
+        </form>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+
+  <div id="offline-banner" class="offline-banner" hidden>
+    {{ icon("cloud-off", 16) }} <span id="offline-text">Offline — cached pages only. Changes need a connection.</span>
+  </div>
+  <main class="wrap">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="foot">
+    <span class="brand-mini">{{ icon("logo", 16) }} Muscle Memory</span>
+    <span class="muted">Local-first · reads cached offline</span>
+  </footer>
+
+  {% if current_user %}
+  <nav class="tabbar" aria-label="Primary navigation">
+    <a class="{{ 'active' if request.endpoint == 'pages.home' else '' }}" href="/">
+      {{ icon("home", 21) }}<span>Home</span>
+    </a>
+    <a class="{{ 'active' if request.endpoint in ('pages.exercises', 'pages.exercise_detail') else '' }}" href="/exercises">
+      {{ icon("book", 21) }}<span>Exercises</span>
+    </a>
+    <a class="{{ 'active' if request.endpoint in ('plans.plans_index', 'plans.plan_detail') else '' }}" href="/plans">
+      {{ icon("clipboard", 21) }}<span>Plans</span>
+    </a>
+    <a class="{{ 'active' if request.endpoint in ('plans.workouts_index', 'plans.workout_detail') else '' }}" href="/workouts">
+      {{ icon("history", 21) }}<span>History</span>
+    </a>
+    <a class="{{ 'active' if request.endpoint in ('features.progress_page', 'features.measurements_page') else '' }}" href="/progress">
+      {{ icon("chart", 21) }}<span>Progress</span>
+    </a>
+  </nav>
+  {% endif %}
+
+  <dialog id="preview-dialog" class="preview-dialog" aria-labelledby="preview-title">
+    <div class="preview-dialog-head">
+      <h2 id="preview-title" data-preview-title>Exercise</h2>
+      <button type="button" class="icon-btn" data-preview-close aria-label="Close preview">{{ icon("close", 18) }}</button>
+    </div>
+    <div class="preview-dialog-body" data-preview-body></div>
+    <div class="preview-dialog-actions">
+      <a class="button" data-preview-link href="/exercises">Open exercise page</a>
+    </div>
+  </dialog>
+
+
+  <dialog id="confirm-dialog" class="confirm-dialog" aria-labelledby="confirm-title">
+    <div class="confirm-dialog-head">
+      <h2 id="confirm-title" data-confirm-title>Are you sure?</h2>
+    </div>
+    <p class="confirm-dialog-body" data-confirm-message>This cannot be undone.</p>
+    <div class="confirm-dialog-actions">
+      <button type="button" class="button ghost" data-confirm-cancel autofocus>Cancel</button>
+      <button type="button" class="button danger" data-confirm-accept>Delete</button>
+    </div>
+  </dialog>
+
+  {% block scripts %}{% endblock %}
+</body>
+</html>

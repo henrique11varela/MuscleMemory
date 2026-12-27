@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}{{ "Edit custom exercise" if row and row.id else "New custom exercise" }}{% endblock %}
+
+{% block content %}
+<p class="breadcrumb"><a href="/exercises">{{ icon("chevron", 15) }} Exercises</a></p>
+<h1>{{ "Edit custom exercise" if row and row.id else "New custom exercise" }}</h1>
+{% if error %}<p class="banner error-banner">{{ error }}</p>{% endif %}
+<form class="panel stack" method="post" action="{{ ('/exercises/%d/edit' % row.id) if row and row.id else '/exercises/new' }}">
+  {{ csrf_input() }}
+  <label class="field-label">Name
+    <input type="text" name="name" maxlength="120" value="{{ row.name if row else '' }}" required>
+  </label>
+  <div class="settings-grid">
+    <label class="field-label">Pattern
+      <select name="pattern">
+        {% for option in patterns %}
+        <option value="{{ option }}" {% if row and row.pattern == option %}selected{% endif %}>{{ option.replace('_', ' ') }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label class="field-label">Tracking
+      <select name="tracking">
+        {% for option in trackings %}
+        <option value="{{ option }}" {% if row and row.tracking == option %}selected{% endif %}>{{ option.replace('_', ' ') }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label class="field-label">Level
+      <select name="level">
+        {% for option in levels %}
+        <option value="{{ option }}" {% if row and row.level == option %}selected{% endif %}>{{ option }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label class="field-label">Mechanics
+      <select name="mechanics">
+        {% for option in mechanics %}
+        <option value="{{ option }}" {% if row and row.mechanics == option %}selected{% endif %}>{{ option }}</option>
+        {% endfor %}
+      </select>
+    </label>
+  </div>
+  <label class="field-label">Primary muscles (comma separated)
+    <input type="text" name="primary_muscles" value="{{ row.primary_muscles if row else '' }}" placeholder="chest, triceps" required>
+  </label>
+  <label class="field-label">Secondary muscles (comma separated)
+    <input type="text" name="secondary_muscles" value="{{ row.secondary_muscles if row else '' }}" placeholder="anterior_deltoid, core">
+  </label>
+  <label class="field-label">Equipment (comma separated; empty = bodyweight)
+    <input type="text" name="equipment" value="{{ row.equipment if row else '' }}" placeholder="dumbbell, bench" list="equipment-options">
+    <datalist id="equipment-options">
+      {% for item in equipment_options %}<option value="{{ item }}">{% endfor %}
+    </datalist>
+  </label>
+  <label class="field-label">Instructions (one per line)
+    <textarea name="instructions" rows="4">{{ row.instructions if row else '' }}</textarea>
+  </label>
+  <label class="field-label">Notes
+    <textarea name="notes" rows="2">{{ row.notes if row else '' }}</textarea>
+  </label>
+  <div class="row">
+    <button class="button" type="submit">{{ icon("check", 16) }} Save exercise</button>
+    <a class="button ghost" href="/exercises">Cancel</a>
+  </div>
+</form>
+{% endblock %}

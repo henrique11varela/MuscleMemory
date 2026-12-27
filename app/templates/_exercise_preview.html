@@ -1,0 +1,53 @@
+{% from "_icons.html" import icon %}
+
+{% macro picker_preview(item, add_action, add_label="Add") %}
+<article class="picker-item" data-picker-item="{{ item.id }}">
+  <div class="picker-main">
+    <div class="picker-thumb">
+      {% if item.media %}
+      <img src="/{{ item.media[0].url }}" alt="{{ item.name }}" loading="lazy">
+      {% endif %}
+    </div>
+    <div class="picker-info">
+      <a class="picker-name" href="/exercises/{{ item.id }}">{{ item.name }}</a>
+      <div class="chips">
+        <span class="badge">{{ item.pattern.replace('_', ' ') }}</span>
+        <span class="badge">{{ item.level }}</span>
+        {% if item.equipment %}
+        <span class="badge">{{ item.equipment | join(', ') | replace('_', ' ') }}</span>
+        {% else %}
+        <span class="badge">bodyweight</span>
+        {% endif %}
+      </div>
+      {% if item.cues %}
+      <p class="muted small cue-snippet">{{ item.cues[0] }}</p>
+      {% endif %}
+      <details class="exercise-preview">
+        <summary>{{ icon("eye", 15) }} Preview</summary>
+        <div class="preview-content">
+          <div class="preview-media">
+            {% for media in item.media[:3] %}
+            <img src="/{{ media.url }}" alt="{{ item.name }}{% if media.frame %} {{ media.frame }}{% endif %}" loading="lazy">
+            {% endfor %}
+          </div>
+          <ol class="cues small">
+            {% for cue in item.cues %}<li>{{ cue }}</li>{% endfor %}
+          </ol>
+          {% if item.commonMistakes %}
+          <h4 class="small-title">Common mistakes</h4>
+          <ul class="small">
+            {% for mistake in item.commonMistakes %}<li>{{ mistake }}</li>{% endfor %}
+          </ul>
+          {% endif %}
+          <a class="button tiny ghost" href="/exercises/{{ item.id }}">Open exercise page</a>
+        </div>
+      </details>
+    </div>
+    <form class="picker-add" method="post" action="{{ add_action }}">
+      {{ csrf_input() }}
+      <input type="hidden" name="exercise_id" value="{{ item.id }}">
+      <button class="button tiny" type="submit">{{ icon("plus", 14) }} {{ add_label }}</button>
+    </form>
+  </div>
+</article>
+{% endmacro %}

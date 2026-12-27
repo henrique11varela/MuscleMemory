@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}History{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <p class="eyebrow">{{ icon("history", 15) }} Logbook</p>
+    <h1>History</h1>
+  </div>
+  <form method="post" action="/workouts">
+    {{ csrf_input() }}
+    <button class="button ghost" type="submit">{{ icon("plus", 16) }} Start empty workout</button>
+  </form>
+</div>
+
+<form class="filters panel" method="get" action="/workouts">
+  <label class="search-field">
+    <span>{{ icon("search", 16) }}</span>
+    <input type="search" name="q" value="{{ filters.q if filters else '' }}" placeholder="Search workouts, notes or exercises" aria-label="Search history">
+  </label>
+  <label class="field-label">Plan
+    <select name="plan_id" aria-label="Filter by plan">
+      <option value="">Any plan</option>
+      {% for plan in plans or [] %}
+      <option value="{{ plan.id }}" {% if filters and filters.plan_id == plan.id|string %}selected{% endif %}>{{ plan.name }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label class="field-label">From
+    <input type="date" name="from" value="{{ filters['from'] if filters else '' }}" aria-label="From date">
+  </label>
+  <label class="field-label">To
+    <input type="date" name="to" value="{{ filters['to'] if filters else '' }}" aria-label="To date">
+  </label>
+  <button class="button" type="submit">{{ icon("search", 16) }} Filter</button>
+  {% if filters and (filters.q or filters.plan_id or filters['from'] or filters['to']) %}
+  <a class="link small" href="/workouts">Clear filters</a>
+  {% endif %}
+</form>
+
+{% if active_workout %}
+<div class="banner">
+  <div>
+    <p class="eyebrow">Workout in progress</p>
+    <strong>{{ active_workout.name }}</strong>
+  </div>
+  <a class="button" href="/workouts/{{ active_workout.id }}">{{ icon("play", 16) }} Resume workout</a>
+</div>
+{% endif %}
+
+{% if workouts %}
+<ul class="plan-list">
+  {% for w in workouts %}
+  <li class="plan-card history-card">
+    <div class="plan-card-main">
+      <span class="plan-icon">{{ icon("check", 18) }}</span>
+      <div>
+        <a class="plan-title" href="/workouts/{{ w.id }}">{{ w.name }}</a>
+        <p class="muted small">
+          {{ w.started_at[:10] }} · {{ w.stats.exercises }} exercise{{ '' if w.stats.exercises == 1 else 's' }}
+          · {{ w.stats.sets }} set{{ '' if w.stats.sets == 1 else 's' }}
+          · volume {{ w.stats.volume | display_volume(settings.units) }} {{ settings.units }}
+          {% if w.stats.duration_seconds is not none %}· {{ (w.stats.duration_seconds // 60) }}m {{ w.stats.duration_seconds % 60 }}s{% endif %}
+        </p>
+      </div>
+    </div>
+    <a class="button ghost tiny" href="/workouts/{{ w.id }}">View</a>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<div class="empty-state panel">
+  {{ icon("history", 34) }}
+  <h2>No finished workouts yet</h2>
+  <p class="empty">Start a plan or an empty workout to see it here.</p>
+  <a class="button" href="/plans">{{ icon("clipboard", 15) }} Go to plans</a>
+</div>
+{% endif %}
+{% endblock %}

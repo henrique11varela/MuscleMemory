@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}{{ program.name }}{% endblock %}
+
+{% block content %}
+<p class="breadcrumb"><a href="/programs">{{ icon("chevron", 15) }} All programs</a></p>
+<div class="page-head">
+  <div>
+    <p class="eyebrow">{{ icon("calendar", 15) }} Program</p>
+    <h1>{{ program.name }}</h1>
+    <p class="muted small">{{ program.weeks }} weeks · {{ program.days_per_week }} days/week · {{ program.goal.replace('_', ' ') }} · {{ program.progress.completed }}/{{ program.progress.total }} scheduled days done</p>
+  </div>
+  <form method="post" action="/programs/{{ program.id }}/delete" data-confirm-title="Delete program" data-confirm="Delete this program? Your routines are kept.">
+    {{ csrf_input() }}
+    <button class="button ghost danger" type="submit">{{ icon("trash", 15) }} Delete program</button>
+  </form>
+</div>
+
+<details class="panel details-panel">
+  <summary>{{ icon("settings", 16) }} Program details</summary>
+  <form class="stack" method="post" action="/programs/{{ program.id }}">
+    {{ csrf_input() }}
+    <label class="field-label">Name
+      <input type="text" name="name" value="{{ program.name }}" maxlength="80" required>
+    </label>
+    <label class="field-label">Notes
+      <textarea name="notes" rows="2">{{ program.notes }}</textarea>
+    </label>
+    <div class="settings-grid">
+      <label class="field-label">Start date
+        <input type="date" name="start_date" value="{{ program.start_date or '' }}">
+      </label>
+      <label class="field-label">Goal
+        <select name="goal">
+          {% for goal in ["hypertrophy", "strength", "endurance", "skill"] %}
+          <option value="{{ goal }}" {% if program.goal == goal %}selected{% endif %}>{{ goal }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label class="field-label">Weeks
+        <input type="number" name="weeks" min="1" max="52" value="{{ program.weeks }}">
+      </label>
+      <label class="field-label">Days per week
+        <input type="number" name="days_per_week" min="1" max="7" value="{{ program.days_per_week }}">
+      </label>
+    </div>
+    <input type="hidden" name="schedule_present" value="1">
+    <div class="field-label">Training weekdays
+      <div class="chips">
+        {% for label in weekday_names %}
+        <label class="check"><input type="checkbox" name="schedule_days" value="{{ loop.index0 }}" {% if program.schedule_days and loop.index0 in program.schedule_days %}checked{% endif %}> {{ label }}</label>
+        {% endfor %}
+      </div>
+    </div>
+    <div><button class="button" type="submit">Save program</button></div>
+  </form>
+</details>
+
+{% for week_index in weeks %}
+<section class="panel program-week">
+  <h2>Week {{ week_index + 1 }}</h2>
+  <div class="program-days">
+    {% for day in program.days if day.week_index == week_index %}
+    <article class="program-day{% if day.scheduled_date %} scheduled{% endif %}{% if day.completed %} done{% endif %}{% if day.skipped %} skipped{% endif %}">
+      <header>
+        <strong>{{ day.title }}</strong>
+        <span class="badge{% if day.completed %} accent{% endif %}">
+          {% if day.completed %}done ✓{% elif day.skipped %}Skipped{% elif day.scheduled_date %}{{ day.scheduled_date }}{% else %}unscheduled{% endif %}
+        </span>
+      </header>
+      <form class="stack" method="post" action="/programs/{{ program.id }}/days">
+        {{ csrf_input() }}
+        <input type="hidden" name="week_index" value="{{ day.week_index }}">
+        <input type="hidden" name="day_index" value="{{ day.day_index }}">
+        <label class="field-label">Routine
+          <select name="plan_id">
+            <option value="">— rest / no routine —</option>
+            {% for plan in plans %}
+            <option value="{{ plan.id }}" {% if day.plan_id == plan.id %}selected{% endif %}>{{ plan.name }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label class="field-label">Label
+          <input type="text" name="title" value="{{ day.title }}" maxlength="80">
+        </label>
+        <div class="row">
+          <button class="button ghost tiny" type="submit">Save day</button>
+        </div>
+      </form>
+      <details class="mini-details">
+        <summary>{{ icon("calendar", 13) }} Reschedule / skip</summary>
+        <form class="inline-form small-form" method="post" action="/programs/{{ program.id }}/days/schedule">
+          {{ csrf_input() }}
+          <input type="hidden" name="week_index" value="{{ day.week_index }}">
+          <input type="hidden" name="day_index" value="{{ day.day_index }}">
+          <label class="mini-field">date
+            <input type="date" name="override_date" value="{{ day.override_date or '' }}">
+          </label>
+          <label class="check"><input type="checkbox" name="skipped" value="1" {% if day.skipped %}checked{% endif %}> Skip</label>
+          <button class="button ghost tiny" type="submit">Save schedule</button>
+        </form>
+        <form method="post" action="/programs/{{ program.id }}/days/schedule">
+          {{ csrf_input() }}
+          <input type="hidden" name="week_index" value="{{ day.week_index }}">
+          <input type="hidden" name="day_index" value="{{ day.day_index }}">
+          <input type="hidden" name="reset" value="1">
+          <button class="button ghost tiny" type="submit">Reset schedule</button>
+        </form>
+      </details>
+      {% if day.plan_id %}
+      <div class="row">
+        <a class="button ghost tiny" href="/plans/{{ day.plan_id }}">View routine</a>
+        {% if not day.completed and not day.skipped %}
+        <form method="post" action="/plans/{{ day.plan_id }}/start">
+          {{ csrf_input() }}
+          {% if day.id %}<input type="hidden" name="program_day_id" value="{{ day.id }}">{% endif %}
+          <button class="button tiny" type="submit">{{ icon("play", 13) }} Start</button>
+        </form>
+        {% endif %}
+      </div>
+      {% endif %}
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endfor %}
+{% endblock %}

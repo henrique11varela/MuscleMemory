@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}Muscle Memory{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">{{ icon("logo", 15) }} Personal training</p>
+    <h1>Train with a plan.<br>Log every rep.</h1>
+    <p class="lede">{{ stats.total }} curated exercises with photos and diagrams. Build a routine, start a workout and track your records — no account needed.</p>
+    <div class="row">
+      <a class="button" href="/exercises">{{ icon("book", 17) }} Browse exercises</a>
+      <a class="button secondary" href="/plans">{{ icon("clipboard", 17) }} Plans</a>
+      <a class="button ghost" href="/progress">{{ icon("chart", 17) }} Progress</a>
+      <button class="button ghost" id="install" hidden>Install app</button>
+    </div>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <div class="hero-orbit">
+      {{ icon("logo", 74) }}
+    </div>
+    <span class="hero-pill pill-a">Set logged ✓</span>
+    <span class="hero-pill pill-b">New PR</span>
+  </div>
+</section>
+
+{% if today_schedule %}
+<section class="section">
+  <div class="section-head">
+    <h2>Today’s workout</h2>
+    <a class="link" href="/programs">Programs →</a>
+  </div>
+  <ul class="plan-list">
+    {% for item in today_schedule %}
+    <li class="plan-card">
+      <div class="plan-card-main">
+        <span class="plan-icon">{{ icon("calendar", 18) }}</span>
+        <div>
+          <strong>{{ item.title }}</strong>
+          <p class="muted small">{{ item.program_name }} · {{ item.plan_name or '' }}{% if item.completed %} · done ✓{% elif item.skipped %} · skipped{% endif %}</p>
+        </div>
+      </div>
+      {% if item.plan_id and not item.completed and not item.skipped %}
+      <form method="post" action="/plans/{{ item.plan_id }}/start">
+        {{ csrf_input() }}
+        {% if item.day_id %}<input type="hidden" name="program_day_id" value="{{ item.day_id }}">{% endif %}
+        <button class="button tiny" type="submit">{{ icon("play", 14) }} Start</button>
+      </form>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+{% if active_workout %}
+<div class="banner">
+  <div>
+    <p class="eyebrow">Workout in progress</p>
+    <strong>{{ active_workout.name }}</strong>
+  </div>
+  <a class="button" href="/workouts/{{ active_workout.id }}">{{ icon("play", 16) }} Resume workout</a>
+</div>
+{% endif %}
+
+<ul class="stats">
+  <li>
+    <span class="stat-icon">{{ icon("book", 18) }}</span>
+    <strong>{{ stats.total }}</strong><span>exercises</span>
+  </li>
+  <li>
+    <span class="stat-icon">{{ icon("eye", 18) }}</span>
+    <strong>{{ stats.with_photos }}</strong><span>with photos</span>
+  </li>
+  <li>
+    <span class="stat-icon">{{ icon("check", 18) }}</span>
+    <strong>{{ stats.bodyweight }}</strong><span>bodyweight</span>
+  </li>
+  <li>
+    <span class="stat-icon">{{ icon("home", 18) }}</span>
+    <strong>{{ stats.home_friendly }}</strong><span>home-friendly</span>
+  </li>
+</ul>
+
+{% if plans %}
+<section class="section">
+  <div class="section-head">
+    <h2>Your plans</h2>
+    <a class="link" href="/plans">All plans →</a>
+  </div>
+  <ul class="plan-list">
+    {% for plan in plans %}
+    <li class="plan-card">
+      <div>
+        <a class="plan-title" href="/plans/{{ plan.id }}">{{ plan.name }}</a>
+        <span class="muted small">{{ plan.exercises|length }} exercise{{ '' if plan.exercises|length == 1 else 's' }}</span>
+      </div>
+      <form method="post" action="/plans/{{ plan.id }}/start">
+        {{ csrf_input() }}
+        <button class="button tiny" type="submit">{{ icon("play", 14) }} Start</button>
+      </form>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+<section class="section">
+  <div class="section-head">
+    <h2>Start here</h2>
+    <a class="link" href="/exercises">All exercises →</a>
+  </div>
+  <div class="grid">
+    {% for exercise in featured %}
+    <a class="card" href="/exercises/{{ exercise.id }}">
+      {% if exercise.media %}
+      <div class="card-media"><img src="/{{ exercise.media[0].url }}" alt="{{ exercise.name }}" loading="lazy"></div>
+      {% endif %}
+      <div class="card-body">
+        <strong>{{ exercise.name }}</strong>
+        <div class="chips">
+          <span class="badge">{{ exercise.pattern.replace('_', ' ') }}</span>
+          <span class="badge">{{ exercise.level }}</span>
+        </div>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<p class="muted small install-hint">Install it from the browser menu (or the button above) and it keeps working without a connection.</p>
+{% endblock %}

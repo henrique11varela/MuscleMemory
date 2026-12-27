@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}Generate program{% endblock %}
+
+{% block content %}
+<p class="breadcrumb"><a href="/programs">{{ icon("chevron", 15) }} All programs</a></p>
+<div class="page-head">
+  <div>
+    <p class="eyebrow">{{ icon("play", 15) }} Planner</p>
+    <h1>Generate a program</h1>
+  </div>
+</div>
+{% if error %}<p class="banner error-banner">{{ error }}</p>{% endif %}
+
+<form class="panel settings-grid" method="get" action="/programs/generate">
+  <input type="hidden" name="preview" value="1">
+  <label class="field-label">Days per week
+    <select name="days_per_week">
+      {% for n in [1, 2, 3, 4, 5, 6] %}
+      <option value="{{ n }}" {% if defaults.days_per_week|string == n|string %}selected{% endif %}>{{ n }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label class="field-label">Goal
+    <select name="goal">
+      {% for goal in goals %}
+      <option value="{{ goal }}" {% if defaults.goal == goal %}selected{% endif %}>{{ goal }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label class="field-label">Weeks
+    <input type="number" name="weeks" min="1" max="52" value="{{ defaults.weeks }}">
+  </label>
+  <label class="field-label">Equipment
+    <select name="equipment">
+      <option value="">Any equipment</option>
+      {% for item in ["bodyweight", "dumbbell", "kettlebell", "resistance_band", "pull_up_bar", "bench"] %}
+      <option value="{{ item }}" {% if defaults.equipment == item %}selected{% endif %}>{{ item.replace('_', ' ') }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label class="field-label">Level
+    <select name="level">
+      <option value="">Any level</option>
+      {% for item in ["beginner", "intermediate", "advanced"] %}
+      <option value="{{ item }}" {% if defaults.level == item %}selected{% endif %}>{{ item }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label class="check"><input type="checkbox" name="home_only" value="1" {% if defaults.home_only %}checked{% endif %}> Home-friendly only</label>
+  <div class="field-label" style="grid-column: 1 / -1;">Training days
+    <div class="chips">
+      {% for label in weekday_names %}
+      <label class="check"><input type="checkbox" name="schedule_days" value="{{ loop.index0 }}" {% if loop.index0|string in defaults.schedule_days %}checked{% endif %}> {{ label }}</label>
+      {% endfor %}
+    </div>
+  </div>
+  <div><button class="button" type="submit">Preview program</button></div>
+</form>
+
+{% if generated %}
+<section class="panel">
+  <div class="section-head">
+    <h2>{{ generated.name }}</h2>
+    <span class="muted small">{{ generated.weeks }} weeks · {{ generated.days_per_week }} days/week
+      {% for index in generated.schedule_days %} · {{ weekday_names[index] }}{% endfor %}
+    </span>
+  </div>
+  <div class="program-days">
+    {% for day in generated.days %}
+    <article class="program-day">
+      <header><strong>{{ day.title }}</strong><span class="badge">Day {{ day.day_index + 1 }}</span></header>
+      <ul class="small">
+        {% for exercise in day.exercises %}
+        {% set entry = catalogue.get(exercise.exercise_id) %}
+        <li>
+          <a href="/exercises/{{ exercise.exercise_id }}">{{ entry.name if entry else exercise.exercise_id }}</a>
+          <span class="muted">· {{ exercise.sets|length }} × {{ exercise.sets[0].reps_min }}-{{ exercise.sets[0].reps_max }} · {{ exercise.tracking.replace('_', ' ') }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+    </article>
+    {% endfor %}
+  </div>
+  <form class="inline-form" method="post" action="/programs/generate">
+    {{ csrf_input() }}
+    <input type="hidden" name="days_per_week" value="{{ defaults.days_per_week }}">
+    <input type="hidden" name="goal" value="{{ defaults.goal }}">
+    <input type="hidden" name="weeks" value="{{ defaults.weeks }}">
+    <input type="hidden" name="equipment" value="{{ defaults.equipment }}">
+    <input type="hidden" name="level" value="{{ defaults.level }}">
+    {% if defaults.home_only %}<input type="hidden" name="home_only" value="1">{% endif %}
+    {% for index in generated.schedule_days %}<input type="hidden" name="schedule_days" value="{{ index }}">{% endfor %}
+    <label class="field-label">Start date (optional)
+      <input type="date" name="start_date">
+    </label>
+    <button class="button" type="submit">{{ icon("check", 16) }} Save program &amp; routines</button>
+  </form>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}Exercises{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <p class="eyebrow">{{ icon("book", 15) }} Catalogue</p>
+    <h1>Exercises</h1>
+  </div>
+  <div class="row">
+    <a class="button ghost" href="/exercises/new">{{ icon("plus", 16) }} Custom exercise</a>
+    <a class="button ghost" href="/plans">{{ icon("clipboard", 16) }} Plans</a>
+  </div>
+</div>
+
+<form class="filters panel" method="get" action="/exercises">
+  <label class="search-field">
+    <span>{{ icon("search", 17) }}</span>
+    <input type="search" name="q" value="{{ filters.q }}" placeholder="Search, e.g. push-up or band row" aria-label="Search exercises">
+  </label>
+  <label class="field-label">Muscle
+    <select name="muscle" aria-label="Muscle">
+      <option value="">Any muscle</option>
+      {% for muscle in facets.muscles %}
+      <option value="{{ muscle }}" {% if filters.muscle == muscle %}selected{% endif %}>{{ muscle.replace('_', ' ') }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label class="field-label">Equipment
+    <select name="equipment" aria-label="Equipment">
+      <option value="">Any equipment</option>
+      <option value="bodyweight" {% if filters.equipment == 'bodyweight' %}selected{% endif %}>bodyweight</option>
+      {% for item in facets.equipment %}
+      <option value="{{ item }}" {% if filters.equipment == item %}selected{% endif %}>{{ item.replace('_', ' ') }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label class="field-label">Level
+    <select name="level" aria-label="Level">
+      <option value="">Any level</option>
+      {% for level in facets.levels %}
+      <option value="{{ level }}" {% if filters.level == level %}selected{% endif %}>{{ level }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label class="check"><input type="checkbox" name="home" value="1" {% if filters.home %}checked{% endif %}> Home only</label>
+  <label class="check"><input type="checkbox" name="favorites" value="1" {% if filters.favorites %}checked{% endif %}> Favorites</label>
+  <button class="button" type="submit">{{ icon("search", 16) }} Filter</button>
+</form>
+
+<div class="result-meta">
+  <p class="muted small">Showing {{ total }} exercise{{ '' if total == 1 else 's' }}{% if filters.q %} matching “{{ filters.q }}”{% endif %}</p>
+  {% if filters.q or filters.muscle or filters.equipment or filters.level or filters.home %}
+  <a class="link small" href="/exercises">Clear filters</a>
+  {% endif %}
+</div>
+
+<div class="grid exercise-grid">
+  {% for exercise in results %}
+  <article class="card-wrap">
+    <a class="card exercise-card" href="/exercises/{{ exercise.id }}">
+      {% if exercise.media %}
+      <div class="card-media"><img src="/{{ exercise.media[0].url }}" alt="{{ exercise.name }}" loading="lazy"></div>
+      {% endif %}
+      <div class="card-body">
+        <strong>{{ exercise.name }}</strong>
+        <div class="chips">
+          <span class="badge">{{ exercise.pattern.replace('_', ' ') }}</span>
+          <span class="badge">{{ exercise.level }}</span>
+          {% if exercise.custom %}<span class="badge accent">Custom</span>{% endif %}
+          {% if exercise.tracking and exercise.tracking != 'weight_reps' %}<span class="badge">{{ exercise.tracking }}</span>{% endif %}
+        </div>
+        <span class="muted small">
+          {% if exercise.equipment %}{{ exercise.equipment | join(', ') | replace('_', ' ') }}{% else %}bodyweight{% endif %}
+        </span>
+      </div>
+    </a>
+    <button class="preview-btn" type="button" data-preview-exercise="{{ exercise.id }}" data-preview-name="{{ exercise.name }}" aria-label="Quick preview of {{ exercise.name }}">
+      {{ icon("eye", 15) }} <span>Preview</span>
+    </button>
+  </article>
+  {% else %}
+  <div class="empty-state">
+    {{ icon("search", 30) }}
+    <p class="empty">No exercise matches those filters.</p>
+    <a class="button ghost" href="/exercises">Reset search</a>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,447 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% from "_exercise_preview.html" import picker_preview with context %}
+{% block title %}{{ workout.name }}{% endblock %}
+
+{% block content %}
+<p class="breadcrumb"><a href="/workouts">{{ icon("chevron", 15) }} History</a></p>
+
+{% if workout.active %}
+<div class="workout-header panel">
+  <div>
+    <p class="eyebrow">{{ icon("play", 14) }} Active workout</p>
+    <h1>{{ workout.name }}</h1>
+    <p class="muted small">
+      Started {{ workout.started_at[:16].replace('T', ' ') }}
+      · <span id="elapsed" class="timer" data-started-at="{{ workout.started_at }}">00:00</span>
+    </p>
+  </div>
+  <div class="row actions">
+    <form method="post" action="/workouts/{{ workout.id }}/finish">
+      {{ csrf_input() }}
+      <button class="button success" type="submit">{{ icon("check", 16) }} Finish workout</button>
+    </form>
+    <form method="post" action="/workouts/{{ workout.id }}/delete" data-confirm-title="Discard workout" data-confirm="Discard this active workout? Nothing in it will be saved.">
+      {{ csrf_input() }}
+      <button class="button ghost danger" type="submit">Discard</button>
+    </form>
+  </div>
+</div>
+<div id="rest-timer" class="rest-timer" data-rest="{{ settings.default_rest_seconds }}"
+     data-auto-start="{{ '1' if settings.auto_start_rest else '0' }}"
+     data-sound="{{ '1' if settings.sound else '0' }}"
+     data-vibration="{{ '1' if settings.vibration else '0' }}" hidden>
+  <div class="rest-progress"><span id="rest-progress-bar"></span></div>
+  <div class="rest-body">
+    <span class="rest-label">{{ icon("clock", 16) }} Rest <strong id="rest-remaining">{{ settings.default_rest_seconds }}</strong>s</span>
+    <div class="row">
+      <button class="button tiny" type="button" id="rest-pause">Pause</button>
+      <button class="button tiny" type="button" id="rest-add">+15s</button>
+      <button class="button ghost tiny" type="button" id="rest-skip">Skip</button>
+    </div>
+  </div>
+</div>
+{% elif editable %}
+<div class="workout-header panel">
+  <div>
+    <p class="eyebrow">{{ icon("edit", 14) }} Editing workout</p>
+    <h1>{{ workout.name }}</h1>
+    <p class="muted small">Changes to sets, exercises and times update stats and PRs.</p>
+  </div>
+  <div class="row actions">
+    <a class="button success" href="/workouts/{{ workout.id }}">{{ icon("check", 16) }} Done editing</a>
+  </div>
+</div>
+{% else %}
+<header class="page-head">
+  <div>
+    <p class="eyebrow">{{ icon("check", 15) }} Workout summary</p>
+    <h1>{{ workout.name }}</h1>
+    <div class="chips">
+      <span class="badge accent">Finished</span>
+      <span class="badge">{{ workout.exercises|length }} exercise{{ '' if workout.exercises|length == 1 else 's' }}</span>
+      {% if workout.started_at %}<span class="badge">{{ workout.started_at[:16].replace('T', ' ') }}</span>{% endif %}
+    </div>
+  </div>
+  <div class="row actions">
+    <a class="button secondary" href="/workouts/{{ workout.id }}?edit=1">{{ icon("edit", 15) }} Edit workout</a>
+    <form method="post" action="/workouts/{{ workout.id }}/repeat">
+      {{ csrf_input() }}
+      <button class="button ghost" type="submit">{{ icon("refresh", 15) }} Repeat</button>
+    </form>
+    <form method="post" action="/workouts/{{ workout.id }}/save-as-plan">
+      {{ csrf_input() }}
+      <button class="button ghost" type="submit">{{ icon("clipboard", 15) }} Save as plan</button>
+    </form>
+    <form method="post" action="/workouts/{{ workout.id }}/delete" data-confirm-title="Delete workout" data-confirm="Delete this workout permanently? This cannot be undone.">
+      {{ csrf_input() }}
+      <button class="button ghost danger" type="submit">{{ icon("trash", 15) }} Delete</button>
+    </form>
+  </div>
+</header>
+<ul class="stats">
+  <li>
+    <span class="stat-icon">{{ icon("check", 17) }}</span>
+    <strong>{{ workout.stats.sets }}</strong><span>sets</span>
+  </li>
+  <li>
+    <span class="stat-icon">{{ icon("logo", 17) }}</span>
+    <strong>{{ workout.stats.volume | display_volume(settings.units) }}</strong><span>volume {{ settings.units }}</span>
+  </li>
+  <li>
+    <span class="stat-icon">{{ icon("clock", 17) }}</span>
+    <strong>{% if workout.stats.duration_seconds is not none %}{{ workout.stats.duration_seconds // 60 }}m {{ workout.stats.duration_seconds % 60 }}s{% else %}—{% endif %}</strong>
+    <span>duration</span>
+  </li>
+</ul>
+{% if prs %}
+<div class="pr-banner panel">
+  <p class="eyebrow">{{ icon("trophy", 15) }} New personal records</p>
+  <div class="chips">
+    {% for pr in prs %}
+    <span class="badge accent">{{ pr.exercise_id.replace('_', ' ') }} · {{ pr.type.replace('_', ' ').replace('best ', '') }} {{ pr.value }}</span>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+{% endif %}
+
+{% if editable %}
+<details class="panel details-panel">
+  <summary>{{ icon("edit", 16) }} Workout details</summary>
+  <form class="stack" method="post" action="/workouts/{{ workout.id }}">
+    {{ csrf_input() }}
+    <label class="field-label">Name
+      <input type="text" name="name" value="{{ workout.name }}" maxlength="80" required>
+    </label>
+    <label class="field-label">Notes
+      <textarea name="notes" rows="2">{{ workout.notes }}</textarea>
+    </label>
+    <div class="settings-grid two">
+      <label class="field-label">Started
+        <input type="datetime-local" name="started_at" value="{{ workout.started_at[:16] if workout.started_at else '' }}">
+      </label>
+      <label class="field-label">Finished
+        <input type="datetime-local" name="finished_at" value="{{ workout.finished_at[:16] if workout.finished_at else '' }}">
+      </label>
+    </div>
+    <div><button class="button" type="submit">Save workout</button></div>
+  </form>
+</details>
+{% endif %}
+
+{% if workout.exercises %}
+<div class="workout-exercises">
+  {% for ex in workout.exercises %}
+  <article class="panel workout-exercise" data-workout-exercise="{{ ex.id }}" data-rest="{{ ex.rest_seconds }}">
+    <header class="exercise-head">
+      {% if ex.media %}
+      <img class="thumb" src="/{{ ex.media }}" alt="{{ ex.name }}" loading="lazy">
+      {% endif %}
+      <div class="exercise-title">
+        <h3>
+          {% if ex.superset_label %}<span class="badge accent superset-badge">{{ ex.superset_label }}</span>{% endif %}
+          <a href="/exercises/{{ ex.exercise_id }}">{{ ex.name }}</a>
+        </h3>
+        <p class="muted small">
+          {{ icon("clock", 13) }} rest {{ ex.rest_seconds }}s
+          · <span class="tracking-label">{{ ex.tracking.replace('_', ' ') }}</span>
+        </p>
+      </div>
+      {% if editable %}
+      <div class="row small-actions group-actions">
+        <form method="post" action="/workout-exercises/{{ ex.id }}/superset">
+          {{ csrf_input() }}
+          <button class="button ghost tiny" type="submit">{{ icon("copy", 13) }} Superset</button>
+        </form>
+        {% if ex.superset_group %}
+        <form method="post" action="/workout-exercises/{{ ex.id }}/superset">
+          {{ csrf_input() }}
+          <input type="hidden" name="action" value="leave">
+          <button class="button ghost tiny" type="submit">Leave group</button>
+        </form>
+        <form method="post" action="/workout-exercises/{{ ex.id }}/move-group?direction=-1">
+          {{ csrf_input() }}
+          <input type="hidden" name="direction" value="-1">
+          <button class="button ghost tiny icon-btn" type="submit" title="Move group up" aria-label="Move {{ ex.name }} group up">Group ↑</button>
+        </form>
+        <form method="post" action="/workout-exercises/{{ ex.id }}/move-group?direction=1">
+          {{ csrf_input() }}
+          <input type="hidden" name="direction" value="1">
+          <button class="button ghost tiny icon-btn" type="submit" title="Move group down" aria-label="Move {{ ex.name }} group down">Group ↓</button>
+        </form>
+        {% else %}
+        <form method="post" action="/workout-exercises/{{ ex.id }}/move?direction=-1">
+          {{ csrf_input() }}
+          <button class="button ghost tiny icon-btn" type="submit" title="Move up" aria-label="Move {{ ex.name }} up">↑</button>
+        </form>
+        <form method="post" action="/workout-exercises/{{ ex.id }}/move?direction=1">
+          {{ csrf_input() }}
+          <button class="button ghost tiny icon-btn" type="submit" title="Move down" aria-label="Move {{ ex.name }} down">↓</button>
+        </form>
+        {% endif %}
+        <form method="post" action="/workout-exercises/{{ ex.id }}/duplicate">
+          {{ csrf_input() }}
+          <button class="button ghost tiny" type="submit">{{ icon("copy", 13) }} Duplicate exercise</button>
+        </form>
+        <form method="post" action="/workout-exercises/{{ ex.id }}/delete" data-confirm-title="Remove exercise" data-confirm="Remove this exercise and its logged sets from the workout?">
+          {{ csrf_input() }}
+          <button class="button ghost tiny danger" type="submit">Remove</button>
+        </form>
+      </div>
+      {% endif %}
+    </header>
+
+    {% set prev = previous.get(ex.exercise_id) %}
+    {% if prev and prev.sets and editable %}
+    <p class="previous small">
+      <span class="prev-label">{{ icon("history", 14) }} Last time</span>
+      {% for ps in prev.sets %}{% if not loop.first %} · {% endif %}{% if ps.weight is not none %}<strong>{{ ps.weight|display_weight(settings.units) }} {{ settings.units }}</strong>{% else %}<strong>bodyweight</strong>{% endif %}
+      {% if ps.reps is not none %} × {{ ps.reps }}{% elif ps.duration_seconds %} × {{ ps.duration_seconds }}s{% endif %}
+      {% if ps.distance_m %} × {{ ps.distance_m }}m{% endif %}
+      {% if ps.per_side %} per side{% endif %}{% endfor %}
+    </p>
+    {% endif %}
+
+    {% if editable %}
+    <details class="mini-details edit-note" {% if workout.active %}open{% endif %}>
+      <summary>{{ icon("edit", 13) }} Notes &amp; rest ({{ ex.rest_seconds }}s)</summary>
+      <form class="inline-form small-form" method="post" action="/workout-exercises/{{ ex.id }}">
+        {{ csrf_input() }}
+        <label class="mini-field">rest (s)
+          <input type="number" name="rest_seconds" min="0" max="3600" value="{{ ex.rest_seconds }}">
+        </label>
+        <label class="field-label ex-notes">Notes
+          <textarea name="notes" rows="1" placeholder="How did this exercise feel?">{{ ex.notes }}</textarea>
+        </label>
+        <button class="button ghost tiny" type="submit">Save exercise</button>
+      </form>
+    </details>
+    {% endif %}
+
+    {% if editable %}
+    <div class="set-list" data-tracking="{{ ex.tracking }}">
+      {% for s in ex.sets %}
+      <div class="set-row workout-set-row{% if s.completed %} done{% endif %}{% if s.set_type != 'normal' %} type-{{ s.set_type }}{% endif %}" data-set-id="{{ s.id }}">
+        <form id="set-form-{{ s.id }}" class="js-set-form" method="post" action="/workout-sets/{{ s.id }}">
+          {{ csrf_input() }}
+          <span class="set-number">{{ loop.index }}</span>
+          {% if s.set_type != 'normal' %}<span class="badge set-type-badge">{{ s.set_type }}</span>{% endif %}
+          {% if ex.tracking in ('weight_reps', 'reps', 'distance') %}
+          <label class="mini-field weight-field"><span class="field-tag">kg</span>
+            <input type="number" step="0.5" min="0" name="weight" value="{{ s.weight|display_weight(settings.units) }}" placeholder="—" aria-label="Weight">
+          </label>
+          {% endif %}
+          {% if ex.tracking in ('weight_reps', 'reps') %}
+          <label class="mini-field reps-field"><span class="field-tag">reps</span>
+            <input type="number" min="1" name="reps" value="{{ s.reps if s.reps is not none else '' }}" placeholder="{{ s.target_reps_min or '' }}" aria-label="Reps">
+          </label>
+          {% elif ex.tracking == 'duration' %}
+          <label class="mini-field reps-field"><span class="field-tag">seconds</span>
+            <input type="number" min="1" name="duration_seconds" value="{{ s.duration_seconds if s.duration_seconds is not none else '' }}" placeholder="{{ s.target_reps_min or '' }}" aria-label="Duration seconds">
+          </label>
+          {% elif ex.tracking == 'distance' %}
+          <label class="mini-field reps-field"><span class="field-tag">metres</span>
+            <input type="number" step="0.1" min="0" name="distance_m" value="{{ s.distance_m if s.distance_m is not none else '' }}" placeholder="{{ s.target_reps_min or '' }}" aria-label="Distance metres">
+          </label>
+          {% endif %}
+          <label class="mini-field rpe-field"><span class="field-tag">RPE</span>
+            <input type="number" step="0.5" min="1" max="10" name="rpe" value="{{ s.rpe if s.rpe is not none else '' }}" placeholder="—" aria-label="RPE">
+          </label>
+          <label class="check done-check"><input type="checkbox" name="completed" value="1" {% if s.completed %}checked{% endif %} aria-label="Completed"></label>
+          <button class="button tiny save-set" type="submit">Save</button>
+        </form>
+        <div class="set-tools">
+          <label class="mini-field type-field"><span class="field-tag">type</span>
+            <select name="set_type" form="set-form-{{ s.id }}" aria-label="Set type">
+              {% for st in SET_TYPES %}
+              <option value="{{ st }}" {% if s.set_type == st %}selected{% endif %}>{{ st }}</option>
+              {% endfor %}
+            </select>
+          </label>
+          <button class="button ghost tiny icon-btn" type="submit" form="set-form-{{ s.id }}" formaction="/workout-sets/{{ s.id }}/duplicate" formnovalidate title="Duplicate set" aria-label="Duplicate set">{{ icon("copy", 13) }}</button>
+          <button class="button ghost tiny icon-btn" type="submit" form="set-form-{{ s.id }}" formaction="/workout-sets/{{ s.id }}/move?direction=-1" formnovalidate title="Move set up" aria-label="Move set up">↑</button>
+          <button class="button ghost tiny icon-btn" type="submit" form="set-form-{{ s.id }}" formaction="/workout-sets/{{ s.id }}/move?direction=1" formnovalidate title="Move set down" aria-label="Move set down">↓</button>
+          <button class="button ghost tiny danger icon-btn" type="submit" form="set-form-{{ s.id }}" formaction="/workout-sets/{{ s.id }}/delete" formnovalidate title="Remove set" aria-label="Remove set" data-confirm-title="Remove set" data-confirm="Remove this set from the workout?">×</button>
+        </div>
+        {% if workout.exercises|length > 1 %}
+        <details class="copy-box">
+          <summary>Copy set</summary>
+          <form class="inline-form" method="post" action="/workout-sets/{{ s.id }}/copy">
+            {{ csrf_input() }}
+            <select name="target_exercise_id" aria-label="Copy set to exercise">
+              {% for target in workout.exercises %}{% if target.id != ex.id %}
+              <option value="{{ target.id }}">{{ target.name }}</option>
+              {% endif %}{% endfor %}
+            </select>
+            <button class="button ghost tiny" type="submit">Copy</button>
+          </form>
+        </details>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    <form class="inline-form small-form add-set-form" method="post" action="/workout-exercises/{{ ex.id }}/sets">
+      {{ csrf_input() }}
+      <span class="muted small">Add set:</span>
+      {% if ex.tracking in ('weight_reps', 'reps', 'distance') %}
+      <label class="mini-field">kg
+        <input type="number" step="0.5" min="0" name="weight" placeholder="—" aria-label="New set weight">
+      </label>
+      {% endif %}
+      {% if ex.tracking in ('weight_reps', 'reps') %}
+      <label class="mini-field">reps
+        <input type="number" min="1" name="reps" placeholder="—" aria-label="New set reps">
+      </label>
+      {% elif ex.tracking == 'duration' %}
+      <label class="mini-field">seconds
+        <input type="number" min="1" name="duration_seconds" placeholder="—" aria-label="New set duration">
+      </label>
+      {% elif ex.tracking == 'distance' %}
+      <label class="mini-field">metres
+        <input type="number" step="0.1" min="0" name="distance_m" placeholder="—" aria-label="New set distance">
+      </label>
+      {% endif %}
+      <button class="button ghost tiny" type="submit">{{ icon("plus", 13) }} Add set</button>
+    </form>
+
+    {% if ex.tracking in ('weight_reps', 'reps') %}
+    <p class="muted small per-set-previous">
+      {% for s in ex.sets %}
+        {% if prev and prev.sets and loop.index0 < prev.sets|length %}
+        {% set ps = prev.sets[loop.index0] %}
+        <span class="prev-chip">Set {{ loop.index }}: {% if ps.weight is not none %}{{ ps.weight|display_weight(settings.units) }} {{ settings.units }}{% else %}—{% endif %} × {{ ps.reps if ps.reps is not none else '—' }}</span>
+        {% endif %}
+      {% endfor %}
+    </p>
+    {% endif %}
+
+    {% if editable %}
+    <details class="replace-box">
+      <summary>{{ icon("refresh", 14) }} Replace exercise</summary>
+      <form class="inline-form search-form" method="get" action="/workouts/{{ workout.id }}">
+        <input type="hidden" name="replace" value="{{ ex.id }}">
+        {% if not workout.active %}<input type="hidden" name="edit" value="1">{% endif %}
+        <label class="search-field">
+          <span>{{ icon("search", 16) }}</span>
+          <input type="search" name="q" value="{{ q if replace_target == ex.id else '' }}" placeholder="Search a replacement exercise" aria-label="Search replacement exercise">
+        </label>
+        <button class="button tiny" type="submit">Search</button>
+      </form>
+      {% if replace_target == ex.id and q and search_results %}
+      <div class="picker-list">
+        {% for item in search_results %}
+        {{ picker_preview(item, "/workouts/%d/exercises/%d/replace" % (workout.id, ex.id), "Replace") }}
+        {% endfor %}
+      </div>
+      {% endif %}
+    </details>
+    {% endif %}
+    {% else %}
+    <table class="sets compact">
+      <thead><tr><th>#</th><th>Type</th><th>Weight</th><th>Reps</th><th>Duration</th><th>Distance</th><th>RPE</th></tr></thead>
+      <tbody>
+        {% for s in ex.sets %}
+        <tr>
+          <td>{{ loop.index }}</td>
+          <td>{{ s.set_type }}</td>
+          <td>{% if s.weight is not none %}{{ s.weight|display_weight(settings.units) }} {{ settings.units }}{% else %}—{% endif %}</td>
+          <td>{{ s.reps if s.reps is not none else '—' }}{% if s.completed %} ✓{% endif %}{% if s.per_side %} per side{% endif %}</td>
+          <td>{% if s.duration_seconds %}{{ s.duration_seconds }}s{% else %}—{% endif %}</td>
+          <td>{% if s.distance_m %}{{ s.distance_m }}m{% else %}—{% endif %}</td>
+          <td>{{ s.rpe if s.rpe is not none else '—' }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% endif %}
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty-state panel">
+  {{ icon("list", 32) }}
+  <p class="empty">No exercises in this workout yet.</p>
+</div>
+{% endif %}
+
+{% if editable %}
+<section class="panel add-exercise-panel">
+  <h2>{{ icon("plus-circle", 18) }} Add an exercise</h2>
+  <form class="inline-form search-form" method="get" action="/workouts/{{ workout.id }}">
+    <label class="search-field">
+      <span>{{ icon("search", 17) }}</span>
+      <input type="search" name="q" value="{{ q if not replace_target else '' }}" placeholder="Search the catalogue, e.g. pull-up" aria-label="Search exercises to add">
+    </label>
+    <button class="button" type="submit">Search</button>
+  </form>
+  {% if not replace_target %}
+    {% if favorite_entries %}
+    <h3>Favorites</h3>
+    <div class="picker-list">
+      {% for item in favorite_entries %}
+      {{ picker_preview(item, "/workouts/%d/exercises" % workout.id) }}
+      {% endfor %}
+    </div>
+    {% endif %}
+    {% if recent_entries %}
+    <h3>Recent</h3>
+    <div class="picker-list">
+      {% for item in recent_entries %}
+      {{ picker_preview(item, "/workouts/%d/exercises" % workout.id) }}
+      {% endfor %}
+    </div>
+    {% endif %}
+  {% endif %}
+  {% if q and not replace_target %}
+  <h3>Results</h3>
+    {% if search_results %}
+    <div class="picker-list">
+      {% for item in search_results %}
+      {{ picker_preview(item, "/workouts/%d/exercises" % workout.id) }}
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state inline">
+      {{ icon("search", 24) }}
+      <p class="empty">No exercises match “{{ q }}”.</p>
+    </div>
+    {% endif %}
+  {% endif %}
+</section>
+
+<section class="panel calculator-panel" data-bar-weight="{{ settings.bar_weight }}" data-plates="{{ settings.plates|join(',') }}" data-units="{{ settings.units }}">
+  <h2>{{ icon("logo", 18) }} Calculators</h2>
+  <div class="detail-grid two">
+    <div>
+      <h3>Plate calculator</h3>
+      <div class="inline-form">
+        <label class="mini-field">target kg
+          <input type="number" step="0.5" min="0" id="calc-plate-weight" placeholder="100">
+        </label>
+        <button class="button ghost tiny" type="button" id="calc-plate-run">Calculate</button>
+      </div>
+      <p class="muted small" id="calc-plate-result">Enter a target weight.</p>
+    </div>
+    <div>
+      <h3>1RM calculator</h3>
+      <div class="inline-form">
+        <label class="mini-field">kg
+          <input type="number" step="0.5" min="0" id="calc-1rm-weight" placeholder="100">
+        </label>
+        <label class="mini-field">reps
+          <input type="number" min="1" id="calc-1rm-reps" placeholder="5">
+        </label>
+        <button class="button ghost tiny" type="button" id="calc-1rm-run">Calculate</button>
+      </div>
+      <p class="muted small" id="calc-1rm-result">Enter weight and reps.</p>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% endblock %}
+
+{% block scripts %}
+{% if editable %}<script src="/static/js/workout.js" defer></script>{% endif %}
+{% endblock %}

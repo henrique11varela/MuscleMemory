@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}Family accounts{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <p class="eyebrow">{{ icon("settings", 15) }} Admin</p>
+    <h1>Family accounts</h1>
+    <p class="lede">Each member logs in with their own username and password and only sees their own plans, workouts and progress.</p>
+  </div>
+</div>
+{% if error %}<p class="banner error-banner">{{ error }}</p>{% endif %}
+
+<form class="panel stack" method="post" action="/users">
+  {{ csrf_input() }}
+  <h2>{{ icon("plus-circle", 18) }} Add a member</h2>
+  <div class="settings-grid">
+    <label class="field-label">Username
+      <input type="text" name="username" value="{{ username or '' }}" autocomplete="off" autocapitalize="none" autocorrect="off" required>
+    </label>
+    <label class="field-label">Initial password (at least 8 characters)
+      <input type="password" name="password" autocomplete="new-password" required>
+    </label>
+    <label class="field-label">Confirm password
+      <input type="password" name="password_confirm" autocomplete="new-password" required>
+    </label>
+    <label class="field-label checkbox-label">
+      <input type="checkbox" name="is_admin" value="1"> Family admin
+    </label>
+  </div>
+  <div class="row">
+    <button class="button" type="submit">{{ icon("plus", 16) }} Add member</button>
+  </div>
+</form>
+
+<section class="panel stack">
+  <h2>{{ icon("list", 18) }} Members</h2>
+  <ul class="user-list">
+    {% for user in users %}
+    <li class="user-row">
+      <div class="user-summary">
+        <strong>{{ user.username }}</strong>
+        {% if user.is_admin %}<span class="badge accent">admin</span>{% endif %}
+        {% if current_user and user.id == current_user.id %}<span class="badge">you</span>{% endif %}
+      </div>
+      {% if not user.is_admin or user.id != (current_user.id if current_user else 0) %}
+      <details class="copy-box">
+        <summary class="button ghost small">{{ icon("edit", 15) }} Reset password</summary>
+        <form class="inline-form" method="post" action="/users/{{ user.id }}/password">
+          {{ csrf_input() }}
+          <label class="field-label">New password
+            <input type="password" name="password" autocomplete="new-password" required>
+          </label>
+          <label class="field-label">Confirm password
+            <input type="password" name="password_confirm" autocomplete="new-password" required>
+          </label>
+          <button class="button small" type="submit">Save password</button>
+        </form>
+      </details>
+      {% endif %}
+      {% if user.id != (current_user.id if current_user else 0) %}
+      <form class="inline-form small-form" method="post" action="/users/{{ user.id }}/delete" data-confirm-title="Delete account" data-confirm="Delete this family account and every plan, workout and measurement it owns? This cannot be undone.">
+        {{ csrf_input() }}
+        <label class="field-label checkbox-label">
+          <input type="checkbox" name="confirm" value="1" required> Delete all their data too
+        </label>
+        <button class="button ghost small" type="submit">{{ icon("trash", 15) }} Delete account</button>
+      </form>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}

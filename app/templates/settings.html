@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}Settings{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <p class="eyebrow">{{ icon("settings", 15) }} Preferences</p>
+    <h1>Settings</h1>
+  </div>
+</div>
+
+{% if message %}<div class="banner"><strong>{{ message }}</strong></div>{% endif %}
+{% if error %}<p class="banner error-banner">{{ error }}</p>{% endif %}
+
+<form class="panel stack" method="post" action="/settings">
+  {{ csrf_input() }}
+  <input type="hidden" name="section" value="settings">
+  <h2>{{ icon("settings", 18) }} Training</h2>
+  <p class="muted small">Metric units: weights in kg, body measurements in cm.</p>
+  <div class="settings-grid">
+    <label class="field-label">Theme
+      <select name="theme">
+        <option value="system" {% if current_settings.theme == 'system' %}selected{% endif %}>System</option>
+        <option value="light" {% if current_settings.theme == 'light' %}selected{% endif %}>Light</option>
+        <option value="dark" {% if current_settings.theme == 'dark' %}selected{% endif %}>Dark</option>
+      </select>
+    </label>
+    <label class="field-label">Default rest (seconds)
+      <input type="number" name="default_rest_seconds" min="0" max="3600" value="{{ current_settings.default_rest_seconds }}">
+    </label>
+    <label class="field-label">Weekly workout goal
+      <input type="number" name="weekly_goal" min="1" max="14" value="{{ current_settings.weekly_goal }}">
+    </label>
+    <label class="field-label">First day of week
+      <select name="week_start">
+        <option value="monday" {% if current_settings.week_start == 'monday' %}selected{% endif %}>Monday</option>
+        <option value="sunday" {% if current_settings.week_start == 'sunday' %}selected{% endif %}>Sunday</option>
+      </select>
+    </label>
+  </div>
+  <div class="switches">
+    <label class="check"><input type="checkbox" name="auto_start_rest" value="1" {% if current_settings.auto_start_rest %}checked{% endif %}> Auto-start rest timer when a set is completed</label>
+    <label class="check"><input type="checkbox" name="sound" value="1" {% if current_settings.sound %}checked{% endif %}> Rest timer sound</label>
+    <label class="check"><input type="checkbox" name="vibration" value="1" {% if current_settings.vibration %}checked{% endif %}> Rest timer vibration</label>
+  </div>
+
+  <h2>{{ icon("logo", 18) }} Bar &amp; plates</h2>
+  <div class="settings-grid">
+    <label class="field-label">Bar weight (kg)
+      <input type="number" step="0.5" min="0" max="100" name="bar_weight" value="{{ current_settings.bar_weight }}">
+    </label>
+    <label class="field-label">Available plates (comma separated)
+      <input type="text" name="plates" value="{{ current_settings.plates|join(', ') }}">
+    </label>
+  </div>
+  <div><button class="button" type="submit">Save settings</button></div>
+</form>
+
+<div class="detail-grid">
+  <section class="panel">
+    <h2>{{ icon("download", 18) }} Export data</h2>
+    <p class="muted small">Download a full JSON backup (plans, workouts, custom exercises, measurements, settings) or a CSV of logged sets.</p>
+    <div class="row">
+      <a class="button" href="/settings/export">Download JSON backup</a>
+      <a class="button ghost" href="/settings/export.csv">Download workouts CSV</a>
+    </div>
+  </section>
+  <section class="panel">
+    <h2>{{ icon("upload", 18) }} Import backup</h2>
+    <form class="stack" method="post" action="/settings/import" enctype="multipart/form-data">
+      {{ csrf_input() }}
+      <label class="field-label">Backup file (.json)
+        <input type="file" name="file" accept="application/json,.json">
+      </label>
+      <label class="field-label">or paste backup JSON
+        <textarea name="backup_json" rows="4" placeholder='{"version": 1, ...}'></textarea>
+      </label>
+      <label class="field-label">Mode
+        <select name="mode">
+          <option value="merge">Merge (append to current data)</option>
+          <option value="replace">Replace (clear current data first)</option>
+        </select>
+      </label>
+      <div><button class="button secondary" type="submit">Import backup</button></div>
+    </form>
+  </section>
+</div>
+{% endblock %}
