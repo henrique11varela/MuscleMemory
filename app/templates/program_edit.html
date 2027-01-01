@@ -68,6 +68,20 @@
           {% if day.completed %}done ✓{% elif day.skipped %}Skipped{% elif day.scheduled_date %}{{ day.scheduled_date }}{% else %}unscheduled{% endif %}
         </span>
       </header>
+      {% if day.plan_id %}
+      <div class="row">
+        <a class="button ghost tiny" href="/plans/{{ day.plan_id }}">View routine</a>
+        {% if not day.completed and not day.skipped %}
+        <form method="post" action="/plans/{{ day.plan_id }}/start">
+          {{ csrf_input() }}
+          {% if day.id %}<input type="hidden" name="program_day_id" value="{{ day.id }}">{% endif %}
+          <button class="button tiny" type="submit">{{ icon("play", 13) }} Start</button>
+        </form>
+        {% endif %}
+      </div>
+      {% endif %}
+      <details class="day-edit">
+        <summary>{{ icon("edit", 13) }} Edit day</summary>
       <form class="stack" method="post" action="/programs/{{ program.id }}/days">
         {{ csrf_input() }}
         <input type="hidden" name="week_index" value="{{ day.week_index }}">
@@ -107,18 +121,7 @@
           <button class="button ghost tiny" type="submit">Reset schedule</button>
         </form>
       </details>
-      {% if day.plan_id %}
-      <div class="row">
-        <a class="button ghost tiny" href="/plans/{{ day.plan_id }}">View routine</a>
-        {% if not day.completed and not day.skipped %}
-        <form method="post" action="/plans/{{ day.plan_id }}/start">
-          {{ csrf_input() }}
-          {% if day.id %}<input type="hidden" name="program_day_id" value="{{ day.id }}">{% endif %}
-          <button class="button tiny" type="submit">{{ icon("play", 13) }} Start</button>
-        </form>
-        {% endif %}
-      </div>
-      {% endif %}
+      </details>
     </article>
     {% endfor %}
   </div>

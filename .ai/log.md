@@ -2,6 +2,19 @@
 
 ## 2027-01-01
 
+- **Update**: Mobile UI declutter (iPhone 17, 402×874) — compact phone shell
+  (hidden `.who`/theme/logout in header, theme + logout in Settings
+  `.account-panel`, `.foot` hidden ≤760px), safe-area/dvh dialog fixes and
+  `@media (hover: none)` resets; active workouts hide the tab bar via
+  `data-tabbar="hidden"`; exercise/set/add-set/calculator/filter/program-day
+  secondary actions moved into native `<details>` disclosures; per-set
+  previous values become placeholders; compact picker items, 2-column
+  catalogue cards, 2-column stats, and collapsed starter plans/month list.
+  Tests added in `tests/test_mobile_ui.py`; style guide, features and README
+  updated. Finished-workout set tables now render only tracking-relevant
+  columns and scroll inside `.table-wrap` (they caused horizontal page scroll
+  on phones).
+
 - **Update**: Docker runtime user — the `runtime` stage now takes `ARG UID`/`ARG GID`
   (default `1000`) and creates `app` with those ids (`groupadd` + `useradd`)
   instead of hardcoded 10001, so the bind-mounted `./data:/srv/data` is

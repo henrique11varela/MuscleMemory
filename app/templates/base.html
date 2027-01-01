@@ -16,7 +16,7 @@
   <script src="/static/js/app.js" defer></script>
   {% block head_extra %}{% endblock %}
 </head>
-<body{% if request.args.get("logged_out") == "1" %} data-clear-caches="1"{% endif %}>
+<body{% block body_attrs %}{% endblock %}{% if request.args.get("logged_out") == "1" %} data-clear-caches="1"{% endif %}>
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="/">{{ icon("logo", 22) }}<span>Muscle Memory</span></a>

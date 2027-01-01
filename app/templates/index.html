@@ -10,8 +10,8 @@
     <p class="lede">{{ stats.total }} curated exercises with photos and diagrams. Build a routine, start a workout and track your records — no account needed.</p>
     <div class="row">
       <a class="button" href="/exercises">{{ icon("book", 17) }} Browse exercises</a>
-      <a class="button secondary" href="/plans">{{ icon("clipboard", 17) }} Plans</a>
-      <a class="button ghost" href="/progress">{{ icon("chart", 17) }} Progress</a>
+      <a class="button secondary mobile-hide" href="/plans">{{ icon("clipboard", 17) }} Plans</a>
+      <a class="button ghost mobile-hide" href="/progress">{{ icon("chart", 17) }} Progress</a>
       <button class="button ghost" id="install" hidden>Install app</button>
     </div>
   </div>
@@ -128,5 +128,5 @@
   </div>
 </section>
 
-<p class="muted small install-hint">Install it from the browser menu (or the button above) and it keeps working without a connection.</p>
+<p class="muted small install-hint mobile-hide">Install it from the browser menu (or the button above) and it keeps working without a connection.</p>
 {% endblock %}

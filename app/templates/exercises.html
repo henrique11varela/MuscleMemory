@@ -10,48 +10,59 @@
   </div>
   <div class="row">
     <a class="button ghost" href="/exercises/new">{{ icon("plus", 16) }} Custom exercise</a>
-    <a class="button ghost" href="/plans">{{ icon("clipboard", 16) }} Plans</a>
+    <a class="button ghost mobile-hide" href="/plans">{{ icon("clipboard", 16) }} Plans</a>
   </div>
 </div>
 
+{% set ns = namespace(count=0) %}
+{% if filters.muscle %}{% set ns.count = ns.count + 1 %}{% endif %}
+{% if filters.equipment %}{% set ns.count = ns.count + 1 %}{% endif %}
+{% if filters.level %}{% set ns.count = ns.count + 1 %}{% endif %}
+{% if filters.home %}{% set ns.count = ns.count + 1 %}{% endif %}
+{% if filters.favorites %}{% set ns.count = ns.count + 1 %}{% endif %}
 <form class="filters panel" method="get" action="/exercises">
   <label class="search-field">
     <span>{{ icon("search", 17) }}</span>
     <input type="search" name="q" value="{{ filters.q }}" placeholder="Search, e.g. push-up or band row" aria-label="Search exercises">
   </label>
-  <label class="field-label">Muscle
-    <select name="muscle" aria-label="Muscle">
-      <option value="">Any muscle</option>
-      {% for muscle in facets.muscles %}
-      <option value="{{ muscle }}" {% if filters.muscle == muscle %}selected{% endif %}>{{ muscle.replace('_', ' ') }}</option>
-      {% endfor %}
-    </select>
-  </label>
-  <label class="field-label">Equipment
-    <select name="equipment" aria-label="Equipment">
-      <option value="">Any equipment</option>
-      <option value="bodyweight" {% if filters.equipment == 'bodyweight' %}selected{% endif %}>bodyweight</option>
-      {% for item in facets.equipment %}
-      <option value="{{ item }}" {% if filters.equipment == item %}selected{% endif %}>{{ item.replace('_', ' ') }}</option>
-      {% endfor %}
-    </select>
-  </label>
-  <label class="field-label">Level
-    <select name="level" aria-label="Level">
-      <option value="">Any level</option>
-      {% for level in facets.levels %}
-      <option value="{{ level }}" {% if filters.level == level %}selected{% endif %}>{{ level }}</option>
-      {% endfor %}
-    </select>
-  </label>
-  <label class="check"><input type="checkbox" name="home" value="1" {% if filters.home %}checked{% endif %}> Home only</label>
-  <label class="check"><input type="checkbox" name="favorites" value="1" {% if filters.favorites %}checked{% endif %}> Favorites</label>
+  <details class="filters-more"{% if ns.count %} open{% endif %}>
+    <summary>{{ icon("search", 15) }} Filters{% if ns.count %} <span class="badge accent">{{ ns.count }}</span>{% endif %}</summary>
+    <div class="filters-extra">
+      <label class="field-label">Muscle
+        <select name="muscle" aria-label="Muscle">
+          <option value="">Any muscle</option>
+          {% for muscle in facets.muscles %}
+          <option value="{{ muscle }}" {% if filters.muscle == muscle %}selected{% endif %}>{{ muscle.replace('_', ' ') }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label class="field-label">Equipment
+        <select name="equipment" aria-label="Equipment">
+          <option value="">Any equipment</option>
+          <option value="bodyweight" {% if filters.equipment == 'bodyweight' %}selected{% endif %}>bodyweight</option>
+          {% for item in facets.equipment %}
+          <option value="{{ item }}" {% if filters.equipment == item %}selected{% endif %}>{{ item.replace('_', ' ') }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label class="field-label">Level
+        <select name="level" aria-label="Level">
+          <option value="">Any level</option>
+          {% for level in facets.levels %}
+          <option value="{{ level }}" {% if filters.level == level %}selected{% endif %}>{{ level }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" name="home" value="1" {% if filters.home %}checked{% endif %}> Home only</label>
+      <label class="check"><input type="checkbox" name="favorites" value="1" {% if filters.favorites %}checked{% endif %}> Favorites</label>
+    </div>
+  </details>
   <button class="button" type="submit">{{ icon("search", 16) }} Filter</button>
 </form>
 
 <div class="result-meta">
   <p class="muted small">Showing {{ total }} exercise{{ '' if total == 1 else 's' }}{% if filters.q %} matching “{{ filters.q }}”{% endif %}</p>
-  {% if filters.q or filters.muscle or filters.equipment or filters.level or filters.home %}
+  {% if filters.q or filters.muscle or filters.equipment or filters.level or filters.home or filters.favorites %}
   <a class="link small" href="/exercises">Clear filters</a>
   {% endif %}
 </div>

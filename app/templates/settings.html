@@ -86,4 +86,27 @@
     </form>
   </section>
 </div>
+
+<section class="panel stack account-panel">
+  <h2>{{ icon("settings", 18) }} Account</h2>
+  <p class="muted small">Signed in as <strong>{{ current_user.username }}</strong>. On phones, log out lives here (theme is set above).</p>
+  <form method="post" action="/logout">
+    {{ csrf_input() }}
+    <button class="button ghost danger" type="submit">Log out</button>
+  </form>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener("submit", function (event) {
+  var form = event.target;
+  if (!form || !form.elements || !form.elements.theme) return;
+  try {
+    var value = form.elements.theme.value;
+    if (value === "system") localStorage.removeItem("muscle-memory-theme");
+    else localStorage.setItem("muscle-memory-theme", value);
+  } catch (error) { /* storage unavailable */ }
+});
+</script>
 {% endblock %}

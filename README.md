@@ -52,7 +52,10 @@ exercises and images you already visited.
 The interface is mobile-first with a dark/light theme toggle (persisted per
 browser), a bottom tab bar on phones, and exercise previews in search results
 (quick preview on the catalogue, inline preview with Add in plan/workout
-pickers). The design system and rules for future UI changes live in
+pickers). On phones the header stays compact (theme and log out move to
+Settings), active workouts hide the tab bar for focus, and secondary actions
+are folded into expandable rows; pickers, cards and stats are compact. The
+design system and rules for future UI changes live in
 [`.ai/project/style_guide.md`](.ai/project/style_guide.md).
 
 ## Family accounts

@@ -29,14 +29,19 @@
     {{ csrf_input() }}
     <button class="button" type="submit">{{ icon("play", 16) }} Start workout</button>
   </form>
-  <form method="post" action="/plans/{{ plan.id }}/duplicate">
-    {{ csrf_input() }}
-    <button class="button secondary" type="submit">Duplicate plan</button>
-  </form>
-  <form method="post" action="/plans/{{ plan.id }}/delete" class="delete-form" data-confirm-title="Delete plan" data-confirm="Delete this plan? Workouts you already logged are kept.">
-    {{ csrf_input() }}
-    <button class="button ghost danger" type="submit">{{ icon("trash", 15) }} Delete plan</button>
-  </form>
+  <details class="plan-menu">
+    <summary>{{ icon("edit", 14) }} Plan options</summary>
+    <div class="row">
+      <form method="post" action="/plans/{{ plan.id }}/duplicate">
+        {{ csrf_input() }}
+        <button class="button secondary" type="submit">Duplicate plan</button>
+      </form>
+      <form method="post" action="/plans/{{ plan.id }}/delete" class="delete-form" data-confirm-title="Delete plan" data-confirm="Delete this plan? Workouts you already logged are kept.">
+        {{ csrf_input() }}
+        <button class="button ghost danger" type="submit">{{ icon("trash", 15) }} Delete plan</button>
+      </form>
+    </div>
+  </details>
 </div>
 
 <details class="panel details-panel">
@@ -79,7 +84,9 @@
           · rest {{ ex.rest_seconds }}s · {{ ex.tracking.replace('_', ' ') }}
         </p>
       </div>
-      <div class="row small-actions group-actions">
+      <details class="exercise-menu">
+        <summary>{{ icon("edit", 13) }} Actions</summary>
+        <div class="row small-actions group-actions">
         <form method="post" action="/plan-exercises/{{ ex.id }}/superset">
           {{ csrf_input() }}
           <button class="button ghost tiny" type="submit">{{ icon("copy", 13) }} Superset</button>
@@ -120,7 +127,8 @@
           {{ csrf_input() }}
           <button class="button ghost tiny danger" type="submit">{{ icon("trash", 13) }} Remove</button>
         </form>
-      </div>
+        </div>
+      </details>
     </header>
 
     <details class="mini-details">
@@ -159,7 +167,15 @@
           <label class="mini-field rpe-field"><span class="field-tag">RPE</span>
             <input type="number" step="0.5" min="1" max="10" name="rpe" value="{{ s.rpe if s.rpe is not none else '' }}" placeholder="—" aria-label="Target RPE">
           </label>
-          <label class="check"><input type="checkbox" name="per_side" value="1" {% if s.per_side %}checked{% endif %}> per side</label>
+          <button class="button tiny" type="submit" form="plan-set-{{ s.id }}">Save</button>
+        </form>
+        <details class="set-more">
+          <summary>
+            {% if s.set_type != 'normal' %}<span class="badge set-type-badge">{{ s.set_type }}</span>{% endif %}
+            {% if s.per_side %}<span class="badge per-side-badge">per side</span>{% endif %}
+            <span>{{ icon("edit", 13) }} Options</span>
+          </summary>
+          <label class="check"><input type="checkbox" name="per_side" value="1" form="plan-set-{{ s.id }}" {% if s.per_side %}checked{% endif %}> per side</label>
           <div class="set-tools">
             <label class="mini-field type-field"><span class="field-tag">type</span>
               <select name="set_type" form="plan-set-{{ s.id }}" aria-label="Set type">
@@ -173,26 +189,27 @@
             <button class="button ghost tiny icon-btn" type="submit" form="plan-set-{{ s.id }}" formaction="/plan-sets/{{ s.id }}/move?direction=1" formnovalidate title="Move set down" aria-label="Move set down">↓</button>
             <button class="button ghost tiny danger icon-btn" type="submit" form="plan-set-{{ s.id }}" formaction="/plan-sets/{{ s.id }}/delete" formnovalidate title="Delete set" aria-label="Delete set" data-confirm-title="Delete set" data-confirm="Delete this target set from the plan?">×</button>
           </div>
-          <button class="button tiny" type="submit" form="plan-set-{{ s.id }}">Save</button>
-        </form>
-        {% if plan.exercises|length > 1 %}
-        <details class="copy-box">
-          <summary>Copy set</summary>
-          <form class="inline-form" method="post" action="/plan-sets/{{ s.id }}/copy">
-            {{ csrf_input() }}
-            <select name="target_exercise_id" aria-label="Copy set to exercise">
-              {% for target in plan.exercises %}{% if target.id != ex.id %}
-              <option value="{{ target.id }}">{{ target.name }}</option>
-              {% endif %}{% endfor %}
-            </select>
-            <button class="button ghost tiny" type="submit">Copy</button>
-          </form>
+          {% if plan.exercises|length > 1 %}
+          <details class="copy-box">
+            <summary>Copy set</summary>
+            <form class="inline-form" method="post" action="/plan-sets/{{ s.id }}/copy">
+              {{ csrf_input() }}
+              <select name="target_exercise_id" aria-label="Copy set to exercise">
+                {% for target in plan.exercises %}{% if target.id != ex.id %}
+                <option value="{{ target.id }}">{{ target.name }}</option>
+                {% endif %}{% endfor %}
+              </select>
+              <button class="button ghost tiny" type="submit">Copy</button>
+            </form>
+          </details>
+          {% endif %}
         </details>
-        {% endif %}
       </div>
       {% endfor %}
     </div>
 
+    <details class="add-set">
+      <summary>{{ icon("plus", 14) }} Add set</summary>
     <form class="inline-form small-form add-set-form" method="post" action="/plan-exercises/{{ ex.id }}/sets">
       {{ csrf_input() }}
       <span class="muted small">New set:</span>
@@ -221,6 +238,7 @@
       <label class="check"><input type="checkbox" name="per_side" value="1"> per side</label>
       <button class="button ghost tiny" type="submit">{{ icon("plus", 13) }} Add set</button>
     </form>
+    </details>
   </article>
   {% endfor %}
 </div>

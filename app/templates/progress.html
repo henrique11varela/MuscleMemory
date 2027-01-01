@@ -10,7 +10,7 @@
   </div>
   <div class="row">
     <a class="button ghost" href="/measurements">{{ icon("ruler", 16) }} Measurements</a>
-    <a class="button ghost" href="/settings">{{ icon("settings", 16) }} Settings</a>
+    <a class="button ghost mobile-hide" href="/settings">{{ icon("settings", 16) }} Settings</a>
   </div>
 </div>
 
@@ -154,6 +154,8 @@
     {% endif %}
   </section>
   {% endif %}
+  <details class="month-list">
+    <summary>{{ icon("history", 15) }} Workouts this month</summary>
   {% if calendar.days|selectattr("workouts")|list %}
   <ul class="history-list">
     {% for day in calendar.days %}{% for w in day.workouts %}
@@ -164,6 +166,7 @@
   {% else %}
   <p class="empty small">No workouts this month.</p>
   {% endif %}
+  </details>
 </section>
 
 <div class="detail-grid">

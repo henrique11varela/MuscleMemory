@@ -8,7 +8,7 @@
     <p class="eyebrow">{{ icon("clipboard", 15) }} Routines</p>
     <h1>Plans</h1>
   </div>
-  <a class="button ghost" href="/workouts">{{ icon("history", 16) }} History</a>
+  <a class="button ghost mobile-hide" href="/workouts">{{ icon("history", 16) }} History</a>
 </div>
 <p class="lede">Build a routine from the exercise catalogue, then start a workout and log your sets.</p>
 
@@ -32,11 +32,8 @@
 </form>
 
 {% if starter_plans %}
-<section class="starter-plans" aria-labelledby="starter-plans-title">
-  <div class="section-head">
-    <h2 id="starter-plans-title">Starter plans</h2>
-    <span class="muted small">Ready-made routines you can add in one click</span>
-  </div>
+<details class="starter-plans"{% if not plans %} open{% endif %}>
+  <summary id="starter-plans-title">{{ icon("clipboard", 16) }} Starter plans <span class="muted small">Ready-made routines you can add in one click</span></summary>
   <ul class="starter-list">
     {% for template in starter_plans %}
     <li class="plan-card starter-card">
@@ -58,7 +55,7 @@
     </li>
     {% endfor %}
   </ul>
-</section>
+</details>
 {% endif %}
 
 {% if plans %}

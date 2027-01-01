@@ -19,20 +19,25 @@
     <span>{{ icon("search", 16) }}</span>
     <input type="search" name="q" value="{{ filters.q if filters else '' }}" placeholder="Search workouts, notes or exercises" aria-label="Search history">
   </label>
-  <label class="field-label">Plan
-    <select name="plan_id" aria-label="Filter by plan">
-      <option value="">Any plan</option>
-      {% for plan in plans or [] %}
-      <option value="{{ plan.id }}" {% if filters and filters.plan_id == plan.id|string %}selected{% endif %}>{{ plan.name }}</option>
-      {% endfor %}
-    </select>
-  </label>
-  <label class="field-label">From
-    <input type="date" name="from" value="{{ filters['from'] if filters else '' }}" aria-label="From date">
-  </label>
-  <label class="field-label">To
-    <input type="date" name="to" value="{{ filters['to'] if filters else '' }}" aria-label="To date">
-  </label>
+  <details class="filters-more"{% if filters and (filters.plan_id or filters['from'] or filters['to']) %} open{% endif %}>
+    <summary>{{ icon("search", 15) }} Filters</summary>
+    <div class="filters-extra">
+      <label class="field-label">Plan
+        <select name="plan_id" aria-label="Filter by plan">
+          <option value="">Any plan</option>
+          {% for plan in plans or [] %}
+          <option value="{{ plan.id }}" {% if filters and filters.plan_id == plan.id|string %}selected{% endif %}>{{ plan.name }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label class="field-label">From
+        <input type="date" name="from" value="{{ filters['from'] if filters else '' }}" aria-label="From date">
+      </label>
+      <label class="field-label">To
+        <input type="date" name="to" value="{{ filters['to'] if filters else '' }}" aria-label="To date">
+      </label>
+    </div>
+  </details>
   <button class="button" type="submit">{{ icon("search", 16) }} Filter</button>
   {% if filters and (filters.q or filters.plan_id or filters['from'] or filters['to']) %}
   <a class="link small" href="/workouts">Clear filters</a>
