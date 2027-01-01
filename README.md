@@ -41,9 +41,8 @@ Or in Docker (set `SECRET_KEY` in `.env` or the shell first):
 SECRET_KEY=change-me docker compose up --build   # http://localhost:8000
 ```
 
-The container runs as your host UID/GID (default `1000:1000`) so the
-bind-mounted `./data` stays writable; set `UID` and `GID` in `.env` if yours
-differ.
+The container runs as the image's default user (`root`), so files it creates in
+the bind-mounted `./data` (e.g. `app.db`) will be owned by `root` on the host.
 
 It is an installable PWA: open it in the browser once, then use the install
 button (or the browser menu) and it keeps working offline, including the

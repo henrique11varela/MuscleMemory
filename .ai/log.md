@@ -2,6 +2,13 @@
 
 ## 2027-01-01
 
+- **Update**: Docker default user — the runtime stage no longer creates an
+  `app` user or takes `UID`/`GID` build args; it runs as the base image's
+  default user (`root`), and `docker-compose.yml`/`.env.example` drop the
+  UID/GID settings. Files created in the bind-mounted `./data` are root-owned
+  on the host; documented in `README.md` and
+  [Commands](/project/commands.md).
+
 - **Update**: Mobile UI declutter (iPhone 17, 402×874) — compact phone shell
   (hidden `.who`/theme/logout in header, theme + logout in Settings
   `.account-panel`, `.foot` hidden ≤760px), safe-area/dvh dialog fixes and

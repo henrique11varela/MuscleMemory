@@ -59,12 +59,11 @@ docker compose logs -f app
 docker compose ps                          # shows "healthy"
 docker compose down
 docker compose build --no-cache
-UID=$(id -u) GID=$(id -g) docker compose up --build  # host user != 1000
 ```
 
-The runtime container runs as the host UID/GID (build args `UID`/`GID`,
-default `1000:1000`) so the `./data:/srv/data` bind mount is writable by the
-non-root user. Set them in `.env` if your user id differs.
+The runtime container runs as the image's default user (`root`), so the
+`./data:/srv/data` bind mount is always writable; files it creates there (e.g.
+`app.db`) are owned by `root` on the host.
 
 | Piece | Detail |
 |---|---|

@@ -25,12 +25,6 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PORT=8000 \
     DATABASE_URL=sqlite:////srv/data/app.db
 
-# Build with the host UID/GID so the bind-mounted ./data is writable without
-# running as root. Override with UID=/GID= when the host differs from 1000.
-ARG UID=1000
-ARG GID=1000
-RUN groupadd --gid ${GID} app && \
-    useradd --uid ${UID} --gid ${GID} --create-home app
 WORKDIR /srv
 
 COPY --from=build /srv/.venv /srv/.venv
@@ -40,8 +34,7 @@ COPY main.py ./
 COPY data/exercises.json data/vocab.json data/sources.json data/media_map.json ./data/
 COPY media ./media
 
-RUN mkdir -p /srv/data && chown -R app:app /srv
-USER app
+RUN mkdir -p /srv/data
 
 EXPOSE 8000
 
