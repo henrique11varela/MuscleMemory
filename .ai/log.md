@@ -1,5 +1,14 @@
 # Bundle Update Log
 
+## 2027-01-01
+
+- **Update**: Docker runtime user — the `runtime` stage now takes `ARG UID`/`ARG GID`
+  (default `1000`) and creates `app` with those ids (`groupadd` + `useradd`)
+  instead of hardcoded 10001, so the bind-mounted `./data:/srv/data` is
+  writable by the non-root user; `docker-compose.yml` passes them via
+  `build.args`, documented in `.env.example`, `README.md` and
+  [Commands](/project/commands.md).
+
 ## 2026-12-24
 
 - **Update**: Delete confirmation dialog — shared `<dialog id="confirm-dialog">`

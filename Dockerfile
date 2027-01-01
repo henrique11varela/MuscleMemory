@@ -25,7 +25,12 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PORT=8000 \
     DATABASE_URL=sqlite:////srv/data/app.db
 
-RUN useradd --create-home --uid 10001 app
+# Build with the host UID/GID so the bind-mounted ./data is writable without
+# running as root. Override with UID=/GID= when the host differs from 1000.
+ARG UID=1000
+ARG GID=1000
+RUN groupadd --gid ${GID} app && \
+    useradd --uid ${UID} --gid ${GID} --create-home app
 WORKDIR /srv
 
 COPY --from=build /srv/.venv /srv/.venv

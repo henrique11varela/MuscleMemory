@@ -12,6 +12,10 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+      args:
+        # Match the container user to the host so ./data stays writable.
+        UID: "${UID:-1000}"
+        GID: "${GID:-1000}"
     image: muscle-memory:local
     container_name: muscle-memory
     restart: unless-stopped
